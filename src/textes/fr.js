@@ -35,4 +35,16 @@ export const fr = {
     'nov.',
     'déc.',
   ],
+
+  // Boutons de la barre et messages d'erreur de l'import.
+  fichier: {
+    exporter: 'Exporter (JSON)',
+    importer: 'Importer (JSON)',
+    importeOk: 'CV importé.',
+    tropGros: 'Ce fichier est trop volumineux (5 Mo au maximum).',
+    illisible: "Ce fichier n'est pas du JSON valide.",
+    pasUnCv: "Ce fichier n'a pas la forme d'un CV de cet outil.",
+    versionInconnue: "Ce fichier vient d'une version plus récente de l'outil.",
+    champ: (nom) => `Champ manquant ou invalide : ${nom}.`,
+  },
 }

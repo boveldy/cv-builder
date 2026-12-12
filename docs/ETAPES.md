@@ -19,7 +19,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [x] Créer le projet React (avec Vite) et y poser les jetons de design (12/12 : projet Vite + React + ESLint ; jetons dans `src/tokens.css`, styles globaux dans `src/index.css`, page de démo de Vite supprimée)
 - [x] Un premier modèle de CV en HTML/CSS, A4, une page : modèle « moderne », deux colonnes avec bandeau latéral (12/12 : composant `src/templates/moderne/` avec du texte fixe, CSS d'impression commun dans `src/impression.css` ; aperçu et PDF d'une page validés)
 - [x] Rendu du modèle à partir des données (12/12 : `Moderne` reçoit le CV en prop et affiche `exemples/cv-exemple.json` ; logique commune dans `src/cv/`, textes français dans `src/textes/fr.js` ; aperçu validé)
-- [ ] Export et import JSON
+- [x] Export et import JSON (12/12 : `src/cv/fichier.js` avec validation de la structure, migration par `version`, champs inconnus conservés, limite de 5 Mo ; boutons provisoires dans la barre ; testé dans le navigateur)
 
 **Livrable** : une page qui affiche un CV à partir d'un fichier JSON.
 
@@ -28,13 +28,14 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [ ] Aperçu en direct
 - [ ] Alerte de dépassement d'une page
 - [ ] Sauvegarde automatique dans le navigateur
+- [ ] Écran d'accueil (variante C, voir `docs/ECRANS.md`) : promesses, choix du point de départ (partir de zéro, d'un exemple, reprendre depuis le navigateur ou un JSON) et choix du modèle ; confirmation avant de remplacer un CV existant
 - [ ] Photo : téléversement, recadrage rond, option « sans photo »
 - [ ] Réglages : couleur, ordre et visibilité des sections
 
 **Livrable** : un utilisateur peut remplir son CV de A à Z et le retrouver à sa prochaine visite.
 
 ## Étape 3 : PDF et modèles (L)
-- [ ] Téléchargement d'un PDF unique, texte sélectionnable
+- [ ] Téléchargement d'un PDF unique, texte sélectionnable (la fenêtre d'impression du navigateur est inévitable avec cette méthode : libellé « Enregistrer en PDF » et petite aide « choisir *Enregistrer au format PDF* » ; nom de fichier proposé à partir du nom du CV)
 - [ ] Vérifier que le PDF correspond à l'aperçu
 - [ ] 2e modèle « classique » : sobre, une colonne, compatible ATS (le 1er modèle est le « moderne » à bandeau latéral, voir l'étape 1)
 - [ ] 3e modèle original
