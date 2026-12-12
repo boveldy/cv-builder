@@ -47,4 +47,11 @@ export const fr = {
     versionInconnue: "Ce fichier vient d'une version plus récente de l'outil.",
     champ: (nom) => `Champ manquant ou invalide : ${nom}.`,
   },
+
+  // Panneau de l'éditeur (formulaire à gauche de l'aperçu).
+  editeur: {
+    titrePanneau: 'Mon CV',
+    infosPersonnelles: 'Informations personnelles',
+    nom: 'Nom',
+  },
 }

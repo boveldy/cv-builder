@@ -25,7 +25,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 
 ## Étape 2 : Éditeur (L)
 - [ ] Formulaire complet (infos, expériences, formations, projets, compétences, langues, certifications)
-- [ ] Aperçu en direct
+- [x] Aperçu en direct (12/12 : le CV est un seul objet dans l'état de `App` ; `src/cv/modifier.js` change un champ sans toucher à l'original ; `src/editeur/Formulaire.jsx` demande les changements ; testé avec le champ « Nom »)
 - [ ] Alerte de dépassement d'une page
 - [ ] Sauvegarde automatique dans le navigateur
 - [ ] Écran d'accueil (variante C, voir `docs/ECRANS.md`) : promesses, choix du point de départ (partir de zéro, d'un exemple, reprendre depuis le navigateur ou un JSON) et choix du modèle ; confirmation avant de remplacer un CV existant

@@ -2,6 +2,8 @@ import { useRef, useState } from 'react'
 import cvExemple from '../exemples/cv-exemple.json'
 import Moderne from './templates/moderne/Moderne.jsx'
 import { ecrireCv, lireCv, nomDeFichier, TAILLE_MAX } from './cv/fichier.js'
+import { modifier } from './cv/modifier.js'
+import Formulaire from './editeur/Formulaire.jsx'
 import { fr } from './textes/fr.js'
 import './App.css'
 
@@ -25,6 +27,11 @@ function App() {
 
   function exporter() {
     telecharger(ecrireCv(cv), nomDeFichier(cv))
+  }
+
+  // Le formulaire demande un changement, on remplace le CV par sa copie modifiée.
+  function changer(chemin, valeur) {
+    setCv((actuel) => modifier(actuel, chemin, valeur))
   }
 
   async function importer(evenement) {
@@ -105,9 +112,12 @@ function App() {
         </div>
       )}
 
-      <main className="zone-apercu">
-        <Moderne cv={cv} />
-      </main>
+      <div className="editeur">
+        <Formulaire cv={cv} onChange={changer} />
+        <main className="zone-apercu">
+          <Moderne cv={cv} />
+        </main>
+      </div>
     </div>
   )
 }

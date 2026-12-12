@@ -15,6 +15,60 @@
   overflow-x: auto;
 }
 
+/* Éditeur : formulaire à gauche, aperçu à droite. Sur petit écran, l'un sous l'autre
+   (les onglets « Formulaire / Aperçu » viendront avec l'étape 5, mobile). */
+.editeur {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .editeur {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panneau {
+  padding: var(--s5);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  min-height: calc(100vh - 73px);
+}
+
+.panneau h2 {
+  margin: 0 0 var(--s4);
+  font-size: 1.1em;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin-bottom: var(--s4);
+}
+
+.champ label {
+  font-size: var(--text-size-small);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.champ input {
+  min-height: 44px;
+  padding: 0 var(--s3);
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.champ input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
 /* La feuille est posée sur le fond de page, comme une feuille sur un bureau. */
 .zone-apercu > * {
   box-shadow: var(--shadow);
@@ -99,6 +153,10 @@
 }
 
 @media print {
+  .editeur {
+    display: block;
+  }
+
   .zone-apercu {
     padding: 0;
     overflow: visible;
