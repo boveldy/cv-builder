@@ -1,0 +1,26 @@
+# Mémoire personnelle (notes de travail, restent en local)
+memoire.md
+
+# Données personnelles : ne jamais mettre de vrais CV dans le dépôt
+data/perso/
+*.local.json
+cv-data.json
+
+# PDF générés
+output/
+*.pdf
+
+# Dépendances et builds
+node_modules/
+dist/
+build/
+.env
+.env.*
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc
