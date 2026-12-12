@@ -1,0 +1,82 @@
+/* Page de test des jetons. Aucune couleur écrite en dur. */
+
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--s5);
+}
+
+.carte {
+  max-width: 480px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: var(--s5);
+}
+
+h1 {
+  margin: 0 0 var(--s2);
+  color: var(--primary);
+}
+
+.aide {
+  margin: 0 0 var(--s4);
+  font-size: var(--text-size-small);
+  color: var(--muted);
+}
+
+code {
+  background: var(--soft);
+  padding: 0 var(--s1);
+  border-radius: var(--radius);
+}
+
+.actions {
+  display: flex;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+.bouton-principal,
+.bouton-contour {
+  min-height: 44px;
+  padding: 0 var(--s4);
+  font: inherit;
+  font-weight: 700;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.bouton-principal {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+}
+
+.bouton-principal:hover {
+  background: var(--primary-hover);
+}
+
+.bouton-contour {
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.bouton-contour:hover {
+  background: var(--soft);
+}
+
+.alerte {
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  border-left: 4px solid;
+  border-radius: var(--radius);
+}
+
+.alerte-attention {
+  color: var(--warning);
+  background: var(--warning-bg);
+}

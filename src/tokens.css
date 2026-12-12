@@ -1,0 +1,51 @@
+/*
+  Jetons de design : ambiance 1 « sobre et professionnelle ».
+  Source : docs/IDENTITE_VISUELLE.md
+
+  Règle : ce fichier ne contient que des valeurs, aucune règle de style.
+  Les composants utilisent ces variables, jamais une couleur écrite en dur.
+  Pour changer d'ambiance, on change seulement les valeurs ici.
+*/
+
+:root {
+  /* Couleurs de marque */
+  --primary: #1f4e79;
+  --primary-hover: #173b5c;
+  --on-primary: #ffffff;
+  --accent: #1f4e79;
+
+  /* Fonds et texte */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --text: #1d2733;
+  --muted: #5d6b7a;
+  --border: #d5dbe3;
+  --soft: #e8f0f8;
+
+  /* États */
+  --success: #2a7d4f;
+  --success-bg: #e6f4ec;
+  --warning: #8a5a00;
+  --warning-bg: #fff4d6;
+  --danger: #b3261e;
+  --danger-bg: #fdeceb;
+
+  /* Typographie */
+  --font: "Segoe UI", system-ui, sans-serif;
+  --text-size: 15px;
+  --text-size-small: 13px;
+
+  /* Formes et ombres */
+  --radius: 6px;
+  --radius-lg: 10px;
+  --shadow: 0 1px 3px rgba(20, 40, 70, 0.12);
+
+  /* Espacements : multiples de 4 px */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+}

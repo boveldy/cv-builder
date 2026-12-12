@@ -13,7 +13,10 @@ output/
 # Dépendances et builds
 node_modules/
 dist/
+dist-ssr/
 build/
+*.log
+npm-debug.log*
 .env
 .env.*
 
