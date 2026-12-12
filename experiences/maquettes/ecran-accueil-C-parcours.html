@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil C : parcours en deux temps</title>
+<style>
+  :root { --accent: #1f4e79; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #222; background: #f4f6f9; }
+  header { padding: 14px 24px; background: #fff; border-bottom: 1px solid #dde; font-weight: bold; color: var(--accent); }
+
+  .hero { background: var(--accent); color: #fff; text-align: center; padding: 48px 20px 60px; }
+  .hero h1 { margin: 0 0 10px; font-size: 32px; }
+  .hero p { margin: 0 auto; max-width: 560px; font-size: 16px; opacity: .9; line-height: 1.5; }
+  .badges { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .badges span { background: rgba(255,255,255,.18); padding: 6px 12px; border-radius: 20px; font-size: 13px; }
+
+  main { max-width: 900px; margin: -30px auto 40px; padding: 0 20px; }
+  .entrees { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .entree { background: #fff; border: 2px solid #dde; border-radius: 10px; padding: 20px; text-align: left; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.08); font-size: 14px; }
+  .entree:hover { border-color: var(--accent); }
+  .entree.actif { border-color: var(--accent); background: #f1f6fb; }
+  .entree .num { display: inline-block; width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; margin-bottom: 8px; }
+  .entree b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .entree span { color: #667; font-size: 13px; }
+
+  .choix { margin-top: 30px; background: #fff; border-radius: 10px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+  .choix h2 { margin: 0 0 4px; font-size: 18px; }
+  .choix .aide { margin: 0 0 16px; font-size: 13px; color: #778; }
+  .modeles { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+  .vignette { width: 130px; text-align: center; cursor: pointer; font-size: 13px; }
+  .vignette .mini { border: 2px solid #dde; }
+  .vignette.actif .mini { border-color: var(--accent); box-shadow: 0 0 0 3px #c9dcef; }
+  .vignette p { margin: 6px 0 0; }
+  .vignette.actif p { font-weight: bold; color: var(--accent); }
+  .go { display: block; margin: 24px auto 0; padding: 13px 34px; background: var(--accent); color: #fff; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; }
+
+  .mini { width: 100%; aspect-ratio: 210 / 297; background: #fff; padding: 9px; display: flex; flex-direction: column; gap: 4px; }
+  .bar { height: 4px; background: #cfd4da; border-radius: 2px; }
+  .bar.t { height: 9px; width: 60%; background: var(--accent); }
+  .bar.s { width: 40%; }
+  .h { height: 3px; width: 45%; background: var(--accent); margin-top: 6px; }
+  .sobre .bar.t { background: #222; }
+  .sobre .h { background: #222; width: 100%; height: 1px; }
+  .moderne { padding: 0; display: grid; grid-template-columns: 32% 1fr; gap: 0; }
+  .moderne .lat { background: var(--accent); }
+  .moderne .contenu { padding: 9px; display: flex; flex-direction: column; gap: 4px; }
+</style>
+</head>
+<body>
+<header>CV Builder</header>
+
+<section class="hero">
+  <h1>Un CV propre en moins de 10 minutes</h1>
+  <p>Choisis un modèle, écris ton contenu avec un aperçu en direct, télécharge ton PDF. Rien à installer, rien à créer.</p>
+  <div class="badges"><span>Gratuit</span><span>Sans compte</span><span>Données gardées chez toi</span><span>PDF lisible par les logiciels de tri</span></div>
+</section>
+
+<main>
+  <div class="entrees" id="entrees"></div>
+
+  <section class="choix" id="choix">
+    <h2>Choisis ton modèle</h2>
+    <p class="aide">Tu pourras en changer à tout moment, sans perdre ton contenu.</p>
+    <div class="modeles" id="modeles"></div>
+    <button class="go" id="go"></button>
+  </section>
+</main>
+
+<script>
+  const modeles = [
+    { id: 'classique', nom: 'Classique' },
+    { id: 'sobre', nom: 'Sobre (ATS)' },
+    { id: 'moderne', nom: 'Moderne' }
+  ];
+  const entrees = [
+    { id: 'vide', titre: 'Partir de zéro', texte: 'Un CV vide, tu remplis tout toi-même.' },
+    { id: 'exemple', titre: 'Partir d\'un exemple', texte: 'Un CV fictif déjà rempli pour voir comment ça marche.' },
+    { id: 'reprendre', titre: 'Reprendre mon CV', texte: 'Importe un fichier JSON enregistré avant.' }
+  ];
+  let modele = modeles[0], entree = entrees[0];
+
+  function mini(id) {
+    const corps = '<div class="bar t"></div><div class="bar s"></div><div class="h"></div><div class="bar"></div><div class="bar"></div><div class="h"></div><div class="bar"></div><div class="bar"></div><div class="h"></div><div class="bar"></div>';
+    if (id === 'moderne') return '<div class="mini moderne"><div class="lat"></div><div class="contenu">' + corps + '</div></div>';
+    return '<div class="mini ' + id + '">' + corps + '</div>';
+  }
+  function afficher() {
+    document.getElementById('entrees').innerHTML = entrees.map((e, i) =>
+      '<button class="entree ' + (e === entree ? 'actif' : '') + '" data-id="' + e.id + '"><span class="num">' + (i + 1) + '</span><b>' + e.titre + '</b><span>' + e.texte + '</span></button>').join('');
+    document.getElementById('modeles').innerHTML = modeles.map(m =>
+      '<div class="vignette ' + (m === modele ? 'actif' : '') + '" data-id="' + m.id + '">' + mini(m.id) + '<p>' + m.nom + '</p></div>').join('');
+    document.getElementById('go').textContent = 'Commencer avec le modèle ' + modele.nom;
+    document.querySelectorAll('.entree').forEach(b => b.addEventListener('click', () => { entree = entrees.find(e => e.id === b.dataset.id); afficher(); }));
+    document.querySelectorAll('.vignette').forEach(b => b.addEventListener('click', () => { modele = modeles.find(m => m.id === b.dataset.id); afficher(); }));
+  }
+  document.getElementById('go').addEventListener('click', () =>
+    alert('Dans la vraie application : ouvre l\'éditeur avec le modèle « ' + modele.nom + ' », départ : ' + entree.titre.toLowerCase()));
+  afficher();
+</script>
+</body>
+</html>

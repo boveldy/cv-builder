@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Test PDF : CV fictif</title>
+<style>
+  /* 1. RENDU ECRAN : la "feuille" A4 posee sur un fond gris, pour voir a quoi ressemblera la page */
+  body {
+    margin: 0;
+    background: #d9d9d9;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+  }
+  .barre {
+    padding: 12px 20px;
+    background: #fff;
+    border-bottom: 1px solid #bbb;
+  }
+  .barre button { font-size: 15px; padding: 8px 14px; cursor: pointer; }
+
+  /* La feuille : 210mm x 297mm = un A4 exact */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 20px auto;
+    background: #fff;
+    box-sizing: border-box;
+    padding: 14mm;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 62mm 1fr;
+    gap: 10mm;
+  }
+
+  .colonne-gauche { background: #1f4e79; color: #fff; padding: 8mm; margin: -14mm 0 -14mm -14mm; }
+  .colonne-gauche h2 { font-size: 11pt; border-bottom: 1px solid #fff; padding-bottom: 2mm; }
+  .colonne-gauche p, .colonne-gauche li { font-size: 9pt; }
+  .colonne-gauche ul { padding-left: 4mm; }
+
+  .photo {
+    width: 32mm; height: 32mm; border-radius: 50%;
+    background: #8fb3d9; margin: 0 auto 6mm;
+  }
+
+  h1 { margin: 0; font-size: 22pt; color: #1f4e79; }
+  .titre { margin: 1mm 0 6mm; font-size: 11pt; color: #555; }
+  h2.section { font-size: 12pt; color: #1f4e79; border-bottom: 2px solid #1f4e79; padding-bottom: 1mm; margin: 6mm 0 3mm; }
+  .poste { font-weight: bold; font-size: 10pt; }
+  .detail { font-size: 9pt; color: #555; }
+  .contenu p, .contenu li { font-size: 9.5pt; line-height: 1.4; }
+  .contenu ul { padding-left: 5mm; margin: 1mm 0 3mm; }
+
+  /* 2. RENDU IMPRESSION : c'est ici que se joue le test */
+  @page { size: A4; margin: 0; }          /* le PDF fait exactement un A4, sans marge ajoutee par le navigateur */
+  @media print {
+    body { background: #fff; }
+    .barre { display: none; }             /* on cache le bouton : il ne doit pas apparaitre dans le PDF */
+    .page { margin: 0; }                  /* on retire la marge de l'ecran */
+    * {
+      -webkit-print-color-adjust: exact;  /* sans ceci, le navigateur supprime les couleurs de fond a l'impression */
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="barre">
+  <button onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+  &nbsp; Dans la fenêtre qui s'ouvre : destination = « Enregistrer au format PDF », marges = « Aucune », décocher « En-têtes et pieds de page ».
+</div>
+
+<div class="page">
+  <aside class="colonne-gauche">
+    <div class="photo"></div>
+    <h2>Contact</h2>
+    <p>prenom.nom@exemple.com<br>+000 00 000 00 00<br>Ville, Pays</p>
+    <h2>Compétences</h2>
+    <ul>
+      <li>JavaScript, React</li>
+      <li>Python, SQL</li>
+      <li>Analyse de données</li>
+      <li>Git, GitHub</li>
+    </ul>
+    <h2>Langues</h2>
+    <ul>
+      <li>Français : langue maternelle</li>
+      <li>Anglais : intermédiaire</li>
+    </ul>
+  </aside>
+
+  <main class="contenu">
+    <h1>Prénom Nom</h1>
+    <p class="titre">Étudiant en informatique, à la recherche d'un stage</p>
+
+    <h2 class="section">Profil</h2>
+    <p>Exemple fictif de résumé. Étudiant motivé, à l'aise avec les données et le développement web, qui cherche un stage pour appliquer ses connaissances sur un projet concret.</p>
+
+    <h2 class="section">Expériences</h2>
+    <p class="poste">Stagiaire développeur</p>
+    <p class="detail">Entreprise Exemple, Ville · 2026</p>
+    <ul>
+      <li>Développement d'une page de suivi pour une équipe de dix personnes.</li>
+      <li>Nettoyage et analyse d'un jeu de données de 50 000 lignes.</li>
+    </ul>
+
+    <h2 class="section">Formation</h2>
+    <p class="poste">Licence 3 Informatique, parcours Big Data</p>
+    <p class="detail">Université Exemple, Ville · 2024 à 2027</p>
+
+    <h2 class="section">Projets</h2>
+    <p class="poste">Générateur de CV</p>
+    <ul>
+      <li>Outil gratuit qui produit un CV en PDF directement dans le navigateur.</li>
+    </ul>
+  </main>
+</div>
+
+</body>
+</html>

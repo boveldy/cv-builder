@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identité visuelle : trois ambiances</title>
+<style>
+  /* =====================================================================
+     LES JETONS DE DESIGN : un jeu de variables par ambiance.
+     Les composants plus bas n'utilisent QUE ces variables.
+     Changer d'ambiance = changer la valeur des variables, rien d'autre.
+     ===================================================================== */
+
+  /* Ambiance 1 : sobre et professionnelle */
+  body[data-theme="sobre"] {
+    --bg: #f4f6f9;  --surface: #ffffff;  --text: #1d2733;  --muted: #5d6b7a;
+    --primary: #1f4e79;  --primary-hover: #173b5c;  --on-primary: #ffffff;
+    --accent: #1f4e79;   --soft: #e8f0f8;  --border: #d5dbe3;
+    --success: #2a7d4f;  --success-bg: #e6f4ec;
+    --warning: #8a5a00;  --warning-bg: #fff4d6;
+    --danger: #b3261e;   --danger-bg: #fdeceb;
+    --radius: 6px;  --radius-lg: 10px;
+    --shadow: 0 1px 3px rgba(20,40,70,.12);
+    --font-body: "Segoe UI", system-ui, sans-serif;
+    --font-title: "Segoe UI", system-ui, sans-serif;
+    --title-weight: 700;
+  }
+  /* Ambiance 2 : chaleureuse et moderne */
+  body[data-theme="chaleureux"] {
+    --bg: #fff8f1;  --surface: #ffffff;  --text: #2b2230;  --muted: #6f6376;
+    --primary: #e8590c;  --primary-hover: #c2410c;  --on-primary: #ffffff;
+    --accent: #7b4bd6;   --soft: #ffe8d6;  --border: #f0dccb;
+    --success: #2f9e6b;  --success-bg: #e3f6ec;
+    --warning: #8a5a00;  --warning-bg: #fff0c2;
+    --danger: #d6336c;   --danger-bg: #fde7ef;
+    --radius: 14px;  --radius-lg: 22px;
+    --shadow: 0 6px 18px rgba(120,70,30,.14);
+    --font-body: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    --font-title: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    --title-weight: 700;
+  }
+  /* Ambiance 3 : minimale, éditoriale (papier, titres à empattements, un seul accent) */
+  body[data-theme="minimal"] {
+    --bg: #faf8f3;  --surface: #fffefb;  --text: #1a1a1a;  --muted: #6b6b66;
+    --primary: #1a1a1a;  --primary-hover: #000000;  --on-primary: #faf8f3;
+    --accent: #b4532a;   --soft: #f1ece0;  --border: #d8d2c4;
+    --success: #3d6b3d;  --success-bg: #e9f0e4;
+    --warning: #7a5200;  --warning-bg: #f7ecd0;
+    --danger: #a32a2a;   --danger-bg: #f6e4e1;
+    --radius: 2px;  --radius-lg: 3px;
+    --shadow: none;
+    --font-body: system-ui, "Segoe UI", sans-serif;
+    --font-title: Georgia, "Times New Roman", serif;
+    --title-weight: 600;
+  }
+
+  /* Échelle d'espacements : les mêmes pour toutes les ambiances (multiples de 4) */
+  :root { --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-title); font-weight: var(--title-weight); margin: 0; }
+
+  /* ---------- Barre de choix d'ambiance (hors design system) ---------- */
+  .choix { position: sticky; top: 0; z-index: 10; display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; padding: var(--s3) var(--s5); background: #222; color: #fff; font-family: system-ui, sans-serif; font-size: 14px; }
+  .choix span { margin-right: auto; }
+  .choix button { padding: var(--s2) var(--s4); border: 2px solid #777; background: #333; color: #fff; border-radius: 20px; cursor: pointer; font-size: 14px; }
+  .choix button.actif { background: #fff; color: #111; border-color: #fff; font-weight: bold; }
+
+  main { max-width: 1000px; margin: 0 auto; padding: var(--s6) var(--s5) var(--s7); }
+  section { margin-bottom: var(--s7); }
+  h2 { font-size: 22px; margin-bottom: var(--s2); }
+  .intro { color: var(--muted); margin: 0 0 var(--s5); font-size: 14px; }
+  .grille { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+  /* ---------- Palette ---------- */
+  .pastille { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; font-size: 12px; }
+  .pastille .couleur { height: 54px; }
+  .pastille div.legende { padding: var(--s2) var(--s3); }
+  .pastille b { display: block; font-size: 13px; }
+  .pastille code { color: var(--muted); }
+
+  /* ---------- Typographie ---------- */
+  .typo { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--s5); }
+  .typo .t1 { font-size: 32px; line-height: 1.2; }
+  .typo .t2 { font-size: 22px; margin-top: var(--s4); }
+  .typo .t3 { font-size: 17px; margin-top: var(--s4); }
+  .typo p { margin: var(--s2) 0 0; }
+  .typo small { color: var(--muted); }
+
+  /* ---------- Boutons ---------- */
+  .bouton { font: inherit; font-size: 15px; padding: var(--s3) var(--s5); border-radius: var(--radius); border: 2px solid transparent; cursor: pointer; transition: background .15s, border-color .15s; }
+  .bouton.primaire { background: var(--primary); color: var(--on-primary); }
+  .bouton.primaire:hover { background: var(--primary-hover); }
+  .bouton.secondaire { background: transparent; color: var(--primary); border-color: var(--primary); }
+  .bouton.secondaire:hover { background: var(--soft); }
+  .bouton.danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+  .bouton:disabled { opacity: .45; cursor: not-allowed; }
+  .bouton:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }  /* le focus clavier doit TOUJOURS se voir (accessibilité) */
+  .rangee { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
+
+  /* ---------- Champs ---------- */
+  .champ { display: grid; gap: var(--s1); font-size: 13px; color: var(--muted); }
+  .champ input, .champ textarea { font: inherit; font-size: 15px; color: var(--text); padding: var(--s3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; }
+  .champ input:focus, .champ input.simule-focus { outline: 3px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+  .champ.erreur input { border-color: var(--danger); background: var(--danger-bg); }
+  .champ .message { color: var(--danger); font-size: 12px; }
+
+  /* ---------- Alertes et badges ---------- */
+  .alerte { padding: var(--s3) var(--s4); border-radius: var(--radius); border-left: 5px solid; font-size: 14px; margin-bottom: var(--s3); }
+  .alerte.info { background: var(--soft); border-color: var(--accent); }
+  .alerte.succes { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+  .alerte.attention { background: var(--warning-bg); border-color: var(--warning); color: var(--warning); }
+  .alerte.erreur { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+  .badge { display: inline-block; padding: 2px var(--s3); border-radius: 20px; font-size: 12px; background: var(--success-bg); color: var(--success); margin-right: var(--s2); }
+  .badge.neutre { background: var(--soft); color: var(--text); }
+
+  /* ---------- Carte et mini-écran ---------- */
+  .carte { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: var(--s5); }
+  .carte h3 { font-size: 18px; margin-bottom: var(--s2); }
+  .carte p { margin: 0 0 var(--s4); color: var(--muted); font-size: 14px; }
+
+  .mini-ecran { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mini-ecran .barre { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); background: var(--surface); border-bottom: 1px solid var(--border); }
+  .mini-ecran .barre b { margin-right: auto; color: var(--primary); font-family: var(--font-title); }
+  .mini-ecran .corps { display: grid; grid-template-columns: 1fr 1fr; }
+  .mini-ecran .form { padding: var(--s4); display: grid; gap: var(--s3); align-content: start; }
+  .mini-ecran .apercu { padding: var(--s4); background: var(--soft); display: grid; place-items: center; }
+  .page-a4 { width: 70%; aspect-ratio: 210 / 297; background: #fff; padding: var(--s3); display: flex; flex-direction: column; gap: 5px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  .page-a4 i { display: block; height: 4px; background: #d3d8de; border-radius: 2px; }
+  .page-a4 i.t { height: 9px; width: 60%; background: var(--primary); }
+  .page-a4 i.h { height: 3px; width: 40%; background: var(--accent); margin-top: 6px; }
+
+  /* ---------- Espacements ---------- */
+  .echelle { display: flex; align-items: flex-end; gap: var(--s4); flex-wrap: wrap; }
+  .echelle div { text-align: center; font-size: 12px; color: var(--muted); }
+  .echelle i { display: block; background: var(--primary); margin-bottom: var(--s1); border-radius: var(--radius); }
+
+  @media (max-width: 640px) { .mini-ecran .corps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-theme="sobre">
+
+<div class="choix">
+  <span>Identité visuelle : choisis une ambiance</span>
+  <button data-t="sobre" class="actif">1. Sobre et pro</button>
+  <button data-t="chaleureux">2. Chaleureuse et moderne</button>
+  <button data-t="minimal">3. Minimale, éditoriale</button>
+</div>
+
+<main>
+
+  <section>
+    <h1 style="font-size:30px;margin-bottom:var(--s2)">CV Builder</h1>
+    <p class="intro">Tout ce qui suit utilise les mêmes composants. Seules les variables changent quand tu passes d'une ambiance à l'autre.</p>
+    <div class="mini-ecran">
+      <div class="barre"><b>CV Builder</b><button class="bouton secondaire">Importer</button><button class="bouton primaire">Télécharger</button></div>
+      <div class="corps">
+        <div class="form">
+          <label class="champ">Nom complet<input type="text" value="Prénom Nom"></label>
+          <label class="champ">Titre visé<input type="text" value="Étudiant en informatique"></label>
+          <div class="alerte attention" style="margin:0">Ton CV dépasse une page.</div>
+        </div>
+        <div class="apercu"><div class="page-a4"><i class="t"></i><i style="width:40%"></i><i class="h"></i><i></i><i></i><i class="h"></i><i></i><i></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Couleurs</h2>
+    <p class="intro">Chaque couleur a un nom qui dit son rôle, et non sa teinte. On écrit « couleur principale » et pas « bleu », pour pouvoir en changer sans toucher aux composants.</p>
+    <div class="grille" id="palette"></div>
+  </section>
+
+  <section>
+    <h2>Typographie</h2>
+    <p class="intro">Trois niveaux de titre, un texte courant et un texte secondaire : pas plus.</p>
+    <div class="typo">
+      <div class="t1">Titre principal</div>
+      <div class="t2">Titre de section</div>
+      <div class="t3">Sous-titre</div>
+      <p>Texte courant : voici à quoi ressemble un paragraphe dans l'application, avec des phrases normales pour juger la lisibilité.</p>
+      <p><small>Texte secondaire : aides, légendes, informations discrètes.</small></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Boutons</h2>
+    <p class="intro">Un seul bouton principal par écran. Le focus clavier (appuie sur Tab) doit toujours être visible.</p>
+    <div class="rangee">
+      <button class="bouton primaire">Télécharger le PDF</button>
+      <button class="bouton secondaire">Exporter mes données</button>
+      <button class="bouton danger">Supprimer</button>
+      <button class="bouton primaire" disabled>Indisponible</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Champs de formulaire</h2>
+    <p class="intro">Normal, au clic (focus) et en erreur. Une erreur dit ce qui ne va pas, et pas seulement « invalide ».</p>
+    <div class="grille">
+      <label class="champ">Normal<input type="text" value="Prénom Nom"></label>
+      <label class="champ">Sélectionné<input type="text" class="simule-focus" value="Texte en cours"></label>
+      <label class="champ erreur">Adresse email<input type="text" value="prenom.nom@"><span class="message">L'adresse email semble incomplète.</span></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Alertes, badges et cartes</h2>
+    <div class="grille">
+      <div>
+        <div class="alerte info">Ton CV est sauvegardé automatiquement.</div>
+        <div class="alerte succes">Le fichier a bien été importé.</div>
+        <div class="alerte attention">Ton CV dépasse une page.</div>
+        <div class="alerte erreur">Ce fichier n'est pas un CV valide.</div>
+        <p><span class="badge">✓ 1 page</span><span class="badge">✓ Texte lisible</span><span class="badge neutre">Modèle Classique</span></p>
+      </div>
+      <div class="carte">
+        <h3>Reprendre mon CV</h3>
+        <p>Importe un fichier enregistré avant pour continuer là où tu t'étais arrêté.</p>
+        <button class="bouton secondaire">Importer un fichier</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Espacements</h2>
+    <p class="intro">Une échelle de multiples de 4 pixels, identique dans les trois ambiances. C'est elle qui donne l'impression d'un écran régulier et propre.</p>
+    <div class="echelle">
+      <div><i style="width:4px;height:4px"></i>4</div>
+      <div><i style="width:8px;height:8px"></i>8</div>
+      <div><i style="width:12px;height:12px"></i>12</div>
+      <div><i style="width:16px;height:16px"></i>16</div>
+      <div><i style="width:24px;height:24px"></i>24</div>
+      <div><i style="width:32px;height:32px"></i>32</div>
+      <div><i style="width:48px;height:48px"></i>48</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Les pastilles lisent les valeurs actuelles des variables : elles se mettent a jour a chaque changement d'ambiance.
+  const roles = [
+    ['primary', 'Couleur principale'], ['accent', 'Accent'], ['bg', 'Fond de page'], ['surface', 'Surface (cartes)'],
+    ['text', 'Texte'], ['muted', 'Texte secondaire'], ['border', 'Bordures'], ['soft', 'Fond doux'],
+    ['success', 'Succès'], ['warning', 'Attention'], ['danger', 'Erreur']
+  ];
+  function palette() {
+    const style = getComputedStyle(document.body);
+    document.getElementById('palette').innerHTML = roles.map(([v, nom]) => {
+      const val = style.getPropertyValue('--' + v).trim();
+      return '<div class="pastille"><div class="couleur" style="background:' + val + '"></div><div class="legende"><b>' + nom + '</b><code>--' + v + ' : ' + val + '</code></div></div>';
+    }).join('');
+  }
+  document.querySelectorAll('.choix button').forEach(b => b.addEventListener('click', () => {
+    document.body.dataset.theme = b.dataset.t;
+    document.querySelectorAll('.choix button').forEach(x => x.classList.toggle('actif', x === b));
+    palette();
+  }));
+  palette();
+</script>
+</body>
+</html>

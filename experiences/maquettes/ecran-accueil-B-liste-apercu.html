@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil B : liste et grand aperçu</title>
+<style>
+  :root { --accent: #1f4e79; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #222; background: #f4f6f9; min-height: 100vh; display: flex; flex-direction: column; }
+  header { padding: 14px 24px; background: #fff; border-bottom: 1px solid #dde; font-weight: bold; color: var(--accent); }
+  main { flex: 1; display: grid; grid-template-columns: 360px 1fr; gap: 0; }
+  .gauche { background: #fff; padding: 28px 24px; border-right: 1px solid #dde; display: flex; flex-direction: column; }
+  .gauche h1 { margin: 0 0 8px; font-size: 24px; }
+  .gauche .promesse { margin: 0 0 24px; color: #556; font-size: 14px; line-height: 1.5; }
+  .option { display: block; text-align: left; width: 100%; padding: 14px; margin-bottom: 10px; border: 2px solid #dde; border-radius: 8px; background: #fff; cursor: pointer; font-size: 14px; }
+  .option b { display: block; font-size: 16px; margin-bottom: 3px; }
+  .option span { color: #667; font-size: 13px; }
+  .option.actif { border-color: var(--accent); background: #f1f6fb; }
+  .couleur { margin: 14px 0; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+  .commencer { margin-top: auto; padding: 14px; background: var(--accent); color: #fff; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; }
+  .liens { margin-top: 12px; font-size: 13px; text-align: center; color: #556; }
+  .liens a { color: var(--accent); cursor: pointer; text-decoration: underline; margin: 0 6px; }
+
+  .droite { padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #e6e9ee; }
+  .droite .etiquette { margin-bottom: 14px; font-size: 13px; color: #667; }
+  .cadre { width: 360px; }
+
+  .mini { width: 100%; aspect-ratio: 210 / 297; background: #fff; padding: 22px; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+  .bar { height: 8px; background: #cfd4da; border-radius: 2px; }
+  .bar.t { height: 20px; width: 60%; background: var(--accent); }
+  .bar.s { width: 40%; }
+  .h { height: 7px; width: 45%; background: var(--accent); margin-top: 14px; }
+  .sobre .bar.t { background: #222; }
+  .sobre .h { background: #222; width: 100%; height: 2px; }
+  .moderne { padding: 0; display: grid; grid-template-columns: 32% 1fr; gap: 0; }
+  .moderne .lat { background: var(--accent); }
+  .moderne .contenu { padding: 22px; display: flex; flex-direction: column; gap: 9px; }
+
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } .droite { order: -1; } }
+</style>
+</head>
+<body>
+<header>CV Builder</header>
+<main>
+  <section class="gauche">
+    <h1>Ton CV, prêt en quelques minutes</h1>
+    <p class="promesse">Gratuit, sans compte. Tes données restent sur ton ordinateur.</p>
+    <div id="liste"></div>
+    <label class="couleur">Couleur d'accent <input type="color" id="couleur" value="#1f4e79"></label>
+    <button class="commencer" id="go">Commencer avec ce modèle</button>
+    <p class="liens">
+      <a onclick="alert('Charge un CV exemple fictif déjà rempli (F13)')">Partir d'un exemple</a>
+      <a onclick="alert('Importe un fichier JSON (F7)')">Reprendre un CV</a>
+    </p>
+  </section>
+  <section class="droite">
+    <p class="etiquette">Aperçu du modèle (exemple fictif)</p>
+    <div class="cadre" id="apercu"></div>
+  </section>
+</main>
+<script>
+  const modeles = [
+    { id: 'classique', nom: 'Classique', desc: 'Équilibré, une touche de couleur sur les titres.' },
+    { id: 'sobre', nom: 'Sobre (ATS)', desc: 'Une colonne, conçu pour les logiciels de tri.' },
+    { id: 'moderne', nom: 'Moderne', desc: 'Colonne latérale colorée, plus de personnalité.' }
+  ];
+  let choisi = modeles[0];
+  function mini(id) {
+    const corps = '<div class="bar t"></div><div class="bar s"></div><div class="h"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="h"></div><div class="bar"></div><div class="bar"></div><div class="h"></div><div class="bar"></div><div class="bar"></div>';
+    if (id === 'moderne') return '<div class="mini moderne"><div class="lat"></div><div class="contenu">' + corps + '</div></div>';
+    return '<div class="mini ' + id + '">' + corps + '</div>';
+  }
+  function afficher() {
+    document.getElementById('liste').innerHTML = modeles.map(m =>
+      '<button class="option ' + (m === choisi ? 'actif' : '') + '" data-id="' + m.id + '"><b>' + m.nom + '</b><span>' + m.desc + '</span></button>').join('');
+    document.getElementById('apercu').innerHTML = mini(choisi.id);
+    document.querySelectorAll('.option').forEach(b => b.addEventListener('click', () => {
+      choisi = modeles.find(m => m.id === b.dataset.id); afficher();
+    }));
+  }
+  document.getElementById('couleur').addEventListener('input', e => document.documentElement.style.setProperty('--accent', e.target.value));
+  document.getElementById('go').addEventListener('click', () => alert('Dans la vraie application : ouvre l\'éditeur avec le modèle « ' + choisi.nom + ' »'));
+  afficher();
+</script>
+</body>
+</html>

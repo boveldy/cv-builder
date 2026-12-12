@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Téléchargement C : panneau latéral</title>
+<style>
+  :root { --accent: #1f4e79; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #222; background: #dfe3e8; height: 100vh; overflow: hidden; }
+  .haut { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #fff; border-bottom: 1px solid #ccd; }
+  .haut .logo { font-weight: bold; color: var(--accent); margin-right: auto; }
+  .haut button { padding: 8px 16px; background: var(--accent); color: #fff; border: 0; border-radius: 6px; font-size: 14px; cursor: pointer; }
+
+  /* L'aperçu reste visible a gauche pendant qu'on exporte : on voit exactement ce qu'on telecharge */
+  .scene { display: flex; justify-content: center; padding: 24px; transition: padding-right .25s; }
+  body.ouvert .scene { padding-right: 404px; }
+  .mini { width: 320px; aspect-ratio: 210 / 297; background: #fff; padding: 24px; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+  .bar { height: 8px; background: #cfd4da; border-radius: 2px; }
+  .bar.t { height: 20px; width: 60%; background: var(--accent); }
+  .h { height: 6px; width: 45%; background: var(--accent); margin-top: 12px; }
+
+  /* Le panneau glisse depuis la droite : translateX(100%) = cache hors de l'ecran */
+  .panneau { position: fixed; top: 0; right: 0; width: 380px; max-width: 100%; height: 100vh; background: #fff; box-shadow: -4px 0 20px rgba(0,0,0,.25); transform: translateX(100%); transition: transform .25s; display: flex; flex-direction: column; }
+  body.ouvert .panneau { transform: translateX(0); }
+  .panneau .tete { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #e3e6ea; }
+  .panneau h2 { margin: 0; font-size: 19px; }
+  .panneau .tete button { border: 0; background: none; font-size: 22px; cursor: pointer; color: #667; }
+  .onglets { display: flex; border-bottom: 1px solid #e3e6ea; }
+  .onglets button { flex: 1; padding: 12px; border: 0; background: none; font-size: 14px; cursor: pointer; border-bottom: 3px solid transparent; color: #667; }
+  .onglets button.actif { color: var(--accent); border-bottom-color: var(--accent); font-weight: bold; }
+  .contenu { padding: 20px; flex: 1; overflow-y: auto; font-size: 14px; }
+  .contenu p { color: #556; line-height: 1.5; }
+  .contenu label { font-size: 12px; color: #556; display: block; margin-top: 12px; }
+  .contenu input[type=text] { width: 100%; padding: 8px; font-size: 14px; border: 1px solid #bbc; border-radius: 4px; }
+  .badge { display: inline-block; margin: 4px 6px 0 0; padding: 4px 10px; background: #e8f4ea; color: #2a7d2a; border-radius: 14px; font-size: 12px; }
+  .primaire { width: 100%; padding: 13px; margin-top: 18px; background: var(--accent); color: #fff; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; }
+  .secondaire { width: 100%; padding: 10px; margin-top: 10px; background: #fff; color: var(--accent); border: 2px solid var(--accent); border-radius: 8px; font-size: 14px; cursor: pointer; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="haut"><span class="logo">CV Builder (maquette)</span><button id="ouvrir">Exporter</button></div>
+
+<div class="scene"><div class="mini"><div class="bar t"></div><div class="bar" style="width:40%"></div><div class="h"></div><div class="bar"></div><div class="bar"></div><div class="h"></div><div class="bar"></div><div class="bar"></div><div class="h"></div><div class="bar"></div></div></div>
+
+<aside class="panneau" aria-label="Exporter">
+  <div class="tete"><h2>Exporter</h2><button id="x" aria-label="Fermer">×</button></div>
+  <div class="onglets">
+    <button class="actif" data-o="pdf">PDF</button>
+    <button data-o="json">Mes données (JSON)</button>
+  </div>
+
+  <div class="contenu" id="o-pdf">
+    <span class="badge">✓ 1 page</span><span class="badge">✓ Texte sélectionnable</span><span class="badge">✓ A4</span>
+    <label>Nom du fichier<input type="text" value="CV_Prenom_Nom"></label>
+    <button class="primaire" onclick="alert('window.print() : Enregistrer en PDF')">Télécharger le PDF</button>
+  </div>
+
+  <div class="contenu" id="o-json" hidden>
+    <p>Le fichier JSON contient toutes tes informations. Il te permet de <b>reprendre ton CV plus tard</b>, de le copier sur un autre ordinateur ou d'en garder une copie de sécurité.</p>
+    <button class="primaire" onclick="alert('Télécharge le fichier JSON (F7)')">Exporter mes données</button>
+    <button class="secondaire" onclick="alert('Importe un fichier JSON (F7)')">Importer un fichier</button>
+  </div>
+</aside>
+
+<script>
+  const corps = document.body;
+  document.getElementById('ouvrir').onclick = () => corps.classList.toggle('ouvert');
+  document.getElementById('x').onclick = () => corps.classList.remove('ouvert');
+  document.querySelectorAll('.onglets button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.onglets button').forEach(x => x.classList.toggle('actif', x === b));
+    document.getElementById('o-pdf').hidden = b.dataset.o !== 'pdf';
+    document.getElementById('o-json').hidden = b.dataset.o !== 'json';
+  });
+</script>
+</body>
+</html>

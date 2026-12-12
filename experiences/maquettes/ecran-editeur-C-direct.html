@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette C : édition directe</title>
+<style>
+  :root { --accent: #1f4e79; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #222; background: #dfe3e8; min-height: 100vh; }
+
+  /* Barre d'outils collée en haut : TOUT est ici, il n'y a pas de formulaire */
+  .outils { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #ccd; }
+  .outils .logo { font-weight: bold; color: var(--accent); margin-right: auto; }
+  .outils label { font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  .outils button, .outils select { font-size: 13px; padding: 6px 10px; cursor: pointer; }
+  .outils .pdf { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; font-size: 14px; }
+
+  .alerte { background: #fff3cd; border-bottom: 1px solid #e0b100; color: #664d00; padding: 8px 16px; font-size: 13px; text-align: center; }
+  .alerte[hidden] { display: none; }
+
+  .scene { display: flex; flex-direction: column; align-items: center; padding: 20px 10px 40px; }
+  .conseil { font-size: 13px; color: #556; margin-bottom: 12px; }
+
+  /* La page A4, plus grande que dans les variantes A et B : c'est elle qui sert de formulaire */
+  .cadre { width: 635px; height: 898px; }               /* 794 x 0.8 / 1123 x 0.8 */
+  .page { width: 210mm; height: 297mm; background: #fff; padding: 14mm; overflow: hidden; transform: scale(0.8); transform-origin: top left; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .page h1 { margin: 0; font-size: 24pt; color: var(--accent); }
+  .page .titre { margin: 1mm 0 6mm; font-size: 12pt; color: #555; }
+  .page h2 { font-size: 12pt; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 1mm; margin: 6mm 0 3mm; }
+  .page p { font-size: 10pt; line-height: 1.45; margin: 0 0 2mm; white-space: pre-wrap; }
+  .entete { display: flex; gap: 8mm; align-items: center; }
+  .photo { width: 30mm; height: 30mm; border-radius: 50%; background: var(--accent); opacity: .35; flex: none; }
+
+  /* Les zones modifiables : un survol les met en évidence, comme un champ de formulaire invisible */
+  [contenteditable] { outline: 2px dashed transparent; border-radius: 2px; cursor: text; }
+  [contenteditable]:hover { outline-color: #9bb; }
+  [contenteditable]:focus { outline: 2px solid var(--accent); background: #f4f9ff; }
+
+  .section-bloc { position: relative; }
+  .section-bloc .suppr { position: absolute; right: 0; top: 0; border: 0; background: #fdd; color: #a00; border-radius: 4px; cursor: pointer; font-size: 11px; display: none; }
+  .section-bloc:hover .suppr { display: block; }
+
+  @media print { .outils, .alerte, .conseil { display: none; } body { background: #fff; } .cadre { width: auto; height: auto; } .page { transform: none; box-shadow: none; } }
+  @media (max-width: 700px) { .cadre { width: 100%; max-width: 635px; } }
+</style>
+</head>
+<body>
+
+<div class="outils">
+  <span class="logo">CV Builder (maquette C)</span>
+  <label>Modèle <select><option>Classique</option><option>Sobre (ATS)</option><option>Moderne</option></select></label>
+  <label>Couleur <input type="color" id="couleur" value="#1f4e79"></label>
+  <label><input type="checkbox" id="sansPhoto"> Sans photo</label>
+  <button id="ajout">+ Ajouter une section</button>
+  <button>Exporter JSON</button>
+  <button class="pdf" onclick="alert('Dans la vraie application : window.print()')">Télécharger le PDF</button>
+</div>
+
+<div class="alerte" id="alerte" hidden>⚠ Ton CV dépasse une page : raccourcis un texte.</div>
+
+<div class="scene">
+  <p class="conseil">Clique directement sur un texte de la page pour le modifier.</p>
+  <div class="cadre">
+    <div class="page" id="page">
+      <div class="entete">
+        <div class="photo" id="photo"></div>
+        <div>
+          <h1 contenteditable="true" spellcheck="false">Prénom Nom</h1>
+          <p class="titre" contenteditable="true" spellcheck="false">Étudiant en informatique, à la recherche d'un stage</p>
+          <p contenteditable="true" spellcheck="false">prenom.nom@exemple.com</p>
+        </div>
+      </div>
+
+      <div id="sections">
+        <div class="section-bloc">
+          <h2 contenteditable="true" spellcheck="false">Profil</h2>
+          <p contenteditable="true" spellcheck="false">Exemple fictif de résumé. Étudiant motivé, à l'aise avec les données et le développement web.</p>
+        </div>
+        <div class="section-bloc">
+          <h2 contenteditable="true" spellcheck="false">Expériences</h2>
+          <p contenteditable="true" spellcheck="false">Clique ici pour écrire une expérience.</p>
+        </div>
+        <div class="section-bloc">
+          <h2 contenteditable="true" spellcheck="false">Formation</h2>
+          <p contenteditable="true" spellcheck="false">Clique ici pour écrire une formation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Ici, il n'y a plus de formulaire : le texte "vit" directement dans la page.
+  // Le script ne fait que : changer la couleur, masquer la photo, ajouter des sections, vérifier le dépassement.
+  const page = document.getElementById('page');
+
+  function verifier() {
+    document.getElementById('alerte').hidden = !(page.scrollHeight > page.clientHeight);
+  }
+  function appliquer() {
+    document.documentElement.style.setProperty('--accent', document.getElementById('couleur').value);
+    document.getElementById('photo').style.display = document.getElementById('sansPhoto').checked ? 'none' : 'block';
+    verifier();
+  }
+
+  document.getElementById('couleur').addEventListener('input', appliquer);
+  document.getElementById('sansPhoto').addEventListener('input', appliquer);
+  page.addEventListener('input', verifier);                // à chaque frappe dans la page
+
+  document.getElementById('ajout').addEventListener('click', () => {
+    const bloc = document.createElement('div');
+    bloc.className = 'section-bloc';
+    bloc.innerHTML = '<button class="suppr">Supprimer</button>' +
+      '<h2 contenteditable="true" spellcheck="false">Nouvelle section</h2>' +
+      '<p contenteditable="true" spellcheck="false">Écris ici.</p>';
+    bloc.querySelector('.suppr').addEventListener('click', () => { bloc.remove(); verifier(); });
+    document.getElementById('sections').appendChild(bloc);
+    verifier();
+  });
+  appliquer();
+</script>
+</body>
+</html>

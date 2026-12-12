@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Téléchargement B : vérifications avant export</title>
+<style>
+  :root { --accent: #1f4e79; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #222; background: #eef0f3; }
+  .haut { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #fff; border-bottom: 1px solid #ccd; flex-wrap: wrap; }
+  .haut .logo { font-weight: bold; color: var(--accent); margin-right: auto; }
+  .haut button { padding: 8px 16px; background: var(--accent); color: #fff; border: 0; border-radius: 6px; font-size: 14px; cursor: pointer; }
+  .haut label { font-size: 13px; color: #556; }
+  .fond { padding: 60px 20px; text-align: center; color: #889; }
+
+  dialog { border: 0; border-radius: 12px; padding: 0; width: min(520px, 94vw); box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+  dialog::backdrop { background: rgba(20,30,45,.55); }
+  .tete { padding: 18px 22px; border-bottom: 1px solid #e3e6ea; }
+  .tete h2 { margin: 0 0 4px; font-size: 20px; }
+  .tete p { margin: 0; font-size: 13px; color: #667; }
+  ul.verifs { list-style: none; margin: 0; padding: 14px 22px; }
+  ul.verifs li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0f2f4; font-size: 14px; }
+  ul.verifs li:last-child { border: 0; }
+  .ico { flex: none; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; color: #fff; font-size: 14px; }
+  .ok .ico { background: #2a9d4a; } .attention .ico { background: #e09b00; }
+  li small { display: block; color: #778; margin-top: 2px; }
+  .actions { padding: 8px 22px 22px; display: grid; gap: 10px; }
+  .primaire { padding: 13px; background: var(--accent); color: #fff; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; }
+  .secondaire { padding: 10px; background: #fff; color: #555; border: 2px solid #ccd; border-radius: 8px; font-size: 14px; cursor: pointer; }
+  .json { padding: 12px 22px; background: #f6f8fa; border-top: 1px solid #e3e6ea; font-size: 13px; color: #556; border-radius: 0 0 12px 12px; }
+  .json a { color: var(--accent); text-decoration: underline; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="haut">
+  <span class="logo">CV Builder (maquette)</span>
+  <label>Simuler : <select id="etat"><option value="ok">CV d'une page</option><option value="long">CV trop long</option></select></label>
+  <button id="ouvrir">Télécharger</button>
+</div>
+<div class="fond">Ici se trouve l'éditeur.<br>Choisis un état en haut, puis clique sur « Télécharger ».</div>
+
+<dialog id="d">
+  <div class="tete"><h2>Avant de télécharger</h2><p>Nous avons vérifié ton CV pour toi.</p></div>
+  <ul class="verifs" id="verifs"></ul>
+  <div class="actions" id="actions"></div>
+  <div class="json">Pour reprendre ton CV plus tard, <a onclick="alert('Télécharge le fichier JSON (F7)')">enregistre aussi ton fichier de données (JSON)</a>.</div>
+</dialog>
+
+<script>
+  const d = document.getElementById('d');
+
+  // Les "verifications" sont une simple liste calculée a partir de l'etat du CV.
+  function verifications(etat) {
+    return [
+      etat === 'ok'
+        ? { ok: true,  titre: 'Le CV tient sur une page', detail: 'Les recruteurs apprécient les CV courts.' }
+        : { ok: false, titre: 'Le CV dépasse une page', detail: 'Environ un tiers de page en trop : le PDF aura 2 pages.' },
+      { ok: true,  titre: 'Le texte est sélectionnable', detail: 'Les logiciels de tri (ATS) pourront le lire.' },
+      { ok: true,  titre: 'Adresse email renseignée', detail: '' },
+      { ok: false, titre: 'Pas de numéro de téléphone', detail: 'Facultatif, mais utile aux recruteurs.' }
+    ];
+  }
+
+  function remplir() {
+    const etat = document.getElementById('etat').value;
+    document.getElementById('verifs').innerHTML = verifications(etat).map(v =>
+      '<li class="' + (v.ok ? 'ok' : 'attention') + '"><span class="ico">' + (v.ok ? '✓' : '!') + '</span><div>' + v.titre +
+      (v.detail ? '<small>' + v.detail + '</small>' : '') + '</div></li>').join('');
+
+    // Le bouton principal change selon la situation : s'il y a un vrai probleme, on invite a corriger d'abord.
+    document.getElementById('actions').innerHTML = etat === 'ok'
+      ? '<button class="primaire" onclick="alert(\'window.print() : Enregistrer en PDF\')">Télécharger le PDF</button><button class="secondaire" onclick="d.close()">Retour à l\'édition</button>'
+      : '<button class="primaire" onclick="d.close()">Retour pour raccourcir</button><button class="secondaire" onclick="alert(\'Télécharge un PDF de 2 pages\')">Télécharger quand même</button>';
+  }
+
+  document.getElementById('ouvrir').onclick = () => { remplir(); d.showModal(); };
+</script>
+</body>
+</html>

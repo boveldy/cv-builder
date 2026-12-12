@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : écran éditeur</title>
+<style>
+  /* La couleur d'accent est une VARIABLE CSS : la changer une fois la change partout (formulaire + aperçu) */
+  :root { --accent: #1f4e79; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #222; background: #eef0f3; height: 100vh; display: flex; flex-direction: column; }
+
+  /* ---------- Barre du haut : réglages d'apparence ---------- */
+  .haut { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #ccd; }
+  .haut .logo { font-weight: bold; color: var(--accent); margin-right: auto; }
+  .haut label { font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  .haut button, .haut select { font-size: 13px; padding: 6px 10px; }
+
+  /* ---------- Deux colonnes : formulaire | aperçu ---------- */
+  .corps { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+  .formulaire { padding: 16px; overflow-y: auto; background: #fff; }
+  .apercu { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+  /* Sections repliables : <details> est natif en HTML, aucun JavaScript nécessaire */
+  details { border: 1px solid #ccd; border-radius: 6px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 10px 12px; font-weight: bold; background: #f5f6f8; }
+  .champs { padding: 12px; display: grid; gap: 10px; }
+  .champs label { font-size: 12px; color: #555; display: grid; gap: 4px; }
+  .champs input[type=text], .champs textarea { font-size: 14px; padding: 7px; border: 1px solid #bbc; border-radius: 4px; width: 100%; font-family: inherit; }
+  .bientot { font-size: 12px; color: #888; padding: 10px 12px; }
+
+  /* ---------- Aperçu : une page A4 réduite ---------- */
+  /* L'A4 fait 794 x 1123 px. On la réduit avec scale() pour qu'elle tienne dans la colonne. */
+  .cadre { width: 476px; height: 674px; }                 /* 794 x 0.6  /  1123 x 0.6 */
+  .page {
+    width: 210mm; height: 297mm; background: #fff; padding: 14mm; overflow: hidden;
+    transform: scale(0.6); transform-origin: top left; box-shadow: 0 0 0 1px #bbb;
+  }
+  .page h1 { margin: 0; font-size: 24pt; color: var(--accent); }
+  .page .titre { margin: 1mm 0 6mm; font-size: 12pt; color: #555; }
+  .page h2 { font-size: 12pt; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 1mm; margin: 6mm 0 3mm; }
+  .page p { font-size: 10pt; line-height: 1.45; margin: 0 0 2mm; white-space: pre-wrap; }
+  .entete { display: flex; gap: 8mm; align-items: center; }
+  .photo { width: 30mm; height: 30mm; border-radius: 50%; background: var(--accent); opacity: .35; flex: none; }
+
+  .alerte { background: #fff3cd; border: 1px solid #e0b100; color: #664d00; padding: 8px 12px; border-radius: 6px; font-size: 13px; width: 476px; }
+  .alerte[hidden] { display: none; }
+  .pdf { font-size: 14px; padding: 10px 18px; background: var(--accent); color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+
+  .bas { padding: 6px 16px; font-size: 12px; color: #567; background: #fff; border-top: 1px solid #ccd; }
+
+  /* ---------- Téléphone : un seul panneau à la fois ---------- */
+  .onglets { display: none; }
+  @media (max-width: 800px) {
+    .corps { grid-template-columns: 1fr; }
+    .onglets { display: flex; background: #fff; border-bottom: 1px solid #ccd; }
+    .onglets button { flex: 1; padding: 10px; border: 0; background: #fff; font-size: 14px; cursor: pointer; }
+    .onglets button.actif { border-bottom: 3px solid var(--accent); font-weight: bold; }
+    body[data-vue="formulaire"] .apercu { display: none; }
+    body[data-vue="apercu"] .formulaire { display: none; }
+    .cadre { width: 100%; max-width: 476px; }
+  }
+</style>
+</head>
+<body data-vue="formulaire">
+
+<!-- Barre du haut -->
+<div class="haut">
+  <span class="logo">CV Builder (maquette)</span>
+  <label>Modèle
+    <select><option>Classique</option><option>Sobre (ATS)</option><option>Moderne</option></select>
+  </label>
+  <label>Couleur <input type="color" id="couleur" value="#1f4e79"></label>
+  <label>Police
+    <select><option>Arial</option><option>Georgia</option><option>Verdana</option></select>
+  </label>
+  <button>Importer JSON</button>
+  <button>Exporter JSON</button>
+</div>
+
+<!-- Visible seulement sur téléphone -->
+<div class="onglets">
+  <button id="ong-form" class="actif" onclick="vue('formulaire')">Formulaire</button>
+  <button id="ong-apercu" onclick="vue('apercu')">Aperçu</button>
+</div>
+
+<div class="corps">
+
+  <!-- ===== Colonne gauche : le formulaire ===== -->
+  <section class="formulaire">
+    <details open>
+      <summary>Informations personnelles</summary>
+      <div class="champs">
+        <label>Nom complet <input type="text" id="nom" value="Prénom Nom"></label>
+        <label>Titre / poste visé <input type="text" id="titre" value="Étudiant en informatique, à la recherche d'un stage"></label>
+        <label>Email <input type="text" id="email" value="prenom.nom@exemple.com"></label>
+        <label><span><input type="checkbox" id="sansPhoto"> Sans photo</span></label>
+      </div>
+    </details>
+
+    <details open>
+      <summary>Résumé</summary>
+      <div class="champs">
+        <label>Quelques lignes sur toi
+          <textarea id="resume" rows="5">Exemple fictif de résumé. Étudiant motivé, à l'aise avec les données et le développement web.</textarea>
+        </label>
+        <small style="color:#888">Astuce : écris beaucoup de texte ici pour voir l'alerte de dépassement apparaître.</small>
+      </div>
+    </details>
+
+    <details><summary>Expériences</summary><div class="bientot">Maquette : cette section sera détaillée plus tard.</div></details>
+    <details><summary>Formations</summary><div class="bientot">Maquette : cette section sera détaillée plus tard.</div></details>
+    <details><summary>Projets</summary><div class="bientot">Maquette : cette section sera détaillée plus tard.</div></details>
+    <details><summary>Compétences</summary><div class="bientot">Maquette : cette section sera détaillée plus tard.</div></details>
+    <details><summary>Langues, certifications</summary><div class="bientot">Maquette : cette section sera détaillée plus tard.</div></details>
+  </section>
+
+  <!-- ===== Colonne droite : l'aperçu ===== -->
+  <section class="apercu">
+    <div class="alerte" id="alerte" hidden>⚠ Ton CV dépasse une page : raccourcis un texte.</div>
+    <div class="cadre">
+      <div class="page" id="page">
+        <div class="entete">
+          <div class="photo" id="photo"></div>
+          <div>
+            <h1 id="p-nom"></h1>
+            <p class="titre" id="p-titre"></p>
+            <p id="p-email"></p>
+          </div>
+        </div>
+        <h2>Profil</h2>
+        <p id="p-resume"></p>
+        <h2>Expériences</h2>
+        <p>(sera rempli par le formulaire)</p>
+        <h2>Formation</h2>
+        <p>(sera rempli par le formulaire)</p>
+      </div>
+    </div>
+    <button class="pdf" onclick="alert('Dans la vraie application, ceci lancera window.print() comme dans le test PDF.')">Télécharger le PDF</button>
+  </section>
+
+</div>
+
+<div class="bas">Sauvegardé automatiquement (maquette : rien n'est réellement sauvegardé)</div>
+
+<script>
+  // PRINCIPE : on lit les données dans le formulaire, puis on redessine l'aperçu a partir de ces donnees.
+  // C'est la meme idee que React, version tres simplifiee, ecrite a la main.
+
+  function lireDonnees() {                          // 1. les "données" = ce que contient le formulaire
+    return {
+      nom:      document.getElementById('nom').value,
+      titre:    document.getElementById('titre').value,
+      email:    document.getElementById('email').value,
+      resume:   document.getElementById('resume').value,
+      sansPhoto: document.getElementById('sansPhoto').checked,
+      couleur:  document.getElementById('couleur').value
+    };
+  }
+
+  function dessiner() {                             // 2. on redessine l'aperçu a partir des données
+    const d = lireDonnees();
+    document.getElementById('p-nom').textContent    = d.nom;
+    document.getElementById('p-titre').textContent  = d.titre;
+    document.getElementById('p-email').textContent  = d.email;
+    document.getElementById('p-resume').textContent = d.resume;
+    document.getElementById('photo').style.display  = d.sansPhoto ? 'none' : 'block';
+    document.documentElement.style.setProperty('--accent', d.couleur);
+
+    // 3. alerte : si le contenu est plus haut que la page A4, il est coupé -> on prévient
+    const page = document.getElementById('page');
+    document.getElementById('alerte').hidden = !(page.scrollHeight > page.clientHeight);
+  }
+
+  // À chaque frappe ou changement, on redessine
+  document.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', dessiner));
+  dessiner();
+
+  // Bascule formulaire / aperçu sur téléphone
+  function vue(v) {
+    document.body.dataset.vue = v;
+    document.getElementById('ong-form').classList.toggle('actif', v === 'formulaire');
+    document.getElementById('ong-apercu').classList.toggle('actif', v === 'apercu');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Téléchargement A : récapitulatif simple</title>
+<style>
+  :root { --accent: #1f4e79; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #222; background: #eef0f3; }
+  .haut { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #fff; border-bottom: 1px solid #ccd; }
+  .haut .logo { font-weight: bold; color: var(--accent); margin-right: auto; }
+  .haut button { padding: 8px 16px; background: var(--accent); color: #fff; border: 0; border-radius: 6px; font-size: 14px; cursor: pointer; }
+  .fond { padding: 60px 20px; text-align: center; color: #889; }
+
+  /* <dialog> : la fenetre modale native. showModal() assombrit le fond, bloque les clics derriere, Echap la ferme. */
+  dialog { border: 0; border-radius: 12px; padding: 0; width: min(640px, 94vw); box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+  dialog::backdrop { background: rgba(20,30,45,.55); }
+  .tete { padding: 18px 22px; border-bottom: 1px solid #e3e6ea; display: flex; justify-content: space-between; align-items: center; }
+  .tete h2 { margin: 0; font-size: 20px; }
+  .tete button { border: 0; background: none; font-size: 22px; cursor: pointer; color: #667; }
+  .corps { padding: 22px; display: grid; grid-template-columns: 150px 1fr; gap: 22px; }
+  .mini { width: 100%; aspect-ratio: 210 / 297; background: #fff; border: 1px solid #ccd; padding: 10px; display: flex; flex-direction: column; gap: 5px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .bar { height: 4px; background: #cfd4da; border-radius: 2px; }
+  .bar.t { height: 10px; width: 60%; background: var(--accent); }
+  .h { height: 3px; width: 45%; background: var(--accent); margin-top: 6px; }
+  dl { margin: 0 0 14px; font-size: 14px; display: grid; grid-template-columns: 95px 1fr; gap: 8px; }
+  dt { color: #778; } dd { margin: 0; font-weight: bold; }
+  input[type=text] { width: 100%; padding: 7px; font-size: 14px; border: 1px solid #bbc; border-radius: 4px; }
+  .primaire { width: 100%; padding: 13px; background: var(--accent); color: #fff; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 6px; }
+  .secondaire { width: 100%; padding: 10px; background: #fff; color: var(--accent); border: 2px solid var(--accent); border-radius: 8px; font-size: 14px; cursor: pointer; margin-top: 10px; }
+  .astuce { margin: 14px 22px 22px; padding: 10px 14px; background: #eef5fc; border-left: 4px solid var(--accent); font-size: 13px; color: #345; border-radius: 4px; }
+  .retour { display: block; margin: 0 auto 18px; background: none; border: 0; color: #667; text-decoration: underline; cursor: pointer; font-size: 13px; }
+  @media (max-width: 520px) { .corps { grid-template-columns: 1fr; } .mini { max-width: 120px; } }
+</style>
+</head>
+<body>
+<div class="haut"><span class="logo">CV Builder (maquette)</span><button id="ouvrir">Télécharger</button></div>
+<div class="fond">Ici se trouve l'éditeur.<br>Clique sur « Télécharger » en haut à droite.</div>
+
+<dialog id="d">
+  <div class="tete"><h2>Ton CV est prêt</h2><button id="x" aria-label="Fermer">×</button></div>
+  <div class="corps">
+    <div class="mini"><div class="bar t"></div><div class="bar" style="width:40%"></div><div class="h"></div><div class="bar"></div><div class="bar"></div><div class="h"></div><div class="bar"></div><div class="bar"></div><div class="h"></div><div class="bar"></div></div>
+    <div>
+      <dl><dt>Modèle</dt><dd>Classique</dd><dt>Longueur</dt><dd style="color:#2a7d2a">✓ 1 page</dd><dt>Format</dt><dd>PDF, A4</dd></dl>
+      <label style="font-size:12px;color:#556">Nom du fichier<input type="text" value="CV_Prenom_Nom"></label>
+      <button class="primaire" onclick="alert('Dans la vraie application : window.print() puis Enregistrer en PDF')">Télécharger le PDF</button>
+      <button class="secondaire" onclick="alert('Télécharge le fichier JSON des données (F7)')">Enregistrer mon fichier JSON</button>
+    </div>
+  </div>
+  <p class="astuce"><b>Pense à ton fichier JSON.</b> Il contient toutes tes données : avec lui, tu pourras reprendre ton CV plus tard, même sur un autre ordinateur.</p>
+  <button class="retour" id="retour">← Retour à l'édition</button>
+</dialog>
+
+<script>
+  const d = document.getElementById('d');
+  document.getElementById('ouvrir').onclick = () => d.showModal();
+  document.getElementById('x').onclick = () => d.close();
+  document.getElementById('retour').onclick = () => d.close();
+</script>
+</body>
+</html>
