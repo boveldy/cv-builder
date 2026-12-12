@@ -151,8 +151,12 @@ function ContactBandeau({ person }) {
   const coordonnees = [person.email, person.phone, person.location].filter(
     Boolean,
   )
-  const liens = person.links ?? []
-  const details = person.details ?? []
+  // Un lien sans adresse ou un détail sans valeur ne s'imprime pas (cas d'un
+  // élément tout juste ajouté dans le formulaire, encore vide).
+  const liens = (person.links ?? []).filter((lien) => lien.url?.trim())
+  const details = (person.details ?? []).filter((detail) =>
+    detail.value?.trim(),
+  )
 
   if (coordonnees.length + liens.length + details.length === 0) return null
 
@@ -160,17 +164,19 @@ function ContactBandeau({ person }) {
     <section>
       <h2>{fr.contact}</h2>
       <ul className="cv-contact">
-        {coordonnees.map((ligne) => (
-          <li key={ligne}>{ligne}</li>
+        {coordonnees.map((ligne, i) => (
+          <li key={i}>{ligne}</li>
         ))}
         {liens.map((lien) => (
           <li key={lien.id}>
-            {lien.label} : <Lien url={lien.url} />
+            {lien.label && `${lien.label} : `}
+            <Lien url={lien.url} />
           </li>
         ))}
         {details.map((detail) => (
           <li key={detail.id}>
-            {detail.label} : {detail.value}
+            {detail.label && `${detail.label} : `}
+            {detail.value}
           </li>
         ))}
       </ul>

@@ -24,7 +24,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 **Livrable** : une page qui affiche un CV à partir d'un fichier JSON.
 
 ## Étape 2 : Éditeur (L)
-- [ ] Formulaire complet (infos, expériences, formations, projets, compétences, langues, certifications)
+- [ ] Formulaire complet (infos, expériences, formations, projets, compétences, langues, certifications). Fait en 3 temps : (1) infos personnelles, liens et détails : fait le 12/12 ; (2) résumé et sections en entrées (expériences, formations, projets, certifications) ; (3) compétences, langues, centres d'intérêt
 - [x] Aperçu en direct (12/12 : le CV est un seul objet dans l'état de `App` ; `src/cv/modifier.js` change un champ sans toucher à l'original ; `src/editeur/Formulaire.jsx` demande les changements ; testé avec le champ « Nom »)
 - [ ] Alerte de dépassement d'une page
 - [ ] Sauvegarde automatique dans le navigateur

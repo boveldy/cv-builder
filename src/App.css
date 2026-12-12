@@ -30,15 +30,92 @@
 }
 
 .panneau {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
   padding: var(--s5);
   background: var(--surface);
   border-right: 1px solid var(--border);
-  min-height: calc(100vh - 73px);
+}
+
+/* Écrit après la règle de base, sinon celle-ci l'emporterait. */
+@media (max-width: 900px) {
+  .panneau {
+    position: static;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
 }
 
 .panneau h2 {
   margin: 0 0 var(--s4);
   font-size: 1.1em;
+}
+
+/* Blocs qui s'ouvrent et se ferment (balise <details>). */
+.repliable {
+  margin-bottom: var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.repliable > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--s4);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.repliable > summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.repliable-contenu {
+  padding: var(--s2) var(--s4) var(--s4);
+  border-top: 1px solid var(--border);
+}
+
+/* Listes d'éléments : liens, détails... */
+.liste {
+  margin-top: var(--s5);
+}
+
+.liste h3 {
+  margin: 0 0 var(--s3);
+  font-size: 1em;
+}
+
+.liste-element {
+  margin-bottom: var(--s3);
+  padding: var(--s3);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.liste-element .champ:last-of-type {
+  margin-bottom: var(--s2);
+}
+
+.bouton-supprimer {
+  min-height: 44px;
+  padding: 0 var(--s3);
+  font: inherit;
+  color: var(--danger);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.bouton-supprimer:hover {
+  background: var(--danger-bg);
+  border-color: var(--danger);
 }
 
 .champ {
