@@ -1,6 +1,8 @@
 import { fr } from '../textes/fr.js'
 import { nouvelId } from '../cv/modifier.js'
 import Champ from './Champ.jsx'
+import DialogueConfirmation from './DialogueConfirmation.jsx'
+import { useState } from 'react'
 
 /*
   Une liste d'éléments à plusieurs champs, avec ajout et suppression.
@@ -25,15 +27,10 @@ function ListeDeChamps({
   libelleAjout,
   actions,
 }) {
+  const [aSupprimer, setASupprimer] = useState(null)
   function supprimer(element) {
-    // Supprimer est définitif (masquer ne l'est pas) : on confirme dès qu'il y a du contenu.
-    if (
-      aDuContenu(element, champs) &&
-      !window.confirm(fr.editeur.confirmerSuppression)
-    ) {
-      return
-    }
     actions.retirer(chemin, element.id)
+    setASupprimer(null)
   }
 
   function ajouter() {
@@ -62,7 +59,7 @@ function ListeDeChamps({
             type="button"
             className="bouton-supprimer"
             aria-label={fr.editeur.supprimerElement(titre, index + 1)}
-            onClick={() => supprimer(element)}
+            onClick={() => aDuContenu(element, champs) ? setASupprimer(element) : supprimer(element)}
           >
             {fr.editeur.supprimer}
           </button>
@@ -72,6 +69,12 @@ function ListeDeChamps({
       <button type="button" className="bouton-secondaire" onClick={ajouter}>
         {libelleAjout}
       </button>
+      <DialogueConfirmation
+        ouvert={Boolean(aSupprimer)}
+        message={fr.editeur.confirmerSuppression}
+        onAnnuler={() => setASupprimer(null)}
+        onConfirmer={() => supprimer(aSupprimer)}
+      />
     </section>
   )
 }

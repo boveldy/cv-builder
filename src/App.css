@@ -141,6 +141,68 @@
   border-radius: var(--radius);
 }
 
+.champ textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  resize: vertical;
+}
+
+.champ textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.liste-entrees fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--s2);
+}
+
+.liste-entrees legend {
+  padding: 0 var(--s1);
+  font-weight: 700;
+}
+
+.case-a-cocher {
+  display: flex;
+  gap: var(--s1);
+  align-items: center;
+  margin: var(--s2) 0;
+}
+
+.liste-puces {
+  margin: var(--s3) 0;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--border);
+}
+
+.liste-puces h4 { margin: 0 0 var(--s2); }
+.puce-edition { display: flex; align-items: flex-start; gap: var(--s2); }
+.puce-edition .champ { flex: 1; }
+
+.dialogue-confirmation {
+  width: min(440px, calc(100vw - 32px));
+  padding: var(--s5);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.dialogue-confirmation::backdrop { background: rgb(15 25 40 / 55%); }
+.dialogue-confirmation h2 { margin-top: 0; }
+.dialogue-actions { display: flex; justify-content: flex-end; gap: var(--s2); margin-top: var(--s5); }
+.bouton-danger {
+  min-height: 44px; padding: 0 var(--s4); font: inherit; font-weight: 700;
+  color: var(--on-primary); background: var(--danger); border: 1px solid var(--danger);
+  border-radius: var(--radius); cursor: pointer;
+}
+
 .champ input:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 1px;

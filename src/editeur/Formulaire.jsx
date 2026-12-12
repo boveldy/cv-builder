@@ -1,6 +1,7 @@
 import { fr } from '../textes/fr.js'
 import Champ from './Champ.jsx'
 import ListeDeChamps from './ListeDeChamps.jsx'
+import ListeDEntrees from './ListeDEntrees.jsx'
 import Repliable from './Repliable.jsx'
 
 /*
@@ -60,10 +61,45 @@ function InfosPersonnelles({ person, actions }) {
   )
 }
 
+function ContenuCV({ sections, actions }) {
+  return (
+    <>
+      <Repliable titre={fr.editeur.resume}>
+        <Champ
+          id="champ-resume"
+          libelle={fr.editeur.resume}
+          valeur={sections.summary?.content}
+          multiline
+          onChange={(valeur) => actions.changer(['sections', 'summary', 'content'], valeur)}
+        />
+      </Repliable>
+
+      {[
+        ['experiences', fr.editeur.experiences, 'experience', fr.editeur.ajouterExperience],
+        ['education', fr.editeur.formation, 'formation', fr.editeur.ajouterFormation],
+        ['projects', fr.editeur.projets, 'projet', fr.editeur.ajouterProjet],
+        ['certifications', fr.editeur.certifications, 'certification', fr.editeur.ajouterCertification],
+      ].map(([cle, titre, prefixe, libelleAjout]) => (
+        <Repliable key={cle} titre={titre}>
+          <ListeDEntrees
+            titre={titre}
+            chemin={['sections', cle, 'items']}
+            elements={sections[cle]?.items}
+            prefixe={prefixe}
+            libelleAjout={libelleAjout}
+            actions={actions}
+          />
+        </Repliable>
+      ))}
+    </>
+  )
+}
+
 function Formulaire({ cv, actions }) {
   return (
     <aside className="panneau no-print" aria-label={fr.editeur.titrePanneau}>
       <InfosPersonnelles person={cv.person} actions={actions} />
+      <ContenuCV sections={cv.sections} actions={actions} />
     </aside>
   )
 }
