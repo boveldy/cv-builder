@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "meta": { "language": "fr" },
+
+  "person": {
+    "name": "Prénom Nom",
+    "title": "Étudiant en informatique, à la recherche d'un stage",
+    "email": "prenom.nom@exemple.com",
+    "phone": "+000 00 000 00 00",
+    "location": "Ville, Pays",
+    "photo": "",
+    "links": [
+      { "id": "l1", "label": "GitHub", "url": "https://github.com/exemple" }
+    ],
+    "details": [
+      { "id": "d1", "label": "Permis", "value": "Permis B" }
+    ]
+  },
+
+  "sections": {
+    "summary": {
+      "type": "text",
+      "title": null,
+      "content": "Exemple fictif de résumé. Étudiant motivé, à l'aise avec les données et le développement web."
+    },
+    "experiences": {
+      "type": "entries",
+      "title": null,
+      "items": [
+        {
+          "id": "e1", "visible": true,
+          "title": "Stagiaire développeur", "subtitle": "Entreprise Exemple", "place": "Ville",
+          "start": "2026-03", "end": "", "current": true,
+          "text": "",
+          "bullets": [
+            "Développement d'une page de suivi pour une équipe de dix personnes.",
+            "Nettoyage et analyse d'un jeu de données de 50 000 lignes."
+          ],
+          "tags": ["React", "SQL"],
+          "link": ""
+        }
+      ]
+    },
+    "education": {
+      "type": "entries",
+      "title": null,
+      "items": [
+        {
+          "id": "f1", "visible": true,
+          "title": "Licence 3 Informatique, parcours Big Data", "subtitle": "Université Exemple", "place": "Ville",
+          "start": "2024-09", "end": "2027-06", "current": false,
+          "text": "", "bullets": [], "tags": [], "link": ""
+        }
+      ]
+    },
+    "projects": {
+      "type": "entries",
+      "title": null,
+      "items": [
+        {
+          "id": "p1", "visible": true,
+          "title": "Générateur de CV", "subtitle": "", "place": "",
+          "start": "", "end": "", "current": false,
+          "text": "Outil gratuit qui produit un CV en PDF directement dans le navigateur.",
+          "bullets": [],
+          "tags": ["React", "JavaScript"],
+          "link": "https://exemple.com/projet"
+        },
+        {
+          "id": "p2", "visible": true,
+          "title": "Analyse de ventes", "subtitle": "", "place": "",
+          "start": "", "end": "", "current": false,
+          "text": "Tableau de bord sur un jeu de données fictif.",
+          "bullets": [],
+          "tags": ["Python"],
+          "link": ""
+        }
+      ]
+    },
+    "certifications": {
+      "type": "entries",
+      "title": null,
+      "items": []
+    },
+    "skills": {
+      "type": "groups",
+      "title": null,
+      "items": [
+        { "id": "s1", "visible": true, "label": "Langages", "values": ["JavaScript", "Python", "SQL"] },
+        { "id": "s2", "visible": true, "label": "Outils", "values": ["Git", "GitHub"] }
+      ]
+    },
+    "languages": {
+      "type": "levels",
+      "title": null,
+      "items": [
+        { "id": "g1", "visible": true, "name": "Français", "level": "Langue maternelle" },
+        { "id": "g2", "visible": true, "name": "Anglais", "level": "Intermédiaire" }
+      ]
+    },
+    "interests": {
+      "type": "tags",
+      "title": null,
+      "items": [
+        { "id": "i1", "visible": true, "value": "Football" },
+        { "id": "i2", "visible": true, "value": "Lecture" }
+      ]
+    }
+  },
+
+  "profiles": {
+    "stage-data": {
+      "label": "Stage data",
+      "overrides": { "title": "Étudiant en Big Data, à la recherche d'un stage", "summary": null },
+      "selection": { "projects": ["p2"], "skills": ["s1"] }
+    }
+  },
+
+  "design": {
+    "template": "classique",
+    "accent": "#1f4e79",
+    "font": "Arial",
+    "showPhoto": true,
+    "sections": [
+      { "key": "summary", "visible": true },
+      { "key": "experiences", "visible": true },
+      { "key": "education", "visible": true },
+      { "key": "projects", "visible": true },
+      { "key": "certifications", "visible": true },
+      { "key": "skills", "visible": true },
+      { "key": "languages", "visible": true },
+      { "key": "interests", "visible": false }
+    ],
+    "options": {
+      "classique": { "headerAlign": "left" },
+      "moderne": { "photoShape": "round", "sidebarWidth": 32 }
+    }
+  }
+}
