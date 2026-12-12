@@ -1,0 +1,27 @@
+/*
+  Règles d'impression communes à tous les modèles de CV.
+  Chaque modèle gère sa propre feuille ; ici, seulement ce qui vaut pour tous.
+*/
+
+/* Le PDF fait exactement un A4, sans marge ajoutée par le navigateur. */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  /* Tout ce qui est de l'interface (barre, boutons) disparaît du PDF. */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Sans ceci, le navigateur supprime les couleurs de fond à l'impression. */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

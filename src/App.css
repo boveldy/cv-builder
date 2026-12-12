@@ -1,82 +1,48 @@
-/* Page de test des jetons. Aucune couleur écrite en dur. */
+/* Interface autour du CV. Uniquement des jetons de design. */
 
-.page {
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: var(--s5);
-}
-
-.carte {
-  max-width: 480px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
-  padding: var(--s5);
-}
-
-h1 {
-  margin: 0 0 var(--s2);
-  color: var(--primary);
-}
-
-.aide {
-  margin: 0 0 var(--s4);
-  font-size: var(--text-size-small);
-  color: var(--muted);
-}
-
-code {
-  background: var(--soft);
-  padding: 0 var(--s1);
-  border-radius: var(--radius);
-}
-
-.actions {
+.barre {
   display: flex;
-  gap: var(--s3);
-  margin-bottom: var(--s4);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s3) var(--s5);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 
-.bouton-principal,
-.bouton-contour {
+.zone-apercu {
+  padding: var(--s5);
+  overflow-x: auto;
+}
+
+/* La feuille est posée sur le fond de page, comme une feuille sur un bureau. */
+.zone-apercu > * {
+  box-shadow: var(--shadow);
+}
+
+.bouton-principal {
   min-height: 44px;
   padding: 0 var(--s4);
   font: inherit;
   font-weight: 700;
+  color: var(--on-primary);
+  background: var(--primary);
+  border: 1px solid var(--primary);
   border-radius: var(--radius);
   cursor: pointer;
-}
-
-.bouton-principal {
-  background: var(--primary);
-  color: var(--on-primary);
-  border: 1px solid var(--primary);
 }
 
 .bouton-principal:hover {
   background: var(--primary-hover);
 }
 
-.bouton-contour {
-  background: var(--surface);
-  color: var(--primary);
-  border: 1px solid var(--primary);
-}
+@media print {
+  .zone-apercu {
+    padding: 0;
+    overflow: visible;
+  }
 
-.bouton-contour:hover {
-  background: var(--soft);
-}
-
-.alerte {
-  margin: 0;
-  padding: var(--s3) var(--s4);
-  border-left: 4px solid;
-  border-radius: var(--radius);
-}
-
-.alerte-attention {
-  color: var(--warning);
-  background: var(--warning-bg);
+  .zone-apercu > * {
+    box-shadow: none;
+  }
 }

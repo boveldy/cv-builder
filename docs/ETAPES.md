@@ -17,7 +17,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [x] Définir le schéma de données JSON (12/12 : voir `docs/SCHEMA_DONNEES.md`, cinq types de sections, champ `version`)
 - [x] Un fichier d'exemple pré-rempli, **avec des données fictives** (12/12 : `exemples/cv-exemple.json`)
 - [x] Créer le projet React (avec Vite) et y poser les jetons de design (12/12 : projet Vite + React + ESLint ; jetons dans `src/tokens.css`, styles globaux dans `src/index.css`, page de démo de Vite supprimée)
-- [ ] Un premier modèle de CV en HTML/CSS, A4, une page
+- [x] Un premier modèle de CV en HTML/CSS, A4, une page : modèle « moderne », deux colonnes avec bandeau latéral (12/12 : composant `src/templates/moderne/` avec du texte fixe, CSS d'impression commun dans `src/impression.css` ; aperçu et PDF d'une page validés)
 - [ ] Rendu du modèle à partir des données
 - [ ] Export et import JSON
 
@@ -36,7 +36,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 ## Étape 3 : PDF et modèles (L)
 - [ ] Téléchargement d'un PDF unique, texte sélectionnable
 - [ ] Vérifier que le PDF correspond à l'aperçu
-- [ ] 2e modèle : sobre, une colonne, compatible ATS
+- [ ] 2e modèle « classique » : sobre, une colonne, compatible ATS (le 1er modèle est le « moderne » à bandeau latéral, voir l'étape 1)
 - [ ] 3e modèle original
 - [ ] Choix du modèle avec aperçu
 - [ ] Choix de police
