@@ -1,15 +1,14 @@
 /*
   Modèle « moderne ».
   Le CV est un document imprimé : il a sa propre palette (variables --cv-*),
-  distincte des jetons de l'interface. L'accent est fourni par les données
-  (design.accent) ; ici il vient d'une valeur par défaut dans le composant.
+  distincte des jetons de l'interface. L'accent vient des données
+  (design.accent), posé en ligne par le composant.
 */
 
 .cv-moderne {
   --cv-text: #222222;
   --cv-muted: #555555;
   --cv-on-accent: #ffffff;
-  --cv-photo-bg: rgba(255, 255, 255, 0.35);
 
   width: 210mm;
   height: 297mm;
@@ -21,6 +20,26 @@
 
   display: grid;
   grid-template-columns: 62mm 1fr;
+}
+
+/* Une colonne de grille peut déborder si un mot est trop long : on l'en empêche. */
+.cv-bandeau,
+.cv-contenu {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cv-moderne a {
+  color: inherit;
+}
+
+.cv-moderne ul {
+  margin: 0;
+  padding-left: 5mm;
+}
+
+.cv-moderne p {
+  margin: 0;
 }
 
 /* Bandeau latéral : touche les bords de la feuille, gère son propre espacement. */
@@ -44,16 +63,26 @@
 }
 
 .cv-bandeau ul {
-  margin: 0;
   padding-left: 4mm;
 }
 
+/* Le contact est une liste sans puces. */
+.cv-bandeau .cv-contact {
+  padding-left: 0;
+  list-style: none;
+}
+
+.cv-groupe {
+  margin-bottom: 2mm;
+}
+
 .cv-photo {
+  display: block;
   width: 32mm;
   height: 32mm;
   margin: 0 auto 6mm;
   border-radius: 50%;
-  background: var(--cv-photo-bg);
+  object-fit: cover;
 }
 
 /* Colonne principale */
@@ -87,8 +116,8 @@
   line-height: 1.4;
 }
 
-.cv-contenu p {
-  margin: 0;
+.cv-entree {
+  margin-bottom: 3mm;
 }
 
 .cv-poste {
@@ -101,9 +130,14 @@
   color: var(--cv-muted);
 }
 
-.cv-contenu ul {
-  margin: 1mm 0 3mm;
-  padding-left: 5mm;
+.cv-contenu .cv-tags,
+.cv-contenu .cv-lien {
+  font-size: 9pt;
+  color: var(--cv-muted);
+}
+
+.cv-entree ul {
+  margin: 1mm 0;
 }
 
 /* À l'impression, la feuille remplit la page sans marge ni ombre. */

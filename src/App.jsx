@@ -1,3 +1,4 @@
+import cv from '../exemples/cv-exemple.json'
 import Moderne from './templates/moderne/Moderne.jsx'
 import './App.css'
 
@@ -16,7 +17,7 @@ function App() {
       </header>
 
       <main className="zone-apercu">
-        <Moderne />
+        <Moderne cv={cv} />
       </main>
     </div>
   )

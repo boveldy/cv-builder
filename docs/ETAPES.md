@@ -18,7 +18,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [x] Un fichier d'exemple pré-rempli, **avec des données fictives** (12/12 : `exemples/cv-exemple.json`)
 - [x] Créer le projet React (avec Vite) et y poser les jetons de design (12/12 : projet Vite + React + ESLint ; jetons dans `src/tokens.css`, styles globaux dans `src/index.css`, page de démo de Vite supprimée)
 - [x] Un premier modèle de CV en HTML/CSS, A4, une page : modèle « moderne », deux colonnes avec bandeau latéral (12/12 : composant `src/templates/moderne/` avec du texte fixe, CSS d'impression commun dans `src/impression.css` ; aperçu et PDF d'une page validés)
-- [ ] Rendu du modèle à partir des données
+- [x] Rendu du modèle à partir des données (12/12 : `Moderne` reçoit le CV en prop et affiche `exemples/cv-exemple.json` ; logique commune dans `src/cv/`, textes français dans `src/textes/fr.js` ; aperçu validé)
 - [ ] Export et import JSON
 
 **Livrable** : une page qui affiche un CV à partir d'un fichier JSON.

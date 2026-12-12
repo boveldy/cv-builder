@@ -1,78 +1,180 @@
 import './Moderne.css'
+import { fr } from '../../textes/fr.js'
+import { formaterPeriode } from '../../cv/dates.js'
+import {
+  elementsVisibles,
+  lienAffiche,
+  lienSur,
+  sectionsAffichees,
+  titreSection,
+} from '../../cv/contenu.js'
 
 /*
   Modèle « moderne » : bandeau latéral coloré + colonne principale.
-  Version 1 : texte fixe, pour valider la mise en page.
-  Étape suivante : remplacer le texte par les données du CV.
+
+  Le composant reçoit tout le CV dans la prop `cv` (l'objet JSON du schéma)
+  et ne contient aucun texte du CV : c'est une fonction données -> page.
+
+  Placement des sections selon leur TYPE, pas leur nom, pour que les sections
+  créées par l'utilisateur trouvent aussi leur place :
+  - text et entries (récits, expériences...)  -> colonne principale
+  - groups, levels et tags (listes courtes)   -> bandeau latéral
 */
-function Moderne() {
+
+const TYPES_DU_BANDEAU = ['groups', 'levels', 'tags']
+
+// Un lien cliquable si l'adresse est sûre, sinon du texte simple.
+function Lien({ url }) {
+  const adresse = lienSur(url)
+  return adresse ? (
+    <a href={adresse}>{lienAffiche(adresse)}</a>
+  ) : (
+    <>{url}</>
+  )
+}
+
+// Une entrée : une expérience, une formation, un projet, une certification...
+function Entree({ element }) {
+  const lieu = [element.subtitle, element.place].filter(Boolean).join(', ')
+  const detail = [lieu, formaterPeriode(element)].filter(Boolean).join(' · ')
+
   return (
-    <article className="cv-moderne" style={{ '--cv-accent': '#1f4e79' }}>
-      <aside className="cv-bandeau">
-        <div className="cv-photo" />
-
-        <h2>Contact</h2>
-        <p>
-          prenom.nom@exemple.com
-          <br />
-          +000 00 000 00 00
-          <br />
-          Ville, Pays
+    <div className="cv-entree">
+      <p className="cv-poste">{element.title}</p>
+      {detail && <p className="cv-detail">{detail}</p>}
+      {element.text && <p>{element.text}</p>}
+      {element.bullets?.length > 0 && (
+        <ul>
+          {element.bullets.map((puce, i) => (
+            <li key={i}>{puce}</li>
+          ))}
+        </ul>
+      )}
+      {element.tags?.length > 0 && (
+        <p className="cv-tags">{element.tags.join(' · ')}</p>
+      )}
+      {element.link && (
+        <p className="cv-lien">
+          <Lien url={element.link} />
         </p>
+      )}
+    </div>
+  )
+}
 
-        <h2>Compétences</h2>
-        <ul>
-          <li>JavaScript, React</li>
-          <li>Python, SQL</li>
-          <li>Analyse de données</li>
-          <li>Git, GitHub</li>
-        </ul>
+function SectionPrincipale({ cle, section }) {
+  return (
+    <section>
+      <h2 className="cv-section">{titreSection(cle, section)}</h2>
+      {section.type === 'text' && <p>{section.content}</p>}
+      {section.type === 'entries' &&
+        elementsVisibles(section).map((element) => (
+          <Entree key={element.id} element={element} />
+        ))}
+    </section>
+  )
+}
 
-        <h2>Langues</h2>
+function SectionBandeau({ cle, section }) {
+  const elements = elementsVisibles(section)
+
+  return (
+    <section>
+      <h2>{titreSection(cle, section)}</h2>
+
+      {section.type === 'groups' &&
+        elements.map((groupe) => (
+          <p key={groupe.id} className="cv-groupe">
+            <strong>{groupe.label}</strong>
+            <br />
+            {groupe.values?.join(', ')}
+          </p>
+        ))}
+
+      {section.type === 'levels' && (
         <ul>
-          <li>Français : langue maternelle</li>
-          <li>Anglais : intermédiaire</li>
+          {elements.map((langue) => (
+            <li key={langue.id}>
+              {langue.level ? `${langue.name} : ${langue.level}` : langue.name}
+            </li>
+          ))}
         </ul>
+      )}
+
+      {section.type === 'tags' && (
+        <p>{elements.map((etiquette) => etiquette.value).join(', ')}</p>
+      )}
+    </section>
+  )
+}
+
+function Moderne({ cv }) {
+  const { person, design } = cv
+
+  const sections = sectionsAffichees(cv)
+  const principales = sections.filter(
+    ({ section }) => !TYPES_DU_BANDEAU.includes(section.type),
+  )
+  const bandeau = sections.filter(({ section }) =>
+    TYPES_DU_BANDEAU.includes(section.type),
+  )
+
+  const avecPhoto = design.showPhoto && person.photo
+
+  return (
+    <article className="cv-moderne" style={{ '--cv-accent': design.accent }}>
+      <aside className="cv-bandeau">
+        {avecPhoto && <img className="cv-photo" src={person.photo} alt="" />}
+
+        <ContactBandeau person={person} />
+
+        {bandeau.map(({ cle, section }) => (
+          <SectionBandeau key={cle} cle={cle} section={section} />
+        ))}
       </aside>
 
       <main className="cv-contenu">
-        <h1>Prénom Nom</h1>
-        <p className="cv-titre">
-          Étudiant en informatique, à la recherche d&apos;un stage
-        </p>
+        <h1>{person.name}</h1>
+        {person.title && <p className="cv-titre">{person.title}</p>}
 
-        <h2 className="cv-section">Profil</h2>
-        <p>
-          Exemple fictif de résumé. Étudiant motivé, à l&apos;aise avec les
-          données et le développement web, qui cherche un stage pour appliquer
-          ses connaissances sur un projet concret.
-        </p>
-
-        <h2 className="cv-section">Expériences</h2>
-        <p className="cv-poste">Stagiaire développeur</p>
-        <p className="cv-detail">Entreprise Exemple, Ville · 2026</p>
-        <ul>
-          <li>
-            Développement d&apos;une page de suivi pour une équipe de dix
-            personnes.
-          </li>
-          <li>Nettoyage et analyse d&apos;un jeu de données de 50 000 lignes.</li>
-        </ul>
-
-        <h2 className="cv-section">Formation</h2>
-        <p className="cv-poste">Licence 3 Informatique, parcours Big Data</p>
-        <p className="cv-detail">Université Exemple, Ville · 2024 à 2027</p>
-
-        <h2 className="cv-section">Projets</h2>
-        <p className="cv-poste">Générateur de CV</p>
-        <ul>
-          <li>
-            Outil gratuit qui produit un CV en PDF directement dans le
-            navigateur.
-          </li>
-        </ul>
+        {principales.map(({ cle, section }) => (
+          <SectionPrincipale key={cle} cle={cle} section={section} />
+        ))}
       </main>
     </article>
+  )
+}
+
+// Coordonnées, liens et détails libres (permis, nationalité...).
+// Rien n'est imprimé, titre compris, s'il n'y a rien à montrer.
+function ContactBandeau({ person }) {
+  const coordonnees = [person.email, person.phone, person.location].filter(
+    Boolean,
+  )
+  const liens = person.links ?? []
+  const details = person.details ?? []
+
+  if (coordonnees.length + liens.length + details.length === 0) return null
+
+  return (
+    <section>
+      <h2>{fr.contact}</h2>
+      <ul className="cv-contact">
+        {coordonnees.map((ligne) => (
+          <li key={ligne}>{ligne}</li>
+        ))}
+        {liens.map((lien) => (
+          <li key={lien.id}>
+            {lien.label} : <Lien url={lien.url} />
+          </li>
+        ))}
+        {details.map((detail) => (
+          <li key={detail.id}>
+            {detail.label} : {detail.value}
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
