@@ -5,16 +5,18 @@ Chaque étape produit quelque chose qui **fonctionne**, pour pouvoir s'arrêter 
 Mise à jour : cocher les cases au fur et à mesure.
 
 ## Étape 0 : Cadrage (S)
-- [ ] Relire et valider le cahier des charges
+- [x] Relire et valider le cahier des charges (12/12)
 - [ ] Choisir le nom définitif du projet
-- [ ] Choisir la licence
-- [ ] Choisir la stack technique
-- [ ] Tester 2 ou 3 méthodes de génération du PDF dans le navigateur et garder la plus fidèle
-- [ ] Dessiner rapidement les écrans (formulaire, aperçu, choix du modèle)
+- [x] Choisir la licence (MIT)
+- [x] Choisir la stack technique (React)
+- [x] Tester 2 ou 3 méthodes de génération du PDF dans le navigateur et garder la plus fidèle (12/12 : impression navigateur + styles `@page` / `@media print` retenue, test dans `experiences/test-pdf/`, rendu fidèle à l'aperçu ; autres méthodes écartées car texte non sélectionnable)
+- [x] Dessiner rapidement les écrans (12/12 : accueil C, éditeur A puis C plus tard, téléchargement C sur ordinateur / A sur mobile ; voir `docs/ECRANS.md`)
 
 ## Étape 1 : Socle (M)
-- [ ] Définir le schéma de données JSON (chapitre 7 du cahier des charges)
-- [ ] Un fichier d'exemple pré-rempli, **avec des données fictives**
+- [x] Définir l'identité visuelle (12/12 : ambiance 1 « sobre et professionnelle », voir `docs/IDENTITE_VISUELLE.md`)
+- [x] Définir le schéma de données JSON (12/12 : voir `docs/SCHEMA_DONNEES.md`, cinq types de sections, champ `version`)
+- [x] Un fichier d'exemple pré-rempli, **avec des données fictives** (12/12 : `exemples/cv-exemple.json`)
+- [x] Créer le projet React (avec Vite) et y poser les jetons de design (12/12 : projet Vite + React + ESLint ; jetons dans `src/tokens.css`, styles globaux dans `src/index.css`, page de démo de Vite supprimée)
 - [ ] Un premier modèle de CV en HTML/CSS, A4, une page
 - [ ] Rendu du modèle à partir des données
 - [ ] Export et import JSON
@@ -61,7 +63,21 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [ ] Rendre le dépôt public
 - [ ] Présenter le projet sur mon portfolio, LinkedIn et GitHub
 
-## Étape 7 : Après le lancement
+## Étape 7 : Version en ligne de commande (S à M)
+Pour les développeurs : installer et lancer l'outil en local avec une commande (fonction F18). Même code que la version web, seule la façon de le livrer change.
+- [ ] Ajouter la commande dans `package.json` (champ `bin`) : un petit programme qui lance un serveur local
+- [ ] Ce serveur sert le dossier produit par le « build » (les mêmes fichiers que ceux de GitHub Pages)
+- [ ] Port fixé par défaut, ouverture automatique du navigateur, message clair dans le terminal
+- [ ] Vérifier que la sauvegarde automatique et l'export JSON marchent aussi en local
+- [ ] Tester `npx` dans un dossier vide, sur une machine ou un compte propre
+- [ ] Publier sur npm (nom libre, version, fichiers inclus)
+- [ ] Ajouter au README la section « Installation et lancement en ligne de commande », avec la version de Node.js nécessaire
+- [ ] Vérifier que le paquet publié ne contient aucune donnée personnelle
+
+**Livrable** : un développeur tape une commande, et l'outil s'ouvre dans son navigateur.
+
+## Étape 8 : Après le lancement
+- [ ] Mode d'édition directe sur l'aperçu (F19), au choix de l'utilisateur
 - [ ] Version anglaise (interface et modèles)
 - [ ] Adaptation à une offre : coller une offre, score de correspondance, mots-clés manquants
 - [ ] Suggestions de reformulation (IA)

@@ -1,6 +1,6 @@
 # Cahier des charges : CV Builder
 
-Version 0.1 · rédigé le 12 décembre 2026 · statut : **brouillon à valider**
+Version 0.2 · rédigé le 12 décembre 2026 · statut : **validé le 12/12/2026** (public, périmètre MVP de 9 fonctions «Must» et critère de réussite confirmés)
 
 > Nom « cv-builder » = nom de travail, à remplacer.
 
@@ -66,6 +66,8 @@ Besoins : rapide, gratuit, sans compte, un résultat professionnel, un CV d'une 
 | F15 | **Adaptation à une offre (IA)** : coller une offre, obtenir un score de correspondance et les mots-clés manquants | Could |
 | F16 | Suggestions de reformulation des lignes du CV (IA) | Could |
 | F17 | Comptes et synchronisation | Won't (MVP) |
+| F18 | Lancement en ligne de commande (`npx`), l'application tourne en local sur l'ordinateur de l'utilisateur ; même code que la version web | Should (après le MVP) |
+| F19 | Second mode d'édition : modifier le texte directement sur l'aperçu, l'utilisateur choisit son mode (formulaire ou direct) | Should (après le MVP) |
 
 ## 6. Exigences non fonctionnelles
 
@@ -79,6 +81,8 @@ Besoins : rapide, gratuit, sans compte, un résultat professionnel, un CV d'une 
 - **Coût** : hébergement gratuit au départ.
 
 ## 7. Modèle de données (brouillon)
+
+> **Dépassé** : le schéma validé est dans [`SCHEMA_DONNEES.md`](SCHEMA_DONNEES.md), qui fait foi. Ce brouillon est gardé pour l'historique.
 
 Un CV = un seul objet JSON, séparé du design. Il part de la structure de mon prototype.
 
@@ -115,7 +119,7 @@ Application **100 % dans le navigateur**, site statique hébergé sur GitHub Pag
 
 Alternative à étudier plus tard : un petit serveur avec Chromium headless, pour un PDF plus fidèle, au prix d'un hébergement et de données personnelles côté serveur.
 
-**Choix techniques ouverts** : framework (JavaScript simple, React, Svelte…), méthode de génération du PDF, gestion de la photo.
+**Choix techniques** (tranchés le 12/12) : React, PDF par impression du navigateur, photo stockée dans le JSON (réduite et compressée à l'import).
 
 ## 10. Contraintes
 
@@ -144,9 +148,11 @@ Alternative à étudier plus tard : un petit serveur avec Chromium headless, pou
 
 ## 13. Questions ouvertes
 
-- Quel nom définitif pour le projet ?
-- Quelle licence open source (MIT, GPL…) ?
-- Quelle stack technique ?
-- Comment générer le PDF côté navigateur avec un rendu fidèle ?
-- Les fonctions IA sont-elles incluses dès le départ ou ajoutées après le lancement ?
-- Quelle langue pour la première version : français seul ou français et anglais ?
+Toutes tranchées le 12/12/2026, sauf le nom (voir `memoire.md` pour le détail) :
+
+- Nom définitif du projet : **encore ouvert**, à choisir en dernier
+- Licence : MIT
+- Stack technique : React
+- Génération du PDF : impression du navigateur (`@page` A4 et `@media print`), test validé
+- Fonctions IA : après le lancement
+- Langue de la première version : français seul, textes d'interface dans un fichier séparé

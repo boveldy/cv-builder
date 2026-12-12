@@ -1,0 +1,96 @@
+# Écrans de l'application
+
+Version 0.1 · 12 décembre 2026
+
+Trois écrans : (1) choix du modèle, (2) éditeur, (3) téléchargement. Cette page se remplit au fur et à mesure.
+
+## Écran 2 : l'éditeur (validé)
+
+Maquette interactive : `experiences/maquettes/ecran-editeur.html`
+
+```
++--------------------------------------------------------------------+
+|  CV Builder     [Modèle : Classique v]  [Couleur o]  [Police v]    |
+|                                          [Importer] [Exporter JSON]|
++-----------------------------------+--------------------------------+
+|  FORMULAIRE                       |   APERCU (A4)                  |
+|                                   |  +--------------------------+  |
+|  v Informations personnelles      |  |  Prénom Nom              |  |
+|    Nom      [______________]      |  |  Titre du poste          |  |
+|    Email    [______________]      |  |                          |  |
+|    Photo    [Choisir] [x Sans]    |  |  Profil ...              |  |
+|                                   |  |                          |  |
+|  > Résumé                         |  |  Expériences ...         |  |
+|  > Expériences              [+]   |  |                          |  |
+|  > Formations               [+]   |  |  Formation ...           |  |
+|  > Projets                  [+]   |  |                          |  |
+|  > Compétences              [+]   |  +--------------------------+  |
+|  > Langues, certifications  [+]   |                                |
+|                                   |  /!\ Ton CV dépasse 1 page     |
+|  Ordre des sections : [haut/bas]  |                                |
+|                                   |  [ Télécharger le PDF ]        |
++-----------------------------------+--------------------------------+
+|  Sauvegardé automatiquement à 13:14                                |
++--------------------------------------------------------------------+
+```
+
+### Décisions
+
+- Deux colonnes côte à côte : formulaire à gauche, aperçu A4 à droite, mis à jour à chaque frappe.
+- Sections du formulaire **repliables** (pas d'onglets), pour garder une vue d'ensemble.
+- Réglages d'apparence (modèle, couleur, police) et import/export JSON dans la **barre du haut**.
+- Alerte de dépassement d'une page et bouton PDF sous l'aperçu.
+- Message « Sauvegardé automatiquement » en bas.
+- Sur téléphone : deux onglets, « Formulaire » et « Aperçu », avec bascule.
+
+### Principe à retenir
+
+Le formulaire et l'aperçu lisent et modifient **le même objet de données** (le JSON du cahier des charges, chapitre 7). L'aperçu est simplement un affichage de cet objet.
+
+## Variantes étudiées pour l'écran 2 (décision du 12/12)
+
+Trois maquettes dans `experiences/maquettes/` :
+- **A, sections repliables** : retenue pour le MVP (`ecran-editeur.html`)
+- **B, onglets latéraux** : non retenue, mais l'idée des coches ✓ sur les sections remplies est à garder
+- **C, édition directe sur l'aperçu** : retenue comme **second mode, ajouté après le MVP** (`ecran-editeur-C-direct.html`)
+
+**Décision : l'utilisateur pourra choisir son mode d'édition (formulaire ou directement sur la page).**
+
+**Contrainte de conception :** pour offrir les deux modes, les données doivent rester dans **un seul objet** (la source unique de vérité). Chaque mode lit cet objet et y écrit ses modifications, et l'aperçu est toujours dessiné à partir de lui. Dans la maquette C, le texte vit dans la page : ce n'est pas ce qu'on fera dans la vraie application.
+
+## Écran 1 : accueil et choix du modèle (validé, variante C)
+
+Maquettes dans `experiences/maquettes/` : A (galerie), B (liste et grand aperçu), C (parcours). **C retenue** (`ecran-accueil-C-parcours.html`) ; B rejetée ; l'aperçu un peu plus grand des miniatures est à envisager.
+
+### Principe
+
+L'écran met en avant les promesses (gratuit, sans compte, données gardées chez l'utilisateur), puis propose deux choix : **où commencer** et **quel modèle**.
+
+Chaque point de départ remplit l'objet de données avant d'ouvrir l'éditeur, qui ne sait pas d'où viennent les données :
+
+| Entrée | Contenu de départ |
+|---|---|
+| Partir de zéro | objet avec la bonne structure et des champs vides, textes grisés dans l'aperçu |
+| Partir d'un exemple | objet rempli de données fictives (F13) |
+| Reprendre mon CV | sauvegarde du navigateur, ou fichier JSON importé (F7) |
+
+### Règles
+
+- Si un CV existe déjà dans le navigateur : première carte « Continuer mon CV », et demander confirmation avant que « Partir de zéro » ou un import ne le remplace.
+- Import JSON : lire le fichier, **valider** sa structure avant de l'utiliser, ne jamais le traiter comme du code.
+- Le JSON contient un champ `version` pour pouvoir migrer d'anciens fichiers si la structure change.
+- Changer de modèle reste possible à tout moment, sans perte de contenu.
+
+## Écran 3 : téléchargement (validé, C sur ordinateur et A sur mobile)
+
+Maquettes dans `experiences/maquettes/` : A (fenêtre récapitulative), B (vérifications avant export), C (panneau latéral).
+
+**Décision : deux présentations d'un même contenu, selon la taille de l'écran.**
+- **Ordinateur : panneau latéral (C)**, avec l'aperçu qui reste visible à gauche et deux onglets : PDF et Mes données (JSON).
+- **Mobile : fenêtre modale (A)**, avec miniature, résumé, nom du fichier, bouton PDF, bouton JSON et rappel de garder le fichier de données.
+
+### Règles
+
+- La logique est la même partout (nom du fichier, vérifications, export PDF, export et import JSON). Seule la présentation change, avec une règle CSS sur la largeur de l'écran.
+- Contrôles utiles pris de la variante B (à garder simples pour le MVP) : longueur du CV (une page ou plus) et texte sélectionnable. La liste complète de vérifications est une idée pour plus tard.
+- Rappeler à l'utilisateur d'enregistrer son fichier JSON pour reprendre son CV.
