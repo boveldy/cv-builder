@@ -91,6 +91,42 @@ function ContenuCV({ sections, actions }) {
           />
         </Repliable>
       ))}
+      <Repliable titre={fr.editeur.competences}>
+        <ListeDeChamps
+          titre={fr.editeur.groupesCompetences}
+          chemin={['sections', 'skills', 'items']}
+          elements={sections.skills?.items}
+          champs={[{ cle: 'label', libelle: fr.editeur.categorieCompetence }, { cle: 'values', libelle: fr.editeur.valeursCompetence, format: 'liste' }]}
+          prefixe="competence"
+          libelleAjout={fr.editeur.ajouterGroupeCompetences}
+          actions={{
+            ...actions,
+            changer: actions.changer,
+          }}
+        />
+      </Repliable>
+      <Repliable titre={fr.editeur.langues}>
+        <ListeDeChamps
+          titre={fr.editeur.langues}
+          chemin={['sections', 'languages', 'items']}
+          elements={sections.languages?.items}
+          champs={[{ cle: 'name', libelle: fr.editeur.nomLangue }, { cle: 'level', libelle: fr.editeur.niveauLangue }]}
+          prefixe="langue"
+          libelleAjout={fr.editeur.ajouterLangue}
+          actions={actions}
+        />
+      </Repliable>
+      <Repliable titre={fr.editeur.centresInteret}>
+        <ListeDeChamps
+          titre={fr.editeur.centresInteret}
+          chemin={['sections', 'interests', 'items']}
+          elements={sections.interests?.items}
+          champs={[{ cle: 'value', libelle: fr.editeur.interet }]}
+          prefixe="interet"
+          libelleAjout={fr.editeur.ajouterInteret}
+          actions={actions}
+        />
+      </Repliable>
     </>
   )
 }

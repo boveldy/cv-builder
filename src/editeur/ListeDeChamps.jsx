@@ -28,13 +28,16 @@ function ListeDeChamps({
   actions,
 }) {
   const [aSupprimer, setASupprimer] = useState(null)
+  const [brouillons, setBrouillons] = useState({})
   function supprimer(element) {
     actions.retirer(chemin, element.id)
     setASupprimer(null)
   }
 
   function ajouter() {
-    const vide = Object.fromEntries(champs.map(({ cle }) => [cle, '']))
+    const vide = Object.fromEntries(
+      champs.map(({ cle, format }) => [cle, format === 'liste' ? [] : '']),
+    )
     actions.ajouter(chemin, { id: nouvelId(prefixe, elements), ...vide })
   }
 
@@ -44,17 +47,30 @@ function ListeDeChamps({
 
       {elements.map((element, index) => (
         <div className="liste-element" key={element.id}>
-          {champs.map(({ cle, libelle }) => (
-            <Champ
-              key={cle}
-              id={`${element.id}-${cle}`}
-              libelle={libelle}
-              valeur={element[cle]}
-              onChange={(valeur) =>
-                actions.changer([...chemin, index, cle], valeur)
-              }
-            />
-          ))}
+          {champs.map((champ) => {
+            const { cle, libelle } = champ
+            return (
+              <Champ
+                key={cle}
+                id={`${element.id}-${cle}`}
+                libelle={libelle}
+                valeur={champ.format === 'liste'
+                  ? (brouillons[`${element.id}-${cle}`] ?? (element[cle] ?? []).join(', '))
+                  : element[cle]}
+                onChange={(valeur) => {
+                  if (champ.format === 'liste') {
+                    setBrouillons((anciens) => ({ ...anciens, [`${element.id}-${cle}`]: valeur }))
+                    actions.changer(
+                      [...chemin, index, cle],
+                      valeur.split(',').map((v) => v.trim()).filter(Boolean),
+                    )
+                  } else {
+                    actions.changer([...chemin, index, cle], valeur)
+                  }
+                }}
+              />
+            )
+          })}
           <button
             type="button"
             className="bouton-supprimer"
