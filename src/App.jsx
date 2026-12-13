@@ -3,7 +3,9 @@ import cvExemple from '../exemples/cv-exemple.json'
 import Moderne from './templates/moderne/Moderne.jsx'
 import { ecrireCv, lireCv, nomDeFichier, TAILLE_MAX } from './cv/fichier.js'
 import { ajouter, modifier, retirer } from './cv/modifier.js'
+import { completerCv } from './cv/structure.js'
 import Formulaire from './editeur/Formulaire.jsx'
+import GardeErreur from './GardeErreur.jsx'
 import { fr } from './textes/fr.js'
 import './App.css'
 
@@ -20,7 +22,7 @@ function telecharger(texte, nom) {
 }
 
 function App() {
-  const [cv, setCv] = useState(cvExemple)
+  const [cv, setCv] = useState(() => completerCv(cvExemple))
   // { type: 'succes' | 'erreur', lignes: [...] } ou null
   const [message, setMessage] = useState(null)
   const champFichier = useRef(null)
@@ -62,7 +64,7 @@ function App() {
   return (
     <div className="espace">
       <header className="barre no-print">
-        <strong>CV Builder</strong>
+        <strong>{fr.application.nom}</strong>
         <div className="actions">
           <button
             type="button"
@@ -90,7 +92,7 @@ function App() {
             className="bouton-principal"
             onClick={() => window.print()}
           >
-            Télécharger en PDF
+            {fr.application.telechargerPdf}
           </button>
         </div>
       </header>
@@ -108,7 +110,7 @@ function App() {
           <button
             type="button"
             className="message-fermer"
-            aria-label="Fermer le message"
+            aria-label={fr.application.fermerMessage}
             onClick={() => setMessage(null)}
           >
             ×
@@ -117,9 +119,13 @@ function App() {
       )}
 
       <div className="editeur">
-        <Formulaire cv={cv} actions={actions} />
+        <GardeErreur surveille={cv}>
+          <Formulaire cv={cv} actions={actions} />
+        </GardeErreur>
         <main className="zone-apercu">
-          <Moderne cv={cv} />
+          <GardeErreur surveille={cv}>
+            <Moderne cv={cv} />
+          </GardeErreur>
         </main>
       </div>
     </div>

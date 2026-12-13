@@ -65,14 +65,26 @@
   min-height: 44px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
   padding: 0 var(--s4);
   font-weight: 700;
   cursor: pointer;
 }
 
+/* Le contour de focus vient de index.css (3 px, --accent) ; on le rentre d'un cran pour qu'il ne soit pas rogné par le bord du bloc. */
 .repliable > summary:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: -2px;
+  outline-offset: -3px;
+}
+
+/* Texte d'état à droite du titre : section absente du CV. */
+.repere {
+  padding: 0 var(--s2);
+  font-size: var(--text-size-small);
+  font-weight: 600;
+  color: var(--warning);
+  background: var(--warning-bg);
+  border-radius: var(--radius);
 }
 
 .repliable-contenu {
@@ -131,38 +143,67 @@
   color: var(--muted);
 }
 
-.champ input {
-  min-height: 44px;
-  padding: 0 var(--s3);
-  font: inherit;
+.champ input,
+.champ select,
+.champ textarea {
   color: var(--text);
+  font: inherit;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
 
+.champ input,
+.champ select {
+  min-height: 44px;
+  padding: 0 var(--s3);
+}
+
+.champ select:disabled {
+  color: var(--muted);
+  background: var(--bg);
+  cursor: not-allowed;
+}
+
+/* Date en deux listes (année, mois). */
+.champ-date {
+  margin: 0 0 var(--s4);
+  padding: 0;
+  border: 0;
+}
+
+.champ-date legend {
+  margin-bottom: var(--s1);
+  padding: 0;
+  font-size: var(--text-size-small);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.champ-date-listes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+
+.champ-date .champ {
+  margin-bottom: 0;
+}
+
 .champ textarea {
   width: 100%;
   min-height: 96px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font: inherit;
+  padding: var(--s2) var(--s3);
   resize: vertical;
 }
 
-.champ textarea:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 1px;
-}
-
-.liste-entrees fieldset {
+.liste-entrees > fieldset {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--s2);
 }
 
-.liste-entrees legend {
+.liste-entrees > fieldset > legend {
   padding: 0 var(--s1);
   font-weight: 700;
 }
@@ -184,9 +225,10 @@
 .puce-edition { display: flex; align-items: flex-start; gap: var(--s2); }
 .puce-edition .champ { flex: 1; }
 
+/* Le remplissage est sur .dialogue-contenu : un clic dans la marge de la fenêtre ne doit pas la fermer. */
 .dialogue-confirmation {
-  width: min(440px, calc(100vw - 32px));
-  padding: var(--s5);
+  width: min(440px, calc(100vw - var(--s6)));
+  padding: 0;
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -194,18 +236,14 @@
   box-shadow: var(--shadow);
 }
 
-.dialogue-confirmation::backdrop { background: rgb(15 25 40 / 55%); }
+.dialogue-confirmation::backdrop { background: var(--overlay); }
+.dialogue-contenu { padding: var(--s5); }
 .dialogue-confirmation h2 { margin-top: 0; }
 .dialogue-actions { display: flex; justify-content: flex-end; gap: var(--s2); margin-top: var(--s5); }
 .bouton-danger {
   min-height: 44px; padding: 0 var(--s4); font: inherit; font-weight: 700;
   color: var(--on-primary); background: var(--danger); border: 1px solid var(--danger);
   border-radius: var(--radius); cursor: pointer;
-}
-
-.champ input:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 1px;
 }
 
 /* La feuille est posée sur le fond de page, comme une feuille sur un bureau. */

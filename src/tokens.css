@@ -30,6 +30,9 @@
   --danger: #b3261e;
   --danger-bg: #fdeceb;
 
+  /* Voile derrière une fenêtre modale */
+  --overlay: rgb(15 25 40 / 55%);
+
   /* Typographie */
   --font: "Segoe UI", system-ui, sans-serif;
   --text-size: 15px;

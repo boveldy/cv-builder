@@ -1,48 +1,71 @@
 import { fr } from '../textes/fr.js'
+import { aDuContenu } from '../cv/contenu.js'
 import { nouvelId } from '../cv/modifier.js'
 import Champ from './Champ.jsx'
+import ChampDate from './ChampDate.jsx'
+import ChampListe from './ChampListe.jsx'
 import DialogueConfirmation from './DialogueConfirmation.jsx'
+import { useFocusAjout } from './useFocusAjout.js'
 import { useState } from 'react'
 
-const CHAMPS_ENTREE = [
-  { cle: 'title', libelle: fr.editeur.entreeTitre },
-  { cle: 'subtitle', libelle: fr.editeur.entreeSousTitre },
-  { cle: 'place', libelle: fr.editeur.entreeLieu },
-  { cle: 'start', libelle: fr.editeur.entreeDebut, type: 'month' },
-  { cle: 'end', libelle: fr.editeur.entreeFin, type: 'month' },
-  { cle: 'link', libelle: fr.editeur.entreeLien, type: 'url' },
-  { cle: 'text', libelle: fr.editeur.entreeDescription, multiline: true },
-]
+/*
+  Une liste d'entrées : expériences, formations, projets, certifications.
 
-const ENTREE_VIDE = {
-  visible: true,
-  title: '',
-  subtitle: '',
-  place: '',
-  start: '',
-  end: '',
-  current: false,
-  text: '',
-  bullets: [],
-  tags: [],
-  link: '',
+  - chemin    : où se trouve la liste dans le CV, ex. ['sections', 'projects', 'items']
+  - prefixe   : début des `id` des nouvelles entrées, ex. 'projet'
+  - libelles  : les mots affichés pour cette section (voir `fr.editeur.entrees`).
+                Si `libelles.technologies` est défini, l'entrée a un champ de
+                technologies (le champ `tags` du schéma) ; sinon il n'est pas montré.
+  - actions   : { changer, ajouter, retirer }, fournies par App
+*/
+
+// Une fonction et non un objet partagé : chaque entrée reçoit ses propres listes.
+function entreeVide() {
+  return {
+    visible: true,
+    title: '',
+    subtitle: '',
+    place: '',
+    start: '',
+    end: '',
+    current: false,
+    text: '',
+    bullets: [],
+    tags: [],
+    link: '',
+  }
 }
 
-function aDuContenu(element) {
-  return Object.entries(element).some(
-    ([cle, valeur]) => cle !== 'id' && valeur !== false && String(valeur ?? '').trim() !== '',
-  )
-}
-
-function ListeDEntrees({ titre, chemin, elements = [], prefixe, libelleAjout, actions }) {
+function ListeDEntrees({
+  titre,
+  chemin,
+  elements = [],
+  prefixe,
+  libelleAjout,
+  libelles,
+  actions,
+}) {
   const [aSupprimer, setASupprimer] = useState(null)
+  const { boutonAjout, rendreLeFocus } = useFocusAjout()
+
+  const champs = [
+    { cle: 'title', libelle: libelles.titre },
+    { cle: 'subtitle', libelle: libelles.sousTitre },
+    { cle: 'place', libelle: libelles.lieu },
+    { cle: 'start', libelle: libelles.debut, date: true },
+    { cle: 'end', libelle: libelles.fin, date: true },
+    { cle: 'link', libelle: libelles.lien, type: 'url' },
+    { cle: 'text', libelle: libelles.description, multiline: true },
+  ]
+
   function ajouterEntree() {
-    actions.ajouter(chemin, { id: nouvelId(prefixe, elements), ...ENTREE_VIDE })
+    actions.ajouter(chemin, { id: nouvelId(prefixe, elements), ...entreeVide() })
   }
 
   function supprimerEntree(element) {
     actions.retirer(chemin, element.id)
     setASupprimer(null)
+    rendreLeFocus()
   }
 
   return (
@@ -50,18 +73,24 @@ function ListeDEntrees({ titre, chemin, elements = [], prefixe, libelleAjout, ac
       <h3>{titre}</h3>
       {elements.map((element, index) => (
         <fieldset className="liste-element" key={element.id}>
-          <legend>{`${titre} ${index + 1}`}</legend>
-          {CHAMPS_ENTREE.map(({ cle, libelle, type, multiline }) => (
-            <Champ
-              key={cle}
-              id={`${element.id}-${cle}`}
-              libelle={libelle}
-              type={type}
-              multiline={multiline}
-              valeur={element[cle]}
-              onChange={(valeur) => actions.changer([...chemin, index, cle], valeur)}
-            />
-          ))}
+          <legend>{`${libelles.entree} ${index + 1}`}</legend>
+          {champs.map(({ cle, libelle, type, multiline, date }) => {
+            const id = `${element.id}-${cle}`
+            const changer = (valeur) => actions.changer([...chemin, index, cle], valeur)
+            return date ? (
+              <ChampDate key={cle} id={id} libelle={libelle} valeur={element[cle]} onChange={changer} />
+            ) : (
+              <Champ
+                key={cle}
+                id={id}
+                libelle={libelle}
+                type={type}
+                multiline={multiline}
+                valeur={element[cle]}
+                onChange={changer}
+              />
+            )
+          })}
           <div className="liste-puces">
             <h4>{fr.editeur.taches}</h4>
             {(element.bullets ?? []).map((puce, indexPuce) => (
@@ -91,15 +120,12 @@ function ListeDEntrees({ titre, chemin, elements = [], prefixe, libelleAjout, ac
               {fr.editeur.ajouterTache}
             </button>
           </div>
-          {prefixe === 'projet' && (
-            <Champ
+          {libelles.technologies && (
+            <ChampListe
               id={`${element.id}-tags`}
-              libelle={fr.editeur.technologies}
-              valeur={(element.tags ?? []).join(', ')}
-              onChange={(valeur) => actions.changer(
-                [...chemin, index, 'tags'],
-                valeur.split(',').map((tag) => tag.trim()).filter(Boolean),
-              )}
+              libelle={libelles.technologies}
+              valeur={element.tags}
+              onChange={(liste) => actions.changer([...chemin, index, 'tags'], liste)}
             />
           )}
           <label className="case-a-cocher">
@@ -108,14 +134,24 @@ function ListeDEntrees({ titre, chemin, elements = [], prefixe, libelleAjout, ac
               checked={element.current === true}
               onChange={(e) => actions.changer([...chemin, index, 'current'], e.target.checked)}
             />
-            {fr.editeur.entreeEnCours}
+            {libelles.enCours}
           </label>
-          <button type="button" className="bouton-supprimer" onClick={() => aDuContenu(element) ? setASupprimer(element) : supprimerEntree(element)}>
+          <button
+            type="button"
+            className="bouton-supprimer"
+            aria-label={fr.editeur.supprimerElement(titre, index + 1)}
+            onClick={() => (aDuContenu(element) ? setASupprimer(element) : supprimerEntree(element))}
+          >
             {fr.editeur.supprimer}
           </button>
         </fieldset>
       ))}
-      <button type="button" className="bouton-secondaire" onClick={ajouterEntree}>
+      <button
+        ref={boutonAjout}
+        type="button"
+        className="bouton-secondaire"
+        onClick={ajouterEntree}
+      >
         {libelleAjout}
       </button>
       <DialogueConfirmation

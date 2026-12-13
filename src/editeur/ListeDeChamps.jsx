@@ -1,22 +1,23 @@
 import { fr } from '../textes/fr.js'
+import { aDuContenu } from '../cv/contenu.js'
 import { nouvelId } from '../cv/modifier.js'
 import Champ from './Champ.jsx'
+import ChampListe from './ChampListe.jsx'
 import DialogueConfirmation from './DialogueConfirmation.jsx'
+import { useFocusAjout } from './useFocusAjout.js'
 import { useState } from 'react'
 
 /*
   Une liste d'éléments à plusieurs champs, avec ajout et suppression.
-  Sert pour les liens, les détails, et plus tard les compétences, les langues...
+  Sert pour les liens, les détails, les compétences, les langues et les centres d'intérêt.
 
-  - chemin   : où se trouve la liste dans le CV, ex. ['person', 'links']
-  - champs   : les champs de chaque élément, ex. [{ cle: 'label', libelle: '...' }]
-  - prefixe  : début des `id` des nouveaux éléments, ex. 'lien'
-  - actions  : { changer, ajouter, retirer }, fournies par App
+  - chemin          : où se trouve la liste dans le CV, ex. ['person', 'links']
+  - champs          : les champs de chaque élément, ex. [{ cle: 'label', libelle: '...' }]
+                      (format: 'liste' pour un texte séparé par des virgules)
+  - prefixe         : début des `id` des nouveaux éléments, ex. 'lien'
+  - avecVisibilite  : ajoute `visible: true` aux nouveaux éléments (éléments de section)
+  - actions         : { changer, ajouter, retirer }, fournies par App
 */
-
-function aDuContenu(element, champs) {
-  return champs.some(({ cle }) => String(element[cle] ?? '').trim() !== '')
-}
 
 function ListeDeChamps({
   titre,
@@ -25,20 +26,27 @@ function ListeDeChamps({
   champs,
   prefixe,
   libelleAjout,
+  avecVisibilite = false,
   actions,
 }) {
   const [aSupprimer, setASupprimer] = useState(null)
-  const [brouillons, setBrouillons] = useState({})
+  const { boutonAjout, rendreLeFocus } = useFocusAjout()
+
   function supprimer(element) {
     actions.retirer(chemin, element.id)
     setASupprimer(null)
+    rendreLeFocus()
   }
 
   function ajouter() {
     const vide = Object.fromEntries(
       champs.map(({ cle, format }) => [cle, format === 'liste' ? [] : '']),
     )
-    actions.ajouter(chemin, { id: nouvelId(prefixe, elements), ...vide })
+    actions.ajouter(chemin, {
+      id: nouvelId(prefixe, elements),
+      ...(avecVisibilite ? { visible: true } : {}),
+      ...vide,
+    })
   }
 
   return (
@@ -47,27 +55,26 @@ function ListeDeChamps({
 
       {elements.map((element, index) => (
         <div className="liste-element" key={element.id}>
-          {champs.map((champ) => {
-            const { cle, libelle } = champ
-            return (
+          {champs.map(({ cle, libelle, format }) => {
+            const id = `${element.id}-${cle}`
+            const changer = (valeur) =>
+              actions.changer([...chemin, index, cle], valeur)
+
+            return format === 'liste' ? (
+              <ChampListe
+                key={cle}
+                id={id}
+                libelle={libelle}
+                valeur={element[cle]}
+                onChange={changer}
+              />
+            ) : (
               <Champ
                 key={cle}
-                id={`${element.id}-${cle}`}
+                id={id}
                 libelle={libelle}
-                valeur={champ.format === 'liste'
-                  ? (brouillons[`${element.id}-${cle}`] ?? (element[cle] ?? []).join(', '))
-                  : element[cle]}
-                onChange={(valeur) => {
-                  if (champ.format === 'liste') {
-                    setBrouillons((anciens) => ({ ...anciens, [`${element.id}-${cle}`]: valeur }))
-                    actions.changer(
-                      [...chemin, index, cle],
-                      valeur.split(',').map((v) => v.trim()).filter(Boolean),
-                    )
-                  } else {
-                    actions.changer([...chemin, index, cle], valeur)
-                  }
-                }}
+                valeur={element[cle]}
+                onChange={changer}
               />
             )
           })}
@@ -75,14 +82,19 @@ function ListeDeChamps({
             type="button"
             className="bouton-supprimer"
             aria-label={fr.editeur.supprimerElement(titre, index + 1)}
-            onClick={() => aDuContenu(element, champs) ? setASupprimer(element) : supprimer(element)}
+            onClick={() => (aDuContenu(element) ? setASupprimer(element) : supprimer(element))}
           >
             {fr.editeur.supprimer}
           </button>
         </div>
       ))}
 
-      <button type="button" className="bouton-secondaire" onClick={ajouter}>
+      <button
+        ref={boutonAjout}
+        type="button"
+        className="bouton-secondaire"
+        onClick={ajouter}
+      >
         {libelleAjout}
       </button>
       <DialogueConfirmation

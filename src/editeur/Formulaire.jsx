@@ -1,4 +1,5 @@
 import { fr } from '../textes/fr.js'
+import { sectionMasquee } from '../cv/contenu.js'
 import Champ from './Champ.jsx'
 import ListeDeChamps from './ListeDeChamps.jsx'
 import ListeDEntrees from './ListeDEntrees.jsx'
@@ -61,10 +62,14 @@ function InfosPersonnelles({ person, actions }) {
   )
 }
 
-function ContenuCV({ sections, actions }) {
+function ContenuCV({ cv, actions }) {
+  const { sections } = cv
+  // Texte affiché sur un bloc dont la section n'est pas dans le CV (réglage `design.sections`).
+  const repere = (cle) => (sectionMasquee(cv, cle) ? fr.editeur.masqueeDansCv : null)
+
   return (
     <>
-      <Repliable titre={fr.editeur.resume}>
+      <Repliable titre={fr.editeur.resume} repere={repere('summary')}>
         <Champ
           id="champ-resume"
           libelle={fr.editeur.resume}
@@ -80,18 +85,19 @@ function ContenuCV({ sections, actions }) {
         ['projects', fr.editeur.projets, 'projet', fr.editeur.ajouterProjet],
         ['certifications', fr.editeur.certifications, 'certification', fr.editeur.ajouterCertification],
       ].map(([cle, titre, prefixe, libelleAjout]) => (
-        <Repliable key={cle} titre={titre}>
+        <Repliable key={cle} titre={titre} repere={repere(cle)}>
           <ListeDEntrees
             titre={titre}
             chemin={['sections', cle, 'items']}
             elements={sections[cle]?.items}
             prefixe={prefixe}
             libelleAjout={libelleAjout}
+            libelles={fr.editeur.entrees[cle]}
             actions={actions}
           />
         </Repliable>
       ))}
-      <Repliable titre={fr.editeur.competences}>
+      <Repliable titre={fr.editeur.competences} repere={repere('skills')}>
         <ListeDeChamps
           titre={fr.editeur.groupesCompetences}
           chemin={['sections', 'skills', 'items']}
@@ -99,13 +105,11 @@ function ContenuCV({ sections, actions }) {
           champs={[{ cle: 'label', libelle: fr.editeur.categorieCompetence }, { cle: 'values', libelle: fr.editeur.valeursCompetence, format: 'liste' }]}
           prefixe="competence"
           libelleAjout={fr.editeur.ajouterGroupeCompetences}
-          actions={{
-            ...actions,
-            changer: actions.changer,
-          }}
+          avecVisibilite
+          actions={actions}
         />
       </Repliable>
-      <Repliable titre={fr.editeur.langues}>
+      <Repliable titre={fr.editeur.langues} repere={repere('languages')}>
         <ListeDeChamps
           titre={fr.editeur.langues}
           chemin={['sections', 'languages', 'items']}
@@ -113,10 +117,11 @@ function ContenuCV({ sections, actions }) {
           champs={[{ cle: 'name', libelle: fr.editeur.nomLangue }, { cle: 'level', libelle: fr.editeur.niveauLangue }]}
           prefixe="langue"
           libelleAjout={fr.editeur.ajouterLangue}
+          avecVisibilite
           actions={actions}
         />
       </Repliable>
-      <Repliable titre={fr.editeur.centresInteret}>
+      <Repliable titre={fr.editeur.centresInteret} repere={repere('interests')}>
         <ListeDeChamps
           titre={fr.editeur.centresInteret}
           chemin={['sections', 'interests', 'items']}
@@ -124,6 +129,7 @@ function ContenuCV({ sections, actions }) {
           champs={[{ cle: 'value', libelle: fr.editeur.interet }]}
           prefixe="interet"
           libelleAjout={fr.editeur.ajouterInteret}
+          avecVisibilite
           actions={actions}
         />
       </Repliable>
@@ -135,7 +141,7 @@ function Formulaire({ cv, actions }) {
   return (
     <aside className="panneau no-print" aria-label={fr.editeur.titrePanneau}>
       <InfosPersonnelles person={cv.person} actions={actions} />
-      <ContenuCV sections={cv.sections} actions={actions} />
+      <ContenuCV cv={cv} actions={actions} />
     </aside>
   )
 }
