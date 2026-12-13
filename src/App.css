@@ -398,3 +398,53 @@
     box-shadow: none;
   }
 }
+
+/* Choix de la photo (informations personnelles). */
+.champ-photo {
+  margin-bottom: var(--s4);
+}
+
+.champ-photo h3 {
+  margin: 0 0 var(--s2);
+  font-size: var(--text-size-small);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.photo-edition {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s2);
+}
+
+.photo-apercu {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.photo-aide {
+  margin: var(--s1) 0 0;
+  font-size: var(--text-size-small);
+  color: var(--muted);
+}
+
+.photo-erreur {
+  margin: var(--s1) 0 0;
+  font-size: var(--text-size-small);
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.photo-erreur:empty {
+  display: none;
+}

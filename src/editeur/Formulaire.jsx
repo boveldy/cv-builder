@@ -1,6 +1,7 @@
 import { fr } from '../textes/fr.js'
 import { sectionMasquee } from '../cv/contenu.js'
 import Champ from './Champ.jsx'
+import ChampPhoto from './ChampPhoto.jsx'
 import ListeDeChamps from './ListeDeChamps.jsx'
 import ListeDEntrees from './ListeDEntrees.jsx'
 import Repliable from './Repliable.jsx'
@@ -14,7 +15,7 @@ import Repliable from './Repliable.jsx'
   toujours le même objet, et l'édition directe pourra s'y brancher plus tard.
 */
 
-function InfosPersonnelles({ person, actions }) {
+function InfosPersonnelles({ person, design, actions }) {
   const champ = (cle, libelle, type) => (
     <Champ
       id={`champ-${cle}`}
@@ -32,6 +33,12 @@ function InfosPersonnelles({ person, actions }) {
       {champ('email', fr.editeur.email, 'email')}
       {champ('phone', fr.editeur.telephone, 'tel')}
       {champ('location', fr.editeur.lieu)}
+
+      <ChampPhoto
+        photo={person.photo}
+        afficher={Boolean(design.showPhoto)}
+        actions={actions}
+      />
 
       <ListeDeChamps
         titre={fr.editeur.liens}
@@ -140,7 +147,7 @@ function ContenuCV({ cv, actions }) {
 function Formulaire({ cv, actions }) {
   return (
     <aside className="panneau no-print" aria-label={fr.editeur.titrePanneau}>
-      <InfosPersonnelles person={cv.person} actions={actions} />
+      <InfosPersonnelles person={cv.person} design={cv.design} actions={actions} />
       <ContenuCV cv={cv} actions={actions} />
     </aside>
   )

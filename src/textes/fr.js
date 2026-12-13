@@ -171,6 +171,21 @@ export const fr = {
     ajouterCertification: 'Ajouter une certification',
     libelleMois: 'Mois',
     libelleAnnee: 'Année',
+
+    // Photo du CV (informations personnelles).
+    photo: {
+      titre: 'Photo',
+      choisir: 'Choisir une photo',
+      changer: 'Changer la photo',
+      retirer: 'Retirer la photo',
+      afficher: 'Afficher la photo dans le CV',
+      aide: 'PNG, JPEG ou WebP. La photo est recadrée en carré au centre et réduite ; elle reste dans votre navigateur.',
+      erreurs: {
+        type: 'Format non accepté : choisissez une image PNG, JPEG ou WebP.',
+        taille: 'Cette image est trop lourde (10 Mo au maximum).',
+        illisible: "Cette image n'a pas pu être lue.",
+      },
+    },
     aucun: '—',
 
     // Libellés des champs d'une entrée, selon la section (clé = clé de la section).
