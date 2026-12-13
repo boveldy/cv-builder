@@ -1,4 +1,3 @@
-import { avecModele } from '../cv/structure.js'
 import { MODELES } from '../templates/index.js'
 import { fr } from '../textes/fr.js'
 import './ChoixModele.css'
@@ -7,14 +6,15 @@ import './ChoixModele.css'
   Choix du modèle : une carte par modèle, avec une miniature du CV dessinée
   par le vrai modèle (le même composant que l'aperçu, réduit par CSS).
 
-  Sert dans l'éditeur (CV de la personne) et sur l'accueil (CV d'exemple).
+  Sert sur l'écran d'accueil. `cvPour(cle)` donne le CV à dessiner dans la
+  miniature du modèle `cle` (le CV d'exemple, avec ou sans photo selon le modèle).
   Il ne garde rien : `valeur` vient du parent, `onChoisir(cle)` demande le changement.
   `nom` : nom du groupe de boutons radio, unique par endroit où il est utilisé.
 
   Les miniatures sont masquées aux lecteurs d'écran et au clavier (`inert`) : le choix
   se fait avec les boutons radio, qui portent le nom et la description du modèle.
 */
-function ChoixModele({ cv, valeur, onChoisir, nom }) {
+function ChoixModele({ cvPour, valeur, onChoisir, nom }) {
   return (
     <fieldset className="choix-modele">
       <legend>{fr.modeles.titre}</legend>
@@ -31,7 +31,7 @@ function ChoixModele({ cv, valeur, onChoisir, nom }) {
               onClick={() => onChoisir(cle)}
             >
               <div className="modele-echelle" inert>
-                <Modele cv={avecModele(cv, cle)} />
+                <Modele cv={cvPour(cle)} />
               </div>
             </div>
             <div className="modele-choix">

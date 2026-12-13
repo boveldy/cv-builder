@@ -1,17 +1,14 @@
 import { useRef, useState } from 'react'
-import cvExemple from '../exemples/cv-exemple.json'
+import { exemplePourModele } from './cv/exemple.js'
 import { lireFichierCv } from './cv/fichier.js'
 import { chargerCv } from './cv/stockage.js'
-import { avecModele, completerCv, cvVide } from './cv/structure.js'
+import { avecModele, cvVide } from './cv/structure.js'
 import ChoixModele from './editeur/ChoixModele.jsx'
 import DialogueConfirmation from './editeur/DialogueConfirmation.jsx'
 import { MODELE_PAR_DEFAUT } from './templates/index.js'
 import Message from './Message.jsx'
 import { fr } from './textes/fr.js'
 import './Accueil.css'
-
-// CV d'exemple complet : les miniatures du choix de modèle sont dessinées avec lui.
-const CV_APERCU = completerCv(cvExemple)
 
 /*
   Écran d'accueil : les promesses, puis le choix du point de départ.
@@ -44,7 +41,7 @@ function Accueil({ onCommencer }) {
     else if (cle === 'zero') {
       demander(() => onCommencer(avecModele(cvVide(), modele)))
     } else if (cle === 'exemple') {
-      demander(() => onCommencer(avecModele(CV_APERCU, modele)))
+      demander(() => onCommencer(exemplePourModele(modele)))
     } else ouvrirFichier()
   }
 
@@ -101,7 +98,7 @@ function Accueil({ onCommencer }) {
 
         <section className="accueil-modele">
           <ChoixModele
-            cv={CV_APERCU}
+            cvPour={exemplePourModele}
             valeur={modele}
             nom="modele-accueil"
             onChoisir={setModele}

@@ -47,6 +47,12 @@ export function avecModele(cv, cle) {
   return { ...cv, design: { ...cv.design, template: cle } }
 }
 
+// Une copie du CV avec une photo, seulement s'il n'en a pas déjà une. L'original ne change pas.
+export function avecPhotoParDefaut(cv, photo) {
+  if (cv.person.photo) return cv
+  return { ...cv, person: { ...cv.person, photo } }
+}
+
 // Un CV vide mais valide : toutes les sections standard existent, sans contenu.
 // C'est le point de départ de « Partir de zéro ».
 export function cvVide() {
