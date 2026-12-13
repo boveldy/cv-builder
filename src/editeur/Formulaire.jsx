@@ -4,6 +4,7 @@ import Champ from './Champ.jsx'
 import ChampPhoto from './ChampPhoto.jsx'
 import ListeDeChamps from './ListeDeChamps.jsx'
 import ListeDEntrees from './ListeDEntrees.jsx'
+import Reglages from './Reglages.jsx'
 import Repliable from './Repliable.jsx'
 
 /*
@@ -147,6 +148,7 @@ function ContenuCV({ cv, actions }) {
 function Formulaire({ cv, actions }) {
   return (
     <aside className="panneau no-print" aria-label={fr.editeur.titrePanneau}>
+      <Reglages cv={cv} actions={actions} />
       <InfosPersonnelles person={cv.person} design={cv.design} actions={actions} />
       <ContenuCV cv={cv} actions={actions} />
     </aside>

@@ -172,6 +172,27 @@ export const fr = {
     libelleMois: 'Mois',
     libelleAnnee: 'Année',
 
+    // Réglages : couleur et sections (affichage et ordre).
+    reglages: {
+      titre: 'Réglages du CV',
+      couleur: 'Couleur',
+      couleurs: {
+        bleu: 'Bleu',
+        turquoise: 'Turquoise',
+        vert: 'Vert',
+        ardoise: 'Ardoise',
+        violet: 'Violet',
+        bordeaux: 'Bordeaux',
+        orange: 'Orange',
+        noir: 'Noir',
+      },
+      sections: 'Sections du CV',
+      sectionsAide:
+        'Cochez pour afficher une section, utilisez les flèches pour changer l’ordre. Une section décochée garde son contenu.',
+      monter: (titre) => `Monter la section ${titre}`,
+      descendre: (titre) => `Descendre la section ${titre}`,
+    },
+
     // Photo du CV (informations personnelles).
     photo: {
       titre: 'Photo',

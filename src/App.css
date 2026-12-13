@@ -448,3 +448,92 @@
 .photo-erreur:empty {
   display: none;
 }
+/* Réglages : couleur et sections. */
+.reglage-couleurs,
+.reglage-sections {
+  margin: 0 0 var(--s4);
+  padding: 0;
+  border: 0;
+}
+
+.reglage-couleurs legend,
+.reglage-sections legend {
+  margin-bottom: var(--s2);
+  padding: 0;
+  font-size: var(--text-size-small);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.couleurs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s1) var(--s3);
+}
+
+.couleur {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.couleur-pastille {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.reglage-aide {
+  margin: 0 0 var(--s2);
+  font-size: var(--text-size-small);
+  color: var(--muted);
+}
+
+.reglage-sections ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reglage-sections li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  border-bottom: 1px solid var(--border);
+}
+
+.reglage-sections li .case-a-cocher {
+  flex: 1;
+  margin: 0;
+  min-height: 44px;
+}
+
+.reglage-fleches {
+  display: flex;
+  gap: var(--s1);
+}
+
+.bouton-fleche {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  color: var(--primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.bouton-fleche:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+.bouton-fleche:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
