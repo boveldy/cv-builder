@@ -27,8 +27,8 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [x] Formulaire complet (infos, expériences, formations, projets, compétences, langues, certifications). Fait en 3 temps : (1) infos personnelles, liens et détails : fait le 12/12 ; (2) résumé et sections en entrées (expériences, formations, projets, certifications) : fait le 12/12 ; (3) compétences, langues, centres d'intérêt : fait le 13/12. Relecture sécurité et conformité du 13/12 faite, avec 5 corrections (contenu vide, validation de l'import, sections manquantes, dates en deux listes, charte et dialogue : voir `memoire.md`). Repère « Masquée dans le CV » sur les blocs dont la section n'est pas visible dans le design (13/12)
 - [x] Aperçu en direct (12/12 : le CV est un seul objet dans l'état de `App` ; `src/cv/modifier.js` change un champ sans toucher à l'original ; `src/editeur/Formulaire.jsx` demande les changements ; testé avec le champ « Nom »)
 - [x] Alerte de dépassement d'une page (13/12 : `src/editeur/AlertePage.jsx` compare la hauteur du contenu à celle de la feuille `.cv-feuille` (A4, `overflow: hidden`, définie dans `src/impression.css`), sans connaître la mise en page du modèle ; `src/cv/page.js` pour le calcul, tolérance de 3 px ; hors impression, jetons `--warning`, textes dans `fr.js` ; testée avec un vrai PDF ; vaut pour des modèles d'une page)
-- [ ] Sauvegarde automatique dans le navigateur (13/12 : code écrit, en attente de ma validation dans le navigateur ; `src/cv/stockage.js` (`enregistrerCv`, `chargerCv`, CV stocké sous la forme du JSON exporté et relu par `lireCv`), `src/editeur/useSauvegardeAuto.js` (écriture 400 ms après la dernière modification, et à la fermeture de l'onglet), indicateur « Enregistré dans ce navigateur » dans la barre, message d'échec si le stockage est plein ou refusé ; au démarrage, le CV enregistré remplace l'exemple)
-- [ ] Écran d'accueil (variante C, voir `docs/ECRANS.md`) : promesses, choix du point de départ (partir de zéro, d'un exemple, reprendre depuis le navigateur ou un JSON) et choix du modèle ; confirmation avant de remplacer un CV existant
+- [x] Sauvegarde automatique dans le navigateur (13/12 : validée par moi dans le navigateur ; `src/cv/stockage.js` (`enregistrerCv`, `chargerCv`, CV stocké sous la forme du JSON exporté et relu par `lireCv`), `src/editeur/useSauvegardeAuto.js` (écriture 400 ms après la dernière modification, et à la fermeture de l'onglet), indicateur « Enregistré dans ce navigateur » dans la barre, message d'échec si le stockage est plein ou refusé ; au démarrage, le CV enregistré remplace l'exemple)
+- [x] Écran d'accueil (13/12 : variante C, validée par moi dans le navigateur ; `src/Accueil.jsx` et `Accueil.css`, `App.jsx` alterne accueil et éditeur (`src/EcranEditeur.jsx`), `cvVide()` dans `src/cv/structure.js` ; promesses, 4 entrées (continuer mon CV si un CV est enregistré, partir de zéro, d'un exemple, importer un JSON), confirmation avant de remplacer un CV enregistré, nom de l'application cliquable pour revenir à l'accueil. Reporté : le choix du modèle (un seul modèle pour l'instant, à l'étape 3) et les textes grisés du CV vide dans l'aperçu)
 - [ ] Photo : téléversement, recadrage rond, option « sans photo »
 - [ ] Réglages : couleur, ordre et visibilité des sections (visibilité : un interrupteur « Afficher dans le CV » sur chaque bloc du formulaire ; le repère « Masquée dans le CV » existe déjà)
 
@@ -39,7 +39,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [ ] Vérifier que le PDF correspond à l'aperçu
 - [ ] 2e modèle « classique » : sobre, une colonne, compatible ATS (le 1er modèle est le « moderne » à bandeau latéral, voir l'étape 1)
 - [ ] 3e modèle original
-- [ ] Choix du modèle avec aperçu
+- [ ] Choix du modèle avec aperçu (aussi sur l'écran d'accueil, reporté de l'étape 2)
 - [ ] Choix de police
 
 **Livrable** : un CV complet, dans 3 modèles, téléchargeable en PDF.

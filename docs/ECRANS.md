@@ -81,6 +81,10 @@ Chaque point de départ remplit l'objet de données avant d'ouvrir l'éditeur, q
 - Le JSON contient un champ `version` pour pouvoir migrer d'anciens fichiers si la structure change.
 - Changer de modèle reste possible à tout moment, sans perte de contenu.
 
+### État de l'implémentation (13/12)
+
+Fait : promesses, entrées « Continuer mon CV », « Partir de zéro », « Partir d'un exemple » et « Importer un fichier », confirmation avant remplacement, validation de l'import. Reporté à l'étape 3 : choix du modèle (un seul modèle existe). Reporté : textes grisés dans l'aperçu pour « Partir de zéro ».
+
 ## Écran 3 : téléchargement (validé, C sur ordinateur et A sur mobile)
 
 Maquettes dans `experiences/maquettes/` : A (fenêtre récapitulative), B (vérifications avant export), C (panneau latéral).

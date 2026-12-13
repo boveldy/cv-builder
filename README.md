@@ -15,10 +15,13 @@ Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser
 
 - Un modèle de CV (« moderne », A4, une page) rendu à partir d'un fichier JSON
 - Un formulaire avec aperçu en direct : informations personnelles, résumé, expériences, formations, projets, certifications, compétences, langues, centres d'intérêt
+- Alerte quand le CV dépasse une page
+- Sauvegarde automatique dans le navigateur
+- Écran d'accueil : continuer son CV, partir de zéro, d'un exemple ou d'un fichier JSON
 - Export et import du CV en JSON, avec validation du fichier
 - Impression en PDF par le navigateur (« Télécharger en PDF » ouvre la fenêtre d'impression : choisir « Enregistrer au format PDF »)
 
-Pas encore : sauvegarde automatique, écran d'accueil, photo, réglages, autres modèles (voir les étapes).
+Pas encore : photo, réglages, autres modèles (voir les étapes).
 
 ## Lancer le projet en local
 
@@ -41,7 +44,7 @@ Autres commandes : `npm test` (tests), `npm run lint` (vérification du code), `
 
 ## Statut
 
-Étape 2 : éditeur. Le socle (étape 1) est terminé ; le formulaire est complet, il reste l'alerte de dépassement d'une page, la sauvegarde automatique, l'écran d'accueil, la photo et les réglages.
+Étape 2 : éditeur. Le socle (étape 1) est terminé ; le formulaire, l'alerte d'une page, la sauvegarde automatique et l'écran d'accueil sont faits, il reste la photo et les réglages.
 
 ## Auteur
 
