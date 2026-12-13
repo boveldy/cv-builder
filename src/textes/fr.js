@@ -40,6 +40,39 @@ export const fr = {
     aide: 'Ce qui dépasse sera coupé dans le PDF. Raccourcissez des textes ou supprimez des éléments pour que tout tienne.',
   },
 
+  // Écran d'accueil : promesses, puis choix du point de départ.
+  accueil: {
+    titre: 'Un CV propre en moins de 10 minutes',
+    intro:
+      'Écrivez votre contenu avec un aperçu en direct, puis téléchargez votre PDF. Rien à installer, rien à créer.',
+    promesses: ['Gratuit', 'Sans compte', 'Données gardées chez vous'],
+    parOuCommencer: 'Par où commencer ?',
+    continuer: {
+      titre: 'Continuer mon CV',
+      texte: (nom) =>
+        nom
+          ? `Reprendre le CV de ${nom}, enregistré dans ce navigateur.`
+          : 'Reprendre le CV enregistré dans ce navigateur.',
+    },
+    zero: {
+      titre: 'Partir de zéro',
+      texte: 'Un CV vide, vous remplissez tout vous-même.',
+    },
+    exemple: {
+      titre: "Partir d'un exemple",
+      texte: 'Un CV fictif déjà rempli, pour voir comment ça marche.',
+    },
+    importer: {
+      titre: 'Importer un fichier',
+      texte: 'Reprendre un CV exporté avant, au format JSON.',
+    },
+    remplacerTitre: 'Remplacer le CV enregistré ?',
+    remplacerMessage:
+      'Un CV est déjà enregistré dans ce navigateur. Il sera remplacé dès que vous modifierez le nouveau. Pour le garder, choisissez « Continuer mon CV » puis exportez-le en JSON.',
+    remplacer: 'Remplacer',
+    retour: "retour à l'accueil",
+  },
+
   titresSections: {
     summary: 'Profil',
     experiences: 'Expériences',

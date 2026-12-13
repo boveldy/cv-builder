@@ -23,6 +23,23 @@
   gap: var(--s1) var(--s3);
 }
 
+/* Nom de l'application : bouton qui ramène à l'écran d'accueil. */
+.bouton-titre {
+  min-height: 44px;
+  padding: 0 var(--s2);
+  font: inherit;
+  font-weight: 700;
+  color: var(--primary);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.bouton-titre:hover {
+  background: var(--soft);
+}
+
 .etat-sauvegarde {
   font-size: var(--text-size-small);
   color: var(--muted);

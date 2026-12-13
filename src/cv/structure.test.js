@@ -4,7 +4,7 @@ import test from 'node:test'
 import { sectionsAffichees } from './contenu.js'
 import { lireCv } from './fichier.js'
 import { ajouter, modifier } from './modifier.js'
-import { completerCv, SECTIONS_STANDARD } from './structure.js'
+import { completerCv, cvVide, SECTIONS_STANDARD } from './structure.js'
 
 const exemple = JSON.parse(
   readFileSync(new URL('../../exemples/cv-exemple.json', import.meta.url), 'utf8'),
@@ -103,4 +103,20 @@ test("le CV complété exporté puis réimporté reste identique", () => {
   const relu = lireCv(JSON.stringify(cv))
   assert.equal(relu.ok, true)
   assert.deepEqual(relu.cv, cv)
+})
+
+test('un CV vide a toutes les sections standard, sans contenu, et passe la validation', () => {
+  const cv = cvVide()
+  assert.deepEqual(Object.keys(cv.sections).sort(), Object.keys(SECTIONS_STANDARD).sort())
+  assert.equal(cv.person.name, '')
+  assert.equal(sectionsAffichees(cv).length, 0)
+  assert.equal(lireCv(JSON.stringify(cv)).ok, true)
+})
+
+test('chaque appel à cvVide() renvoie un CV neuf (aucune donnée partagée)', () => {
+  const premier = cvVide()
+  const second = cvVide()
+  assert.notEqual(premier, second)
+  assert.notEqual(premier.person, second.person)
+  assert.notEqual(premier.sections, second.sections)
 })

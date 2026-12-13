@@ -13,7 +13,14 @@ import { fr } from '../textes/fr.js'
   Le remplissage est sur le <div> intérieur : ainsi, un clic dont la cible est
   le <dialog> lui-même ne peut venir que du fond grisé, et seul celui-là ferme.
 */
-function DialogueConfirmation({ ouvert, message, onConfirmer, onAnnuler }) {
+function DialogueConfirmation({
+  ouvert,
+  message,
+  titre = fr.editeur.titreConfirmation,
+  libelleConfirmer = fr.editeur.supprimer,
+  onConfirmer,
+  onAnnuler,
+}) {
   const dialogue = useRef(null)
 
   useEffect(() => {
@@ -38,7 +45,7 @@ function DialogueConfirmation({ ouvert, message, onConfirmer, onAnnuler }) {
       }}
     >
       <div className="dialogue-contenu">
-        <h2 id="dialogue-titre">{fr.editeur.titreConfirmation}</h2>
+        <h2 id="dialogue-titre">{titre}</h2>
         <p>{message}</p>
         <div className="dialogue-actions">
           <button
@@ -49,7 +56,7 @@ function DialogueConfirmation({ ouvert, message, onConfirmer, onAnnuler }) {
             {fr.editeur.annuler}
           </button>
           <button type="button" className="bouton-danger" onClick={onConfirmer}>
-            {fr.editeur.supprimer}
+            {libelleConfirmer}
           </button>
         </div>
       </div>

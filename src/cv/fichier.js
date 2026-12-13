@@ -265,3 +265,12 @@ export function nomDeFichier(cv) {
     .replace(/^-+|-+$/g, '')
   return base ? `cv-${base}.json` : 'cv.json'
 }
+
+// Lit un fichier choisi par la personne (bouton Importer, écran d'accueil).
+// Même résultat que `lireCv` : { ok: true, cv } ou { ok: false, erreurs }.
+export async function lireFichierCv(fichier) {
+  if (fichier.size > TAILLE_MAX) {
+    return { ok: false, erreurs: [fr.fichier.tropGros] }
+  }
+  return lireCv(await fichier.text())
+}

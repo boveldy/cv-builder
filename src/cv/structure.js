@@ -41,3 +41,30 @@ export function completerCv(cv) {
 
   return { ...cv, sections, design: { ...cv.design, sections: ordre } }
 }
+
+// Un CV vide mais valide : toutes les sections standard existent, sans contenu.
+// C'est le point de départ de « Partir de zéro ».
+export function cvVide() {
+  return completerCv({
+    version: 1,
+    meta: { language: 'fr' },
+    person: {
+      name: '',
+      title: '',
+      email: '',
+      phone: '',
+      location: '',
+      photo: '',
+      links: [],
+      details: [],
+    },
+    sections: {},
+    design: {
+      template: 'moderne',
+      accent: '#1f4e79',
+      font: 'Arial',
+      showPhoto: true,
+      sections: [],
+    },
+  })
+}
