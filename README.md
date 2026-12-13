@@ -21,7 +21,7 @@ Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser
 - Photo : choisir, recadrer au centre en carré, réduire, retirer ou masquer
 - Réglages : couleur (palette) et choix, affichage et ordre des sections
 - Export et import du CV en JSON, avec validation du fichier
-- Impression en PDF par le navigateur (« Enregistrer en PDF » ouvre la fenêtre d'impression, avec une aide : choisir « Enregistrer au format PDF » ; le nom de fichier proposé vient du nom du CV, par exemple `cv-prenom-nom.pdf`)
+- Panneau « Exporter » (ordinateur) à deux onglets : PDF (vérifications : une page, A4, texte sélectionnable ; nom de fichier modifiable, proposé à partir du nom du CV, par exemple `cv-prenom-nom.pdf` ; « Enregistrer en PDF » ouvre la fenêtre d'impression, avec une aide : choisir « Enregistrer au format PDF ») et Mes données (export et import JSON, rappel de garder le fichier)
 
 Pas encore : autres modèles, choix de police (voir les étapes).
 

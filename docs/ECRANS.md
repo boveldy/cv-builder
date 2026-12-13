@@ -45,7 +45,7 @@ Maquette interactive : `experiences/maquettes/ecran-editeur.html`
 
 ### État de l'implémentation (13/12)
 
-Écart avec la maquette : les réglages (couleur, affichage et ordre des sections) sont dans un bloc « Réglages du CV » en haut du formulaire, et non dans la barre du haut ; la barre contient le nom (retour à l'accueil), l'état de la sauvegarde, Importer, Exporter et « Enregistrer en PDF » (avec une petite aide dessous). La photo est dans les informations personnelles (choisir, changer, retirer, afficher ou non). Fait : aperçu en direct, alerte d'une page, sauvegarde automatique. Reste pour l'étape 3 : choix du modèle et de la police. Libellé « Enregistrer en PDF », aide et nom de fichier proposé (`cv-prenom-nom`) : faits et validés le 13/12. Reste pour l'étape 5 : onglets Formulaire / Aperçu sur mobile.
+Écart avec la maquette : les réglages (couleur, affichage et ordre des sections) sont dans un bloc « Réglages du CV » en haut du formulaire, et non dans la barre du haut ; la barre contient le nom (retour à l'accueil), l'état de la sauvegarde et un bouton « Exporter » qui ouvre le panneau d'export (écran 3 : onglets PDF et Mes données, voir plus bas). La photo est dans les informations personnelles (choisir, changer, retirer, afficher ou non). Fait : aperçu en direct, alerte d'une page, sauvegarde automatique. Reste pour l'étape 3 : choix du modèle et de la police. Libellé « Enregistrer en PDF », aide et nom de fichier proposé (`cv-prenom-nom`) : faits et validés le 13/12. Reste pour l'étape 5 : onglets Formulaire / Aperçu sur mobile.
 
 ### Principe à retenir
 
@@ -102,3 +102,7 @@ Maquettes dans `experiences/maquettes/` : A (fenêtre récapitulative), B (véri
 - La logique est la même partout (nom du fichier, vérifications, export PDF, export et import JSON). Seule la présentation change, avec une règle CSS sur la largeur de l'écran.
 - Contrôles utiles pris de la variante B (à garder simples pour le MVP) : longueur du CV (une page ou plus) et texte sélectionnable. La liste complète de vérifications est une idée pour plus tard.
 - Rappeler à l'utilisateur d'enregistrer son fichier JSON pour reprendre son CV.
+
+### État de l'implémentation (13/12)
+
+Panneau latéral sur ordinateur fait (`src/editeur/PanneauExport.jsx`), en attente de validation : s'ouvre depuis le bouton « Exporter » de la barre, l'aperçu se décale pour rester visible (écran de plus de 900 px), Échap ou × ferme et rend le focus au bouton. Onglet PDF : vérifications (une page mesurée en direct, A4 et texte sélectionnable garantis par la méthode d'impression), nom du fichier modifiable, « Enregistrer en PDF » et son aide. Onglet Mes données : explication, rappel de garder le fichier, exporter, importer (Importer a quitté la barre). Pas encore : fenêtre modale sur mobile (étape 5) ; sous 900 px le panneau recouvre l'écran.
