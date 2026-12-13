@@ -1,4 +1,5 @@
 import { fr } from '../textes/fr.js'
+import { completerCv, SECTIONS_STANDARD } from './structure.js'
 
 /*
   Export et import du CV au format JSON.
@@ -8,16 +9,30 @@ import { fr } from '../textes/fr.js'
   même code servira à la version en ligne de commande.
 
   Règles du schéma (docs/SCHEMA_DONNEES.md) appliquées ici :
-  - on valide la structure avant d'accepter le fichier ;
+  - on valide la structure ET le type de chaque champ avant d'accepter le fichier :
+    le formulaire et les modèles supposent des textes là où il y a du texte, des listes
+    là où il y a des listes, des `id` uniques ;
   - on migre les anciens fichiers grâce au champ `version` ;
   - on ne supprime jamais ce qu'on ne comprend pas ;
   - on ne traite jamais le fichier comme du code (JSON.parse, jamais eval).
+
+  Un champ facultatif peut manquer, mais s'il est présent il doit avoir le bon type.
+  Seul l'`id` des éléments de liste est obligatoire.
 */
 
 export const VERSION_ACTUELLE = 1
 export const TAILLE_MAX = 5 * 1024 * 1024 // 5 Mo, photo en base64 comprise
 
 const TYPES_DE_SECTION = ['text', 'entries', 'groups', 'levels', 'tags']
+
+// Formats acceptés. La photo doit être incluse dans le fichier (data:) : une adresse
+// distante serait chargée par le navigateur à l'ouverture du fichier. La couleur
+// d'accent ne peut pas contenir autre chose qu'une couleur (pas de `url(...)`).
+const FORMAT_DATE = /^(\d{4}(-(0[1-9]|1[0-2]))?)?$/ // vide, "2026" ou "2026-09"
+const FORMAT_COULEUR = /^#[0-9a-fA-F]{6}$/
+const FORMAT_PHOTO = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/
+
+const MAX_PROBLEMES_AFFICHES = 10
 
 // Migrations : la clé N sait convertir un fichier de version N en version N+1.
 // Il n'y en a pas encore (une seule version existe). Le jour où le schéma
@@ -30,6 +45,11 @@ function estObjet(valeur) {
   return typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur)
 }
 
+const estTexte = (valeur) => typeof valeur === 'string'
+const estListeDeTextes = (valeur) =>
+  Array.isArray(valeur) && valeur.every(estTexte)
+const estIdValide = (valeur) => typeof valeur === 'string' && valeur !== ''
+
 // Renvoie la liste des problèmes de structure (vide = fichier correct).
 function verifierStructure(cv) {
   const problemes = []
@@ -37,31 +57,169 @@ function verifierStructure(cv) {
     if (!condition) problemes.push(fr.fichier.champ(nom))
   }
 
-  exiger(estObjet(cv.person), 'person')
-  exiger(typeof cv.person?.name === 'string', 'person.name')
-
-  exiger(estObjet(cv.sections), 'sections')
-  for (const [cle, section] of Object.entries(cv.sections ?? {})) {
-    if (!estObjet(section) || !TYPES_DE_SECTION.includes(section.type)) {
-      problemes.push(fr.fichier.champ(`sections.${cle}.type`))
-    } else if (section.type === 'text') {
-      exiger(typeof section.content === 'string', `sections.${cle}.content`)
-    } else {
-      const bonneListe =
-        Array.isArray(section.items) && section.items.every(estObjet)
-      exiger(bonneListe, `sections.${cle}.items`)
+  // Les champs `cles` de `objet`, s'ils existent, doivent être des textes.
+  const textes = (objet, nom, cles) => {
+    for (const cle of cles) {
+      exiger(objet[cle] === undefined || estTexte(objet[cle]), `${nom}.${cle}`)
     }
   }
 
+  // Les éléments d'une liste : chacun a un `id` non vide, unique dans la liste.
+  const elements = (liste, nom, verifierElement) => {
+    const ids = new Set()
+    liste.forEach((element, i) => {
+      const ici = `${nom}[${i}]`
+      exiger(estIdValide(element.id), `${ici}.id`)
+      if (estIdValide(element.id)) {
+        if (ids.has(element.id)) problemes.push(fr.fichier.idEnDouble(ici))
+        ids.add(element.id)
+      }
+      exiger(
+        element.visible === undefined || typeof element.visible === 'boolean',
+        `${ici}.visible`,
+      )
+      verifierElement(element, ici)
+    })
+  }
+
+  const elementDeSection = (type, element, ici) => {
+    if (type === 'entries') {
+      textes(element, ici, ['title', 'subtitle', 'place', 'start', 'end', 'text', 'link'])
+      exiger(
+        element.current === undefined || typeof element.current === 'boolean',
+        `${ici}.current`,
+      )
+      for (const cle of ['bullets', 'tags']) {
+        exiger(
+          element[cle] === undefined || estListeDeTextes(element[cle]),
+          `${ici}.${cle}`,
+        )
+      }
+      for (const cle of ['start', 'end']) {
+        exiger(
+          element[cle] === undefined ||
+            (estTexte(element[cle]) && FORMAT_DATE.test(element[cle])),
+          `${ici}.${cle}`,
+        )
+      }
+    } else if (type === 'groups') {
+      textes(element, ici, ['label'])
+      exiger(
+        element.values === undefined || estListeDeTextes(element.values),
+        `${ici}.values`,
+      )
+    } else if (type === 'levels') {
+      textes(element, ici, ['name', 'level'])
+    } else if (type === 'tags') {
+      textes(element, ici, ['value'])
+    }
+  }
+
+  // Identité et contact
+  exiger(estObjet(cv.person), 'person')
+  if (estObjet(cv.person)) {
+    const { person } = cv
+    exiger(estTexte(person.name), 'person.name')
+    textes(person, 'person', ['title', 'email', 'phone', 'location'])
+    exiger(
+      person.photo === undefined ||
+        person.photo === '' ||
+        (estTexte(person.photo) && FORMAT_PHOTO.test(person.photo)),
+      'person.photo',
+    )
+    const listes = [
+      ['links', ['label', 'url']],
+      ['details', ['label', 'value']],
+    ]
+    for (const [cle, champs] of listes) {
+      const liste = person[cle]
+      if (liste === undefined) continue
+      if (!Array.isArray(liste) || !liste.every(estObjet)) {
+        exiger(false, `person.${cle}`)
+        continue
+      }
+      elements(liste, `person.${cle}`, (element, ici) =>
+        textes(element, ici, champs),
+      )
+    }
+  }
+
+  // Sections
+  exiger(estObjet(cv.sections), 'sections')
+  const sections = estObjet(cv.sections) ? cv.sections : {}
+  for (const [cle, section] of Object.entries(sections)) {
+    const nom = `sections.${cle}`
+    if (!estObjet(section) || !TYPES_DE_SECTION.includes(section.type)) {
+      problemes.push(fr.fichier.champ(`${nom}.type`))
+      continue
+    }
+    // Le formulaire suppose un type précis pour chaque section standard.
+    if (Object.hasOwn(SECTIONS_STANDARD, cle) && section.type !== SECTIONS_STANDARD[cle]) {
+      problemes.push(fr.fichier.champ(`${nom}.type`))
+      continue
+    }
+    exiger(
+      section.title === undefined ||
+        section.title === null ||
+        estTexte(section.title),
+      `${nom}.title`,
+    )
+    if (section.type === 'text') {
+      exiger(estTexte(section.content), `${nom}.content`)
+      continue
+    }
+    const bonneListe =
+      Array.isArray(section.items) && section.items.every(estObjet)
+    exiger(bonneListe, `${nom}.items`)
+    if (bonneListe) {
+      elements(section.items, `${nom}.items`, (element, ici) =>
+        elementDeSection(section.type, element, ici),
+      )
+    }
+  }
+
+  // Design
   exiger(estObjet(cv.design), 'design')
-  const reglages = cv.design?.sections
-  exiger(
-    Array.isArray(reglages) &&
-      reglages.every((r) => estObjet(r) && typeof r.key === 'string'),
-    'design.sections',
-  )
+  if (estObjet(cv.design)) {
+    const { design } = cv
+    const reglages = design.sections
+    const reglagesValides =
+      Array.isArray(reglages) &&
+      reglages.every(
+        (r) => estObjet(r) && estTexte(r.key) && typeof r.visible === 'boolean',
+      )
+    exiger(reglagesValides, 'design.sections')
+    if (reglagesValides) {
+      const cles = reglages.map((r) => r.key)
+      if (new Set(cles).size !== cles.length) {
+        problemes.push(fr.fichier.idEnDouble('design.sections'))
+      }
+    }
+    exiger(
+      design.accent === undefined ||
+        (estTexte(design.accent) && FORMAT_COULEUR.test(design.accent)),
+      'design.accent',
+    )
+    exiger(
+      design.showPhoto === undefined || typeof design.showPhoto === 'boolean',
+      'design.showPhoto',
+    )
+    textes(design, 'design', ['template', 'font'])
+  }
+
+  exiger(cv.meta === undefined || estObjet(cv.meta), 'meta')
+  exiger(cv.profiles === undefined || estObjet(cv.profiles), 'profiles')
 
   return problemes
+}
+
+// Un fichier très abîmé peut produire des centaines de problèmes : on en montre quelques-uns.
+function resumer(problemes) {
+  if (problemes.length <= MAX_PROBLEMES_AFFICHES) return problemes
+  return [
+    ...problemes.slice(0, MAX_PROBLEMES_AFFICHES),
+    fr.fichier.autresProblemes(problemes.length - MAX_PROBLEMES_AFFICHES),
+  ]
 }
 
 // Texte JSON -> { ok: true, cv } ou { ok: false, erreurs: [...] }.
@@ -85,11 +243,11 @@ export function lireCv(texte) {
   }
 
   const erreurs = verifierStructure(cv)
-  if (erreurs.length > 0) return { ok: false, erreurs }
+  if (erreurs.length > 0) return { ok: false, erreurs: resumer(erreurs) }
 
-  // Valeurs par défaut des champs facultatifs. Tout le reste est gardé tel quel,
-  // y compris les champs que cet outil ne connaît pas.
-  return { ok: true, cv: { meta: {}, profiles: {}, ...cv } }
+  // Valeurs par défaut des champs facultatifs, puis sections standard manquantes.
+  // Tout le reste est gardé tel quel, y compris les champs que cet outil ne connaît pas.
+  return { ok: true, cv: completerCv({ meta: {}, profiles: {}, ...cv }) }
 }
 
 // CV -> texte JSON lisible (indenté), prêt à être enregistré.

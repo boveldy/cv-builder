@@ -6,9 +6,26 @@
   Pour ajouter l'anglais plus tard, on créera un fichier `en.js` de même forme.
 */
 
+// Libellés communs aux quatre sections « entrées » ; chaque section ajoute ou remplace les siens.
+const libellesEntreeCommuns = {
+  lieu: 'Lieu',
+  debut: 'Date de début',
+  fin: 'Date de fin',
+  description: 'Description',
+  lien: 'Lien (https://...)',
+  technologies: null, // pas de champ « technologies » sauf si la section en définit un
+}
+
 export const fr = {
   aujourdhui: "aujourd'hui",
   contact: 'Contact',
+
+  // Barre du haut et messages de l'application.
+  application: {
+    nom: 'CV Builder',
+    telechargerPdf: 'Télécharger en PDF',
+    fermerMessage: 'Fermer le message',
+  },
 
   titresSections: {
     summary: 'Profil',
@@ -46,11 +63,22 @@ export const fr = {
     pasUnCv: "Ce fichier n'a pas la forme d'un CV de cet outil.",
     versionInconnue: "Ce fichier vient d'une version plus récente de l'outil.",
     champ: (nom) => `Champ manquant ou invalide : ${nom}.`,
+    idEnDouble: (nom) => `Identifiant en double : ${nom}.`,
+    autresProblemes: (nombre) =>
+      nombre === 1 ? 'Et 1 autre problème.' : `Et ${nombre} autres problèmes.`,
+  },
+
+  // Affiché à la place d'une partie de l'application qui a planté.
+  erreur: {
+    titre: "Une erreur est survenue dans cette partie de l'application.",
+    aide: "Le CV est toujours en mémoire : exportez-le en JSON pour le garder, ou importez un autre fichier.",
+    reessayer: 'Réessayer',
   },
 
   // Panneau de l'éditeur (formulaire à gauche de l'aperçu).
   editeur: {
     titrePanneau: 'Mon CV',
+    masqueeDansCv: 'Masquée dans le CV',
     infosPersonnelles: 'Informations personnelles',
     nom: 'Nom',
     titre: 'Titre ou poste recherché',
@@ -74,7 +102,6 @@ export const fr = {
     taches: 'Tâches / réalisations',
     tache: 'Tâche',
     ajouterTache: 'Ajouter une tâche',
-    technologies: 'Technologies (séparées par des virgules)',
     competences: 'Compétences',
     groupesCompetences: 'Catégories de compétences',
     categorieCompetence: 'Catégorie',
@@ -96,13 +123,45 @@ export const fr = {
     ajouterFormation: 'Ajouter une formation',
     ajouterProjet: 'Ajouter un projet',
     ajouterCertification: 'Ajouter une certification',
-    entreeTitre: 'Titre ou poste',
-    entreeSousTitre: 'Entreprise ou établissement',
-    entreeLieu: 'Lieu',
-    entreeDebut: 'Date de début',
-    entreeFin: 'Date de fin',
-    entreeDescription: 'Description',
-    entreeLien: 'Lien (https://...)',
-    entreeEnCours: "J'occupe encore ce poste / cette formation est en cours",
+    libelleMois: 'Mois',
+    libelleAnnee: 'Année',
+    aucun: '—',
+
+    // Libellés des champs d'une entrée, selon la section (clé = clé de la section).
+    entrees: {
+      experiences: {
+        ...libellesEntreeCommuns,
+        entree: 'Expérience',
+        titre: 'Poste',
+        sousTitre: 'Entreprise',
+        enCours: "J'occupe encore ce poste",
+        technologies: 'Outils et technologies (séparés par des virgules)',
+      },
+      education: {
+        ...libellesEntreeCommuns,
+        entree: 'Formation',
+        titre: 'Diplôme ou formation',
+        sousTitre: 'Établissement',
+        description: 'Description (mention, option, matières...)',
+        enCours: 'Cette formation est en cours',
+      },
+      projects: {
+        ...libellesEntreeCommuns,
+        entree: 'Projet',
+        titre: 'Nom du projet',
+        sousTitre: 'Cadre (école, personnel, stage...)',
+        enCours: 'Ce projet est en cours',
+        technologies: 'Technologies (séparées par des virgules)',
+      },
+      certifications: {
+        ...libellesEntreeCommuns,
+        entree: 'Certification',
+        titre: 'Nom de la certification',
+        sousTitre: 'Organisme',
+        debut: "Date d'obtention",
+        fin: "Date d'expiration",
+        enCours: 'Cette certification est toujours valide',
+      },
+    },
   },
 }

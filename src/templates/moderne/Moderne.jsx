@@ -6,6 +6,7 @@ import {
   lienAffiche,
   lienSur,
   sectionsAffichees,
+  textesNonVides,
   titreSection,
 } from '../../cv/contenu.js'
 
@@ -37,21 +38,23 @@ function Lien({ url }) {
 function Entree({ element }) {
   const lieu = [element.subtitle, element.place].filter(Boolean).join(', ')
   const detail = [lieu, formaterPeriode(element)].filter(Boolean).join(' · ')
+  const puces = textesNonVides(element.bullets)
+  const technologies = textesNonVides(element.tags)
 
   return (
     <div className="cv-entree">
       <p className="cv-poste">{element.title}</p>
       {detail && <p className="cv-detail">{detail}</p>}
       {element.text && <p>{element.text}</p>}
-      {element.bullets?.length > 0 && (
+      {puces.length > 0 && (
         <ul>
-          {element.bullets.map((puce, i) => (
+          {puces.map((puce, i) => (
             <li key={i}>{puce}</li>
           ))}
         </ul>
       )}
-      {element.tags?.length > 0 && (
-        <p className="cv-tags">{element.tags.join(' · ')}</p>
+      {technologies.length > 0 && (
+        <p className="cv-tags">{technologies.join(' · ')}</p>
       )}
       {element.link && (
         <p className="cv-lien">
@@ -87,7 +90,7 @@ function SectionBandeau({ cle, section }) {
           <p key={groupe.id} className="cv-groupe">
             <strong>{groupe.label}</strong>
             <br />
-            {groupe.values?.join(', ')}
+            {textesNonVides(groupe.values).join(', ')}
           </p>
         ))}
 

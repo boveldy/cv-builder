@@ -5,15 +5,42 @@ import { fr } from '../textes/fr.js'
   Un modèle ne refait jamais ce travail : il l'appelle.
 */
 
-// Les éléments d'une section que l'utilisateur n'a pas masqués.
+// Champs qui ne portent pas de contenu : ils ne comptent pas pour savoir si un élément est vide.
+const CHAMPS_TECHNIQUES = ['id', 'visible', 'current']
+
+function aDuTexte(valeur) {
+  if (Array.isArray(valeur)) return valeur.some(aDuTexte)
+  return typeof valeur === 'string' && valeur.trim() !== ''
+}
+
+// Un élément a du contenu s'il a au moins un texte non vide (un élément tout juste ajouté n'en a pas).
+export function aDuContenu(element) {
+  return Object.entries(element).some(
+    ([cle, valeur]) => !CHAMPS_TECHNIQUES.includes(cle) && aDuTexte(valeur),
+  )
+}
+
+// Les textes non vides d'une liste (puces, technologies, compétences...). Pas une liste : rien.
+export function textesNonVides(liste) {
+  return Array.isArray(liste)
+    ? liste.filter((texte) => typeof texte === 'string' && texte.trim() !== '')
+    : []
+}
+
+// Les éléments d'une section que l'utilisateur n'a pas masqués et qui ne sont pas vides.
 // Masquer n'est pas supprimer : `visible: false` cache sans effacer.
 export function elementsVisibles(section) {
-  return (section.items ?? []).filter((element) => element.visible !== false)
+  return (section.items ?? []).filter(
+    (element) => element.visible !== false && aDuContenu(element),
+  )
 }
 
 // Titre à afficher : celui de l'utilisateur, sinon le titre par défaut.
 export function titreSection(cle, section) {
-  return section.title ?? fr.titresSections[cle] ?? cle
+  const parDefaut = Object.hasOwn(fr.titresSections, cle)
+    ? fr.titresSections[cle]
+    : cle
+  return section.title ?? parDefaut
 }
 
 function estVide(section) {
@@ -27,8 +54,22 @@ function estVide(section) {
 export function sectionsAffichees(cv) {
   return cv.design.sections
     .filter((reglage) => reglage.visible)
-    .map((reglage) => ({ cle: reglage.key, section: cv.sections[reglage.key] }))
+    .map((reglage) => ({
+      cle: reglage.key,
+      // Une clé venue d'un fichier (ex. « constructor ») ne doit pas atteindre le prototype.
+      section: Object.hasOwn(cv.sections, reglage.key)
+        ? cv.sections[reglage.key]
+        : undefined,
+    }))
     .filter(({ section }) => section && !estVide(section))
+}
+
+// Une section est masquée si le design ne la liste pas, ou la liste avec `visible: false`.
+// C'est le réglage seul qui compte : une section masquée garde son contenu.
+export function sectionMasquee(cv, cle) {
+  return !cv.design.sections.some(
+    (reglage) => reglage.key === cle && reglage.visible,
+  )
 }
 
 // Un lien du CV vient des données, donc on ne le fait confiance qu'en http(s).
