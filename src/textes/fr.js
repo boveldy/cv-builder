@@ -29,6 +29,30 @@ export const fr = {
     fermerMessage: 'Fermer le message',
   },
 
+  // Panneau d'export (ordinateur) : onglets PDF et Mes données (JSON).
+  export: {
+    ouvrir: 'Exporter',
+    titre: 'Exporter',
+    fermer: "Fermer le panneau d'export",
+    formats: "Format d'export",
+    ongletPdf: 'PDF',
+    ongletJson: 'Mes données (JSON)',
+    verifications: 'Vérifications',
+    unePage: 'Le CV tient sur 1 page',
+    plusDUnePage: 'Le CV dépasse 1 page : ce qui dépasse sera coupé',
+    formatA4: 'Format A4',
+    texteSelectionnable: 'Texte sélectionnable',
+    nomFichier: 'Nom du fichier',
+    aideNom: 'Le navigateur ajoute .pdf à la fin.',
+    jsonExplication:
+      'Le fichier JSON contient toutes vos informations. Il permet de reprendre votre CV plus tard, de le copier sur un autre ordinateur ou d’en garder une copie de sécurité.',
+    jsonRappel:
+      'Gardez-le : si les données de ce navigateur sont effacées, c’est le seul moyen de retrouver votre CV.',
+    exporterJson: 'Exporter mes données',
+    importerJson: 'Importer un fichier',
+    nomJson: (nom) => `Nom du fichier : ${nom}`,
+  },
+
   // État de la sauvegarde automatique dans le navigateur (barre du haut).
   sauvegarde: {
     ok: 'Enregistré dans ce navigateur',
@@ -103,8 +127,6 @@ export const fr = {
 
   // Boutons de la barre et messages d'erreur de l'import.
   fichier: {
-    exporter: 'Exporter (JSON)',
-    importer: 'Importer (JSON)',
     importeOk: 'CV importé.',
     tropGros: 'Ce fichier est trop volumineux (5 Mo au maximum).',
     illisible: "Ce fichier n'est pas du JSON valide.",

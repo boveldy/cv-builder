@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { ecrireCv, lireCv, nomDeFichier, titreDuPdf, VERSION_ACTUELLE } from './fichier.js'
+import {
+  ecrireCv,
+  lireCv,
+  nomDeFichier,
+  nomPdfValide,
+  titreDuPdf,
+  VERSION_ACTUELLE,
+} from './fichier.js'
 
 const exemple = JSON.parse(
   readFileSync(new URL('../../exemples/cv-exemple.json', import.meta.url), 'utf8'),
@@ -150,4 +157,25 @@ test('titreDuPdf : nom proposé pour le PDF, sans extension, sans accents ni esp
   assert.equal(titreDuPdf({ person: { name: '  Jean-Luc  O\'Neil ' } }), 'cv-jean-luc-o-neil')
   assert.equal(titreDuPdf({ person: { name: '' } }), 'cv')
   assert.equal(titreDuPdf({}), 'cv')
+})
+
+test('nomPdfValide : garde un nom normal tel quel, accents compris', () => {
+  assert.equal(nomPdfValide('CV Elodie Ndiaye', 'cv'), 'CV Elodie Ndiaye')
+  assert.equal(nomPdfValide('CV \u00c9lodie', 'cv'), 'CV \u00c9lodie')
+})
+
+test('nomPdfValide : retire les caractères interdits dans un nom de fichier', () => {
+  assert.equal(nomPdfValide('cv/2026: "final"?*<>|\\', 'cv'), 'cv2026 final')
+  assert.equal(nomPdfValide('cv\u0000\u001f', 'cv'), 'cv')
+})
+
+test('nomPdfValide : retire .pdf final, les points de bord et les espaces en trop', () => {
+  assert.equal(nomPdfValide('  mon   cv.PDF ', 'cv'), 'mon cv')
+  assert.equal(nomPdfValide('..cache..', 'cv'), 'cache')
+})
+
+test('nomPdfValide : limite la longueur et utilise le repli si rien ne reste', () => {
+  assert.equal(nomPdfValide('a'.repeat(300), 'cv').length, 100)
+  assert.equal(nomPdfValide('', 'cv-elodie'), 'cv-elodie')
+  assert.equal(nomPdfValide(' /:*? .pdf', 'cv-elodie'), 'cv-elodie')
 })

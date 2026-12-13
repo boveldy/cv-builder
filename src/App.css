@@ -329,22 +329,6 @@
   gap: var(--s2);
 }
 
-/* Bouton « Enregistrer en PDF » et sa petite aide dessous. */
-.action-pdf {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--s1);
-  max-width: 20rem;
-}
-
-.aide-pdf {
-  margin: 0;
-  font-size: var(--text-size-small);
-  color: var(--muted);
-  text-align: right;
-}
-
 .bouton-secondaire {
   min-height: 44px;
   padding: 0 var(--s4);
@@ -552,4 +536,149 @@
   color: var(--muted);
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+/* Panneau d'export (ordinateur) : glisse depuis la droite, l'aperçu reste visible à côté. */
+.panneau-export {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, 100%);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  animation: export-glisse 0.2s ease-out;
+}
+
+@keyframes export-glisse {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panneau-export {
+    animation: none;
+  }
+}
+
+/* Place réservée au panneau : l'aperçu se décale au lieu d'être recouvert.
+   Écran d'ordinateur seulement ; rien ne change à l'impression. */
+@media screen and (min-width: 901px) {
+  .editeur-avec-export .zone-apercu {
+    padding-right: calc(380px + var(--s5));
+  }
+}
+
+.export-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s2) var(--s3) var(--s2) var(--s5);
+  border-bottom: 1px solid var(--border);
+}
+
+.export-tete h2 {
+  margin: 0;
+  font-size: 1.1em;
+}
+
+.export-fermer {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 1.4em;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.export-fermer:hover {
+  background: var(--soft);
+}
+
+.export-onglets {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.export-onglets [role='tab'] {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 var(--s3);
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.export-onglets [role='tab'][aria-selected='true'] {
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.export-onglets [role='tab']:focus-visible {
+  outline-offset: -3px;
+}
+
+.export-volet {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s5);
+}
+
+.export-volet h3 {
+  margin: 0 0 var(--s2);
+  font-size: var(--text-size-small);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.export-verifs {
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+}
+
+.export-verifs li {
+  display: flex;
+  gap: var(--s2);
+  padding: var(--s1) 0;
+}
+
+.verif-ok {
+  color: var(--success);
+}
+
+.verif-alerte {
+  font-weight: 600;
+  color: var(--warning);
+}
+
+.export-bouton {
+  width: 100%;
+  margin-top: var(--s3);
+}
+
+.export-aide {
+  margin: var(--s1) 0 0;
+  font-size: var(--text-size-small);
+  color: var(--muted);
+}
+
+.export-rappel {
+  font-weight: 600;
 }

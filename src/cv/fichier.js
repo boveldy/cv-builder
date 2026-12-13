@@ -278,6 +278,21 @@ export function titreDuPdf(cv) {
   return base ? `cv-${base}` : 'cv'
 }
 
+// Nom de PDF tapé par la personne -> nom utilisable : sans les caractères interdits dans un nom de
+// fichier (Windows, macOS, Linux), sans « .pdf » final (le navigateur l'ajoute), limité à 100 caractères.
+// Si rien n'est utilisable, on renvoie `repli`.
+export function nomPdfValide(saisie, repli) {
+  const nom = saisie
+    .replace(/[\\/:*?"<>|]|\p{Cc}/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\.pdf$/i, '')
+    .replace(/^\.+|\.+$/g, '')
+    .slice(0, 100)
+    .trim()
+  return nom === '' ? repli : nom
+}
+
 // Lit un fichier choisi par la personne (bouton Importer, écran d'accueil).
 // Même résultat que `lireCv` : { ok: true, cv } ou { ok: false, erreurs }.
 export async function lireFichierCv(fichier) {

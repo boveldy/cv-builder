@@ -1,35 +1,12 @@
-import { useEffect, useState } from 'react'
-import { depasseLaFeuille } from '../cv/page.js'
 import { fr } from '../textes/fr.js'
+import { useDepassement } from './useDepassement.js'
 
 /*
   Avertit quand le CV dépasse une page A4.
-  Commun à tous les modèles : il ne connaît pas leur mise en page, il compare
-  seulement la hauteur du contenu (scrollHeight) à celle de la feuille
-  (clientHeight) de l'élément `.cv-feuille`.
-  Recalculé à chaque modification du CV, et quand les polices sont chargées.
+  Commun à tous les modèles : la mesure est faite par `useDepassement`.
 */
 function AlertePage({ cv }) {
-  const [depasse, setDepasse] = useState(false)
-
-  useEffect(() => {
-    let actif = true
-
-    function verifier() {
-      const feuille = document.querySelector('.cv-feuille')
-      if (!actif || !feuille) return
-      setDepasse(depasseLaFeuille(feuille.scrollHeight, feuille.clientHeight))
-    }
-
-    // Après le dessin de la page, une fois les hauteurs connues.
-    const image = requestAnimationFrame(verifier)
-    document.fonts?.ready.then(verifier)
-
-    return () => {
-      actif = false
-      cancelAnimationFrame(image)
-    }
-  }, [cv])
+  const depasse = useDepassement(cv)
 
   // Le conteneur est toujours là (vide si tout va bien) : c'est ce qui permet
   // aux lecteurs d'écran d'annoncer l'apparition du message.
