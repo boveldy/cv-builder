@@ -1,0 +1,102 @@
+/*
+  Modèle « classique » : une colonne, sans fond coloré.
+  Palette propre au CV (variables --cv-*), distincte des jetons de l'interface.
+  L'accent vient des données (design.accent), posé en ligne par le composant.
+*/
+
+.cv-classique {
+  --cv-text: #222222;
+  --cv-muted: #555555;
+
+  /* Taille A4, fond blanc et coupe du contenu : voir `.cv-feuille` dans impression.css. */
+  box-sizing: border-box;
+  padding: 14mm 16mm;
+  color: var(--cv-text);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.cv-classique a {
+  color: inherit;
+}
+
+.cv-classique p {
+  margin: 0;
+  font-size: 9.5pt;
+  line-height: 1.4;
+}
+
+.cv-classique ul {
+  margin: 1mm 0;
+  padding-left: 5mm;
+  font-size: 9.5pt;
+  line-height: 1.4;
+}
+
+/* En-tête */
+.cv-classique h1 {
+  margin: 0;
+  font-size: 22pt;
+  color: var(--cv-accent);
+}
+
+.cv-classique .cl-titre {
+  margin-top: 1mm;
+  font-size: 11pt;
+  color: var(--cv-muted);
+}
+
+/* Contact : une ligne, séparée par des points. */
+.cv-classique .cl-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 3mm;
+  margin: 3mm 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 9pt;
+  color: var(--cv-muted);
+}
+
+.cl-contact li + li::before {
+  content: '·';
+  margin-right: 3mm;
+}
+
+/* Sections */
+.cv-classique h2 {
+  margin: 6mm 0 3mm;
+  padding-bottom: 1mm;
+  font-size: 11pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cv-accent);
+  border-bottom: 1px solid var(--cv-accent);
+}
+
+.cl-entree {
+  margin-bottom: 3mm;
+}
+
+/* Titre à gauche, période à droite, sur la même ligne. */
+.cl-ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+}
+
+.cv-classique .cl-poste {
+  font-weight: bold;
+  font-size: 10pt;
+}
+
+.cv-classique .cl-periode {
+  flex-shrink: 0;
+  font-size: 9pt;
+  color: var(--cv-muted);
+}
+
+.cv-classique .cl-detail {
+  font-size: 9pt;
+  color: var(--cv-muted);
+}

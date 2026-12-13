@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import Moderne from './templates/moderne/Moderne.jsx'
+import { cleDuModele, MODELES } from './templates/index.js'
 import {
   ecrireCv,
   lireFichierCv,
@@ -57,6 +57,7 @@ function EcranEditeur({ cvDepart, onAccueil }) {
   const champFichier = useRef(null)
   const boutonExport = useRef(null)
 
+  const Modele = MODELES[cleDuModele(cv)]
   const nomPdfPropose = titreDuPdf(cv)
   const nomPdf = nomPdfSaisi ?? nomPdfPropose
 
@@ -153,7 +154,7 @@ function EcranEditeur({ cvDepart, onAccueil }) {
         <main className="zone-apercu">
           <AlertePage cv={cv} />
           <GardeErreur surveille={cv}>
-            <Moderne cv={cv} />
+            <Modele cv={cv} />
           </GardeErreur>
         </main>
       </div>

@@ -1,10 +1,9 @@
 import './Moderne.css'
+import Lien from '../Lien.jsx'
 import { fr } from '../../textes/fr.js'
 import { formaterPeriode } from '../../cv/dates.js'
 import {
   elementsVisibles,
-  lienAffiche,
-  lienSur,
   sectionsAffichees,
   textesNonVides,
   titreSection,
@@ -23,16 +22,6 @@ import {
 */
 
 const TYPES_DU_BANDEAU = ['groups', 'levels', 'tags']
-
-// Un lien cliquable si l'adresse est sûre, sinon du texte simple.
-function Lien({ url }) {
-  const adresse = lienSur(url)
-  return adresse ? (
-    <a href={adresse}>{lienAffiche(adresse)}</a>
-  ) : (
-    <>{url}</>
-  )
-}
 
 // Une entrée : une expérience, une formation, un projet, une certification...
 function Entree({ element }) {
