@@ -43,6 +43,10 @@ Maquette interactive : `experiences/maquettes/ecran-editeur.html`
 - Message « Sauvegardé automatiquement » en bas.
 - Sur téléphone : deux onglets, « Formulaire » et « Aperçu », avec bascule.
 
+### État de l'implémentation (13/12)
+
+Écart avec la maquette : les réglages (couleur, affichage et ordre des sections) sont dans un bloc « Réglages du CV » en haut du formulaire, et non dans la barre du haut ; la barre contient le nom (retour à l'accueil), l'état de la sauvegarde, Importer, Exporter et « Télécharger en PDF ». La photo est dans les informations personnelles (choisir, changer, retirer, afficher ou non). Fait : aperçu en direct, alerte d'une page, sauvegarde automatique. Reste pour l'étape 3 : choix du modèle et de la police, libellé « Enregistrer en PDF ». Reste pour l'étape 5 : onglets Formulaire / Aperçu sur mobile.
+
 ### Principe à retenir
 
 Le formulaire et l'aperçu lisent et modifient **le même objet de données** (le JSON du cahier des charges, chapitre 7). L'aperçu est simplement un affichage de cet objet.

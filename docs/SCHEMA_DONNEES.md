@@ -29,7 +29,7 @@ Exemple complet : `exemples/cv-exemple.json` (données fictives).
 
 ## `person`
 
-Champs fixes : `name`, `title`, `email`, `phone`, `location`, `photo` (image réduite, en base64), `links[]` (`id`, `label`, `url`).
+Champs fixes : `name`, `title`, `email`, `phone`, `location`, `photo` (data URL JPEG carrée de 400 px au plus, produite par l'éditeur ; l'import n'accepte que `data:image/png|jpeg|webp;base64,` ; vide = pas de photo), `links[]` (`id`, `label`, `url`).
 
 `details[]` : liste libre (`id`, `label`, `value`) pour les informations variables selon le pays ou le type de CV (permis, nationalité, date de naissance…).
 
@@ -63,7 +63,7 @@ Une section libre est une clé `custom-…` avec l'un des cinq types et un `titl
 
 ## `design`
 
-- `template`, `accent`, `font`, `showPhoto`
+- `template`, `accent` (couleur `#rrggbb`, choisie dans une palette de 8 couleurs au contraste vérifié), `font`, `showPhoto` (afficher ou non la photo, sans l'effacer)
 - `sections` : liste **ordonnée** de `{ key, visible }` (l'ordre est l'ordre d'affichage)
 - `options` : réglages propres à chaque modèle, rangés par nom de modèle, pour être retrouvés si on revient à ce modèle
 
@@ -85,5 +85,5 @@ Chaque modèle fournit un **manifeste** : ce qu'il sait afficher et ses options.
 ## Points à valider
 
 - [x] Dates au mois près
-- [x] Photo dans le JSON, réduite à l'import
+- [x] Photo dans le JSON, recadrée en carré et réduite à 400 px dès son choix dans l'éditeur (13/12)
 - [x] Sections de la V1 : résumé, expériences, formations, projets, certifications, compétences, langues, centres d'intérêt
