@@ -229,6 +229,9 @@ export const fr = {
         orange: 'Orange',
         noir: 'Noir',
       },
+      police: 'Police',
+      policeAide:
+        'Polices de votre ordinateur : le rendu peut varier un peu d’un appareil à l’autre.',
       sections: 'Sections du CV',
       sectionsAide:
         'Cochez pour afficher une section, utilisez les flèches pour changer l’ordre. Une section décochée garde son contenu.',

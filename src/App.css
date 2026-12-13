@@ -450,6 +450,7 @@
 }
 /* Réglages : couleur et sections. */
 .reglage-couleurs,
+.reglage-polices,
 .reglage-sections {
   margin: 0 0 var(--s4);
   padding: 0;
@@ -457,6 +458,7 @@
 }
 
 .reglage-couleurs legend,
+.reglage-polices legend,
 .reglage-sections legend {
   margin-bottom: var(--s2);
   padding: 0;
@@ -484,6 +486,21 @@
   height: 20px;
   border: 1px solid var(--border);
   border-radius: 50%;
+}
+
+/* Chaque police est affichée dans sa propre police (`font-family` posé en ligne). */
+.polices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s1) var(--s3);
+}
+
+.police {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  cursor: pointer;
 }
 
 .reglage-aide {

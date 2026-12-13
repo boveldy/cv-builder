@@ -1,5 +1,6 @@
 import './Moderne.css'
 import Lien from '../Lien.jsx'
+import { pilePolice } from '../../cv/polices.js'
 import { fr } from '../../textes/fr.js'
 import { formaterPeriode } from '../../cv/dates.js'
 import {
@@ -116,7 +117,10 @@ function Moderne({ cv }) {
   return (
     <article
       className="cv-feuille cv-moderne"
-      style={{ '--cv-accent': design.accent }}
+      style={{
+        '--cv-accent': design.accent,
+        '--cv-font': pilePolice(design.font),
+      }}
     >
       <aside className="cv-bandeau">
         {avecPhoto && <img className="cv-photo" src={person.photo} alt="" />}

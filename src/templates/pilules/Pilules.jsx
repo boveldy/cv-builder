@@ -1,5 +1,6 @@
 import './Pilules.css'
 import Lien from '../Lien.jsx'
+import { pilePolice } from '../../cv/polices.js'
 import { fr } from '../../textes/fr.js'
 import { formaterPeriode } from '../../cv/dates.js'
 import {
@@ -169,7 +170,10 @@ function Pilules({ cv }) {
   return (
     <article
       className="cv-feuille cv-pilules"
-      style={{ '--cv-accent': design.accent }}
+      style={{
+        '--cv-accent': design.accent,
+        '--cv-font': pilePolice(design.font),
+      }}
     >
       <header className="cp-entete">
         <h1>{person.name}</h1>

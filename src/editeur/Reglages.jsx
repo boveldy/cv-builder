@@ -1,10 +1,11 @@
 import { titreSection } from '../cv/contenu.js'
+import { cleDePolice, POLICES } from '../cv/polices.js'
 import { basculerSection, deplacerSection, PALETTE } from '../cv/reglages.js'
 import { fr } from '../textes/fr.js'
 import Repliable from './Repliable.jsx'
 
 /*
-  Réglages du CV : couleur, puis affichage et ordre des sections.
+  Réglages du CV : couleur, police, puis affichage et ordre des sections.
   (Le choix du modèle se fait sur l'écran d'accueil.)
 
   Comme le reste du formulaire, ce bloc ne garde rien : il lit `cv.design`
@@ -37,6 +38,24 @@ function Reglages({ cv, actions }) {
                 aria-hidden="true"
               />
               {textes.couleurs[cle]}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="reglage-polices">
+        <legend>{textes.police}</legend>
+        <p className="reglage-aide">{textes.policeAide}</p>
+        <div className="polices">
+          {POLICES.map(({ cle, pile }) => (
+            <label key={cle} className="police" style={{ fontFamily: pile }}>
+              <input
+                type="radio"
+                name="police-cv"
+                checked={cleDePolice(cv.design.font) === cle}
+                onChange={() => actions.changer(['design', 'font'], cle)}
+              />
+              {cle}
             </label>
           ))}
         </div>

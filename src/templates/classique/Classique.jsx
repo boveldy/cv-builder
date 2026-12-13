@@ -1,5 +1,6 @@
 import './Classique.css'
 import Lien from '../Lien.jsx'
+import { pilePolice } from '../../cv/polices.js'
 import { formaterPeriode } from '../../cv/dates.js'
 import {
   elementsVisibles,
@@ -139,7 +140,10 @@ function Classique({ cv }) {
   return (
     <article
       className="cv-feuille cv-classique"
-      style={{ '--cv-accent': design.accent }}
+      style={{
+        '--cv-accent': design.accent,
+        '--cv-font': pilePolice(design.font),
+      }}
     >
       <header>
         <h1>{person.name}</h1>
