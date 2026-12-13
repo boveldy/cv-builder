@@ -42,6 +42,11 @@ export function completerCv(cv) {
   return { ...cv, sections, design: { ...cv.design, sections: ordre } }
 }
 
+// Une copie du CV avec un autre modèle (`design.template`). Le contenu et les autres réglages ne changent pas.
+export function avecModele(cv, cle) {
+  return { ...cv, design: { ...cv.design, template: cle } }
+}
+
 // Un CV vide mais valide : toutes les sections standard existent, sans contenu.
 // C'est le point de départ de « Partir de zéro ».
 export function cvVide() {

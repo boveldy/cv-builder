@@ -1,0 +1,80 @@
+/* Choix du modèle : cartes avec miniature. Valeurs : uniquement des jetons (tokens.css). */
+
+.choix-modele {
+  margin: 0 0 var(--s4);
+  padding: 0;
+  border: 0;
+}
+
+.choix-modele legend {
+  margin-bottom: var(--s2);
+  padding: 0;
+  font-size: var(--text-size-small);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.modeles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--s3);
+}
+
+.modele-carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s2);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.modele-choisi {
+  background: var(--soft);
+  border-color: var(--primary);
+}
+
+.modele-carte:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* La feuille A4 (210 x 297 mm) est dessinée en taille réelle puis réduite. */
+.modele-miniature {
+  /* 0,13 : tient dans la plus petite carte (130 px, bordure et marges comprises). */
+  --echelle: 0.13;
+
+  width: calc(210mm * var(--echelle));
+  height: calc(297mm * var(--echelle));
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.modele-echelle {
+  width: 210mm;
+  height: 297mm;
+  transform: scale(var(--echelle));
+  transform-origin: top left;
+}
+
+.modele-choix {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.modele-choix label {
+  flex: 1;
+  cursor: pointer;
+}
+
+.modele-description {
+  margin: 0;
+  font-size: var(--text-size-small);
+  color: var(--muted);
+}

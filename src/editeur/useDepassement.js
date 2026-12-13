@@ -15,7 +15,8 @@ export function useDepassement(cv) {
     let actif = true
 
     function verifier() {
-      const feuille = document.querySelector('.cv-feuille')
+      // Dans l'aperçu seulement : les miniatures du choix de modèle portent aussi `.cv-feuille`.
+      const feuille = document.querySelector('.zone-apercu .cv-feuille')
       if (!actif || !feuille) return
       setDepasse(depasseLaFeuille(feuille.scrollHeight, feuille.clientHeight))
     }

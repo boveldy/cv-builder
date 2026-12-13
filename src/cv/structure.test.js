@@ -4,7 +4,7 @@ import test from 'node:test'
 import { sectionsAffichees } from './contenu.js'
 import { lireCv } from './fichier.js'
 import { ajouter, modifier } from './modifier.js'
-import { completerCv, cvVide, SECTIONS_STANDARD } from './structure.js'
+import { avecModele, completerCv, cvVide, SECTIONS_STANDARD } from './structure.js'
 
 const exemple = JSON.parse(
   readFileSync(new URL('../../exemples/cv-exemple.json', import.meta.url), 'utf8'),
@@ -119,4 +119,14 @@ test('chaque appel à cvVide() renvoie un CV neuf (aucune donnée partagée)', (
   assert.notEqual(premier, second)
   assert.notEqual(premier.person, second.person)
   assert.notEqual(premier.sections, second.sections)
+})
+
+test('avecModele change seulement design.template, sans toucher à l\'original', () => {
+  const original = cvVide()
+  const copie = avecModele(original, 'classique')
+  assert.equal(copie.design.template, 'classique')
+  assert.equal(original.design.template, 'moderne')
+  assert.equal(copie.design.accent, original.design.accent)
+  assert.equal(copie.person, original.person)
+  assert.equal(copie.sections, original.sections)
 })

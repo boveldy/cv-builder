@@ -54,6 +54,31 @@
   margin-bottom: var(--s4);
 }
 
+/* Choix du modèle, au-dessus des points de départ. */
+.accueil-modele {
+  margin-bottom: var(--s4);
+  padding: var(--s5);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.accueil-modele .modeles {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 220px));
+}
+
+/* Cartes plus larges que dans l'éditeur : miniatures plus grandes. */
+.accueil-modele .modele-miniature {
+  --echelle: 0.2;
+}
+
+.accueil-modele-aide {
+  margin: 0;
+  font-size: var(--text-size-small);
+  color: var(--muted);
+}
+
 .accueil-entrees {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

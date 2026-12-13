@@ -29,6 +29,21 @@ export const fr = {
     fermerMessage: 'Fermer le message',
   },
 
+  // Modèles de CV : nom et courte description (clé = clé de `MODELES` dans src/templates/index.js).
+  modeles: {
+    titre: 'Modèle',
+    moderne: {
+      nom: 'Moderne',
+      description: 'Bandeau coloré à gauche, deux colonnes',
+    },
+    classique: {
+      nom: 'Classique',
+      description: 'Une colonne sobre, pour les logiciels de tri',
+    },
+    accueilAide:
+      "S'applique à un CV vide ou à l'exemple. Un CV repris ou importé garde son modèle, modifiable ensuite dans l'éditeur.",
+  },
+
   // Panneau d'export (ordinateur) : onglets PDF et Mes données (JSON).
   export: {
     ouvrir: 'Exporter',

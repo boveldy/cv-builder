@@ -1,10 +1,12 @@
 import { titreSection } from '../cv/contenu.js'
 import { basculerSection, deplacerSection, PALETTE } from '../cv/reglages.js'
+import { cleDuModele } from '../templates/index.js'
 import { fr } from '../textes/fr.js'
+import ChoixModele from './ChoixModele.jsx'
 import Repliable from './Repliable.jsx'
 
 /*
-  Réglages du CV : couleur, puis affichage et ordre des sections.
+  Réglages du CV : modèle, couleur, puis affichage et ordre des sections.
 
   Comme le reste du formulaire, ce bloc ne garde rien : il lit `cv.design`
   et demande les changements par `actions.changer`.
@@ -19,6 +21,13 @@ function Reglages({ cv, actions }) {
 
   return (
     <Repliable titre={textes.titre}>
+      <ChoixModele
+        cv={cv}
+        valeur={cleDuModele(cv)}
+        nom="modele-cv"
+        onChoisir={(cle) => actions.changer(['design', 'template'], cle)}
+      />
+
       <fieldset className="reglage-couleurs">
         <legend>{textes.couleur}</legend>
         <div className="couleurs">

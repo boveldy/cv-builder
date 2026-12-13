@@ -2,11 +2,16 @@ import { useRef, useState } from 'react'
 import cvExemple from '../exemples/cv-exemple.json'
 import { lireFichierCv } from './cv/fichier.js'
 import { chargerCv } from './cv/stockage.js'
-import { completerCv, cvVide } from './cv/structure.js'
+import { avecModele, completerCv, cvVide } from './cv/structure.js'
+import ChoixModele from './editeur/ChoixModele.jsx'
 import DialogueConfirmation from './editeur/DialogueConfirmation.jsx'
+import { MODELE_PAR_DEFAUT } from './templates/index.js'
 import Message from './Message.jsx'
 import { fr } from './textes/fr.js'
 import './Accueil.css'
+
+// CV d'exemple complet : les miniatures du choix de modèle sont dessinées avec lui.
+const CV_APERCU = completerCv(cvExemple)
 
 /*
   Écran d'accueil : les promesses, puis le choix du point de départ.
@@ -21,6 +26,8 @@ function Accueil({ onCommencer }) {
   // { action } : ce qu'il faudra faire si la personne confirme le remplacement.
   const [aConfirmer, setAConfirmer] = useState(null)
   const [message, setMessage] = useState(null)
+  // Modèle d'un CV vide ou de l'exemple ; un CV repris ou importé garde le sien.
+  const [modele, setModele] = useState(MODELE_PAR_DEFAUT)
   const champFichier = useRef(null)
 
   function demander(action) {
@@ -34,9 +41,10 @@ function Accueil({ onCommencer }) {
 
   function choisir(cle) {
     if (cle === 'continuer') onCommencer(cvEnregistre)
-    else if (cle === 'zero') demander(() => onCommencer(cvVide()))
-    else if (cle === 'exemple') {
-      demander(() => onCommencer(completerCv(cvExemple)))
+    else if (cle === 'zero') {
+      demander(() => onCommencer(avecModele(cvVide(), modele)))
+    } else if (cle === 'exemple') {
+      demander(() => onCommencer(avecModele(CV_APERCU, modele)))
     } else ouvrirFichier()
   }
 
@@ -90,6 +98,16 @@ function Accueil({ onCommencer }) {
             <Message message={message} onFermer={() => setMessage(null)} />
           </div>
         )}
+
+        <section className="accueil-modele">
+          <ChoixModele
+            cv={CV_APERCU}
+            valeur={modele}
+            nom="modele-accueil"
+            onChoisir={setModele}
+          />
+          <p className="accueil-modele-aide">{fr.modeles.accueilAide}</p>
+        </section>
 
         <ul className="accueil-entrees" aria-label={fr.accueil.parOuCommencer}>
           {entrees.map((entree, index) => (
