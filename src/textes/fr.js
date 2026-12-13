@@ -27,6 +27,13 @@ export const fr = {
     fermerMessage: 'Fermer le message',
   },
 
+  // État de la sauvegarde automatique dans le navigateur (barre du haut).
+  sauvegarde: {
+    ok: 'Enregistré dans ce navigateur',
+    echec:
+      "Enregistrement impossible dans ce navigateur : exportez votre CV en JSON pour ne rien perdre.",
+  },
+
   // Avertissement affiché au-dessus de l'aperçu quand le CV dépasse une page.
   alertePage: {
     titre: 'Votre CV dépasse une page.',

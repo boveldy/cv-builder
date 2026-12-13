@@ -15,6 +15,24 @@
   overflow-x: auto;
 }
 
+/* Nom de l'application + état de la sauvegarde automatique. */
+.titre-barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+}
+
+.etat-sauvegarde {
+  font-size: var(--text-size-small);
+  color: var(--muted);
+}
+
+.etat-echec {
+  font-weight: 600;
+  color: var(--danger);
+}
+
 /* Éditeur : formulaire à gauche, aperçu à droite. Sur petit écran, l'un sous l'autre
    (les onglets « Formulaire / Aperçu » viendront avec l'étape 5, mobile). */
 .editeur {

@@ -4,8 +4,10 @@ import Moderne from './templates/moderne/Moderne.jsx'
 import { ecrireCv, lireCv, nomDeFichier, TAILLE_MAX } from './cv/fichier.js'
 import { ajouter, modifier, retirer } from './cv/modifier.js'
 import { completerCv } from './cv/structure.js'
+import { chargerCv } from './cv/stockage.js'
 import Formulaire from './editeur/Formulaire.jsx'
 import AlertePage from './editeur/AlertePage.jsx'
+import { useSauvegardeAuto } from './editeur/useSauvegardeAuto.js'
 import GardeErreur from './GardeErreur.jsx'
 import { fr } from './textes/fr.js'
 import './App.css'
@@ -23,7 +25,10 @@ function telecharger(texte, nom) {
 }
 
 function App() {
-  const [cv, setCv] = useState(() => completerCv(cvExemple))
+  // Au démarrage : le CV enregistré dans ce navigateur, sinon l'exemple
+  // (l'écran d'accueil, plus tard, laissera choisir).
+  const [cv, setCv] = useState(() => chargerCv() ?? completerCv(cvExemple))
+  const etatSauvegarde = useSauvegardeAuto(cv)
   // { type: 'succes' | 'erreur', lignes: [...] } ou null
   const [message, setMessage] = useState(null)
   const champFichier = useRef(null)
@@ -65,7 +70,16 @@ function App() {
   return (
     <div className="espace">
       <header className="barre no-print">
-        <strong>{fr.application.nom}</strong>
+        <div className="titre-barre">
+          <strong>{fr.application.nom}</strong>
+          {/* Conteneur toujours présent : les lecteurs d'écran annoncent le changement de texte. */}
+          <span
+            role="status"
+            className={`etat-sauvegarde etat-${etatSauvegarde ?? 'aucun'}`}
+          >
+            {etatSauvegarde && fr.sauvegarde[etatSauvegarde]}
+          </span>
+        </div>
         <div className="actions">
           <button
             type="button"
