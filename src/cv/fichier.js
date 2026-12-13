@@ -255,15 +255,27 @@ export function ecrireCv(cv) {
   return JSON.stringify(cv, null, 2)
 }
 
-// Nom du fichier téléchargé : « cv-prenom-nom.json » (sans accents ni espaces).
-export function nomDeFichier(cv) {
-  const base = (cv.person?.name ?? '')
+// Nom de la personne sans accents ni espaces (« Élodie Ndiaye » -> « elodie-ndiaye »), ou '' si le nom est vide.
+function nomSimplifie(cv) {
+  return (cv.person?.name ?? '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
+}
+
+// Nom du fichier téléchargé : « cv-prenom-nom.json » (sans accents ni espaces).
+export function nomDeFichier(cv) {
+  const base = nomSimplifie(cv)
   return base ? `cv-${base}.json` : 'cv.json'
+}
+
+// Titre de la page pendant l'impression : les navigateurs en font le nom proposé
+// pour le PDF, qui devient « cv-prenom-nom.pdf » (le navigateur ajoute .pdf).
+export function titreDuPdf(cv) {
+  const base = nomSimplifie(cv)
+  return base ? `cv-${base}` : 'cv'
 }
 
 // Lit un fichier choisi par la personne (bouton Importer, écran d'accueil).

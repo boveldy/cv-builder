@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { ecrireCv, lireCv, nomDeFichier, VERSION_ACTUELLE } from './fichier.js'
+import { ecrireCv, lireCv, nomDeFichier, titreDuPdf, VERSION_ACTUELLE } from './fichier.js'
 
 const exemple = JSON.parse(
   readFileSync(new URL('../../exemples/cv-exemple.json', import.meta.url), 'utf8'),
@@ -143,4 +143,11 @@ test('une section personnalisée peut avoir n\'importe quel type connu', () => {
 test('nomDeFichier : sans accents ni espaces', () => {
   assert.equal(nomDeFichier({ person: { name: 'Élodie Ndiaye' } }), 'cv-elodie-ndiaye.json')
   assert.equal(nomDeFichier({ person: { name: '' } }), 'cv.json')
+})
+
+test('titreDuPdf : nom proposé pour le PDF, sans extension, sans accents ni espaces', () => {
+  assert.equal(titreDuPdf({ person: { name: 'Élodie Ndiaye' } }), 'cv-elodie-ndiaye')
+  assert.equal(titreDuPdf({ person: { name: '  Jean-Luc  O\'Neil ' } }), 'cv-jean-luc-o-neil')
+  assert.equal(titreDuPdf({ person: { name: '' } }), 'cv')
+  assert.equal(titreDuPdf({}), 'cv')
 })

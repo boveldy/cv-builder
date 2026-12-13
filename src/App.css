@@ -329,6 +329,22 @@
   gap: var(--s2);
 }
 
+/* Bouton « Enregistrer en PDF » et sa petite aide dessous. */
+.action-pdf {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s1);
+  max-width: 20rem;
+}
+
+.aide-pdf {
+  margin: 0;
+  font-size: var(--text-size-small);
+  color: var(--muted);
+  text-align: right;
+}
+
 .bouton-secondaire {
   min-height: 44px;
   padding: 0 var(--s4);

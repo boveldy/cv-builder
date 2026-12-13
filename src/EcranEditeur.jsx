@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import Moderne from './templates/moderne/Moderne.jsx'
-import { ecrireCv, lireFichierCv, nomDeFichier } from './cv/fichier.js'
+import { ecrireCv, lireFichierCv, nomDeFichier, titreDuPdf } from './cv/fichier.js'
 import { ajouter, modifier, retirer } from './cv/modifier.js'
 import { enregistrerCv } from './cv/stockage.js'
 import Formulaire from './editeur/Formulaire.jsx'
@@ -21,6 +21,21 @@ function telecharger(texte, nom) {
   lien.download = nom
   lien.click()
   URL.revokeObjectURL(adresse)
+}
+
+// Ouvre la fenêtre d'impression. Les navigateurs proposent le titre de la page comme nom du PDF :
+// on le règle sur le nom du CV le temps de l'impression, puis on le remet.
+function enregistrerPdf(cv) {
+  const ancienTitre = document.title
+  document.title = titreDuPdf(cv)
+  window.addEventListener(
+    'afterprint',
+    () => {
+      document.title = ancienTitre
+    },
+    { once: true },
+  )
+  window.print()
 }
 
 // L'éditeur démarre avec le CV choisi sur l'écran d'accueil (`cvDepart`).
@@ -108,13 +123,19 @@ function EcranEditeur({ cvDepart, onAccueil }) {
           >
             {fr.fichier.exporter}
           </button>
-          <button
-            type="button"
-            className="bouton-principal"
-            onClick={() => window.print()}
-          >
-            {fr.application.telechargerPdf}
-          </button>
+          <div className="action-pdf">
+            <button
+              type="button"
+              className="bouton-principal"
+              aria-describedby="aide-pdf"
+              onClick={() => enregistrerPdf(cv)}
+            >
+              {fr.application.telechargerPdf}
+            </button>
+            <p id="aide-pdf" className="aide-pdf">
+              {fr.application.aidePdf}
+            </p>
+          </div>
         </div>
       </header>
 
