@@ -63,7 +63,7 @@ Une section libre est une clé `custom-…` avec l'un des cinq types et un `titl
 
 ## `design`
 
-- `template`, `accent` (couleur `#rrggbb`, choisie dans une palette de 8 couleurs au contraste vérifié), `font`, `showPhoto` (afficher ou non la photo, sans l'effacer)
+- `template`, `accent` (couleur `#rrggbb`, choisie dans une palette de 8 couleurs au contraste vérifié), `font` (nom de l'une des 6 polices du système proposées : `Arial`, `Verdana`, `Trebuchet MS`, `Georgia`, `Times New Roman`, `Courier New` ; une valeur inconnue est conservée telle quelle et affichée en Arial), `showPhoto` (afficher ou non la photo, sans l'effacer)
 - `sections` : liste **ordonnée** de `{ key, visible }` (l'ordre est l'ordre d'affichage)
 - `options` : réglages propres à chaque modèle, rangés par nom de modèle, pour être retrouvés si on revient à ce modèle
 

@@ -1,6 +1,6 @@
 # CV Builder
 
-> Nom de travail. Projet en cours de développement (étape 2 terminée ; prochaine étape : PDF et modèles).
+> Nom de travail. Projet en cours de développement (étape 3 terminée ; prochaine étape : versions du CV).
 
 Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser et télécharger un PDF propre**. Les données restent dans le navigateur de l'utilisateur.
 
@@ -23,7 +23,7 @@ Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser
 - Export et import du CV en JSON, avec validation du fichier
 - Panneau « Exporter » (ordinateur) à deux onglets : PDF (vérifications : une page, A4, texte sélectionnable ; nom de fichier modifiable, proposé à partir du nom du CV, par exemple `cv-prenom-nom.pdf` ; « Enregistrer en PDF » ouvre la fenêtre d'impression, avec une aide : choisir « Enregistrer au format PDF ») et Mes données (export et import JSON, rappel de garder le fichier)
 
-Trois modèles : « moderne » (bandeau latéral), « classique » (une colonne, pour les logiciels de tri) et « pilules » (colonne latérale, en-tête coloré, titres en pilules), au choix avec une miniature sur l'écran d'accueil (le modèle n'est plus modifiable dans l'éditeur). Pas encore : choix de police (voir les étapes).
+Trois modèles : « moderne » (bandeau latéral), « classique » (une colonne, pour les logiciels de tri) et « pilules » (colonne latérale, en-tête coloré, titres en pilules), au choix avec une miniature sur l'écran d'accueil (le modèle n'est plus modifiable dans l'éditeur). Six polices du système au choix dans les réglages (Arial, Verdana, Trebuchet MS, Georgia, Times New Roman, Courier New ; le rendu peut varier un peu d'un ordinateur à l'autre).
 
 ## Lancer le projet en local
 
@@ -46,7 +46,7 @@ Autres commandes : `npm test` (tests), `npm run lint` (vérification du code), `
 
 ## Statut
 
-Les étapes 1 (socle) et 2 (éditeur) sont terminées : formulaire, alerte d'une page, sauvegarde automatique, écran d'accueil, photo et réglages. Prochaine étape : PDF et modèles (étape 3).
+Les étapes 1 (socle), 2 (éditeur) et 3 (PDF et modèles) sont terminées. Prochaine étape : versions du CV (étape 4).
 
 ## Auteur
 
