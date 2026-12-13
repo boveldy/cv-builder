@@ -25,6 +25,7 @@ Les composants n'utilisent **jamais** une couleur, une taille ou un espacement �
 | `--success` / `--success-bg` | `#2a7d4f` / `#e6f4ec` | réussite |
 | `--warning` / `--warning-bg` | `#8a5a00` / `#fff4d6` | attention (ex. CV trop long) |
 | `--danger` / `--danger-bg` | `#b3261e` / `#fdeceb` | erreur, suppression |
+| `--overlay` | `rgb(15 25 40 / 55%)` | voile derrière une fenêtre modale |
 
 **Important :** la couleur de l'interface est distincte de la couleur du CV. La couleur d'accent du CV est dans les données (`design.accent`), choisie par l'utilisateur.
 

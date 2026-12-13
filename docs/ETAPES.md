@@ -24,13 +24,13 @@ Mise à jour : cocher les cases au fur et à mesure.
 **Livrable** : une page qui affiche un CV à partir d'un fichier JSON.
 
 ## Étape 2 : Éditeur (L)
-- [ ] Formulaire complet (infos, expériences, formations, projets, compétences, langues, certifications). Fait en 3 temps : (1) infos personnelles, liens et détails : fait le 12/12 ; (2) résumé et sections en entrées (expériences, formations, projets, certifications) ; (3) compétences, langues, centres d'intérêt
+- [x] Formulaire complet (infos, expériences, formations, projets, compétences, langues, certifications). Fait en 3 temps : (1) infos personnelles, liens et détails : fait le 12/12 ; (2) résumé et sections en entrées (expériences, formations, projets, certifications) : fait le 12/12 ; (3) compétences, langues, centres d'intérêt : fait le 13/12. Relecture sécurité et conformité du 13/12 faite, avec 5 corrections (contenu vide, validation de l'import, sections manquantes, dates en deux listes, charte et dialogue : voir `memoire.md`). Repère « Masquée dans le CV » sur les blocs dont la section n'est pas visible dans le design (13/12)
 - [x] Aperçu en direct (12/12 : le CV est un seul objet dans l'état de `App` ; `src/cv/modifier.js` change un champ sans toucher à l'original ; `src/editeur/Formulaire.jsx` demande les changements ; testé avec le champ « Nom »)
 - [ ] Alerte de dépassement d'une page
 - [ ] Sauvegarde automatique dans le navigateur
 - [ ] Écran d'accueil (variante C, voir `docs/ECRANS.md`) : promesses, choix du point de départ (partir de zéro, d'un exemple, reprendre depuis le navigateur ou un JSON) et choix du modèle ; confirmation avant de remplacer un CV existant
 - [ ] Photo : téléversement, recadrage rond, option « sans photo »
-- [ ] Réglages : couleur, ordre et visibilité des sections
+- [ ] Réglages : couleur, ordre et visibilité des sections (visibilité : un interrupteur « Afficher dans le CV » sur chaque bloc du formulaire ; le repère « Masquée dans le CV » existe déjà)
 
 **Livrable** : un utilisateur peut remplir son CV de A à Z et le retrouver à sa prochaine visite.
 
@@ -48,6 +48,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [ ] Profils : plusieurs versions d'un même CV
 - [ ] Choisir quels projets et compétences apparaissent pour chaque version
 - [ ] Dupliquer, renommer, supprimer une version
+- [ ] Sections créées par l'utilisateur (« Publications », « Bénévolat »...) : clé `custom-…`, titre libre et l'un des cinq types de sections ; ajout, renommage et suppression avec confirmation (voir `docs/SCHEMA_DONNEES.md`)
 
 ## Étape 5 : Finitions (M)
 - [ ] Interface utilisable sur téléphone
