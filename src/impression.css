@@ -9,9 +9,28 @@
   margin: 0;
 }
 
+/*
+  La feuille : tout modèle de CV d'une page met la classe `cv-feuille` sur son
+  élément racine. Elle fait exactement un A4 et coupe ce qui dépasse, comme le
+  fera le PDF ; l'alerte de dépassement (AlertePage) la mesure.
+*/
+.cv-feuille {
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  background: #fff;
+  overflow: hidden;
+}
+
 @media print {
   body {
     background: #fff;
+  }
+
+  /* À l'impression, la feuille remplit la page, sans marge ni ombre. */
+  .cv-feuille {
+    margin: 0;
+    box-shadow: none;
   }
 
   /* Tout ce qui est de l'interface (barre, boutons) disparaît du PDF. */

@@ -125,7 +125,10 @@ function Moderne({ cv }) {
   const avecPhoto = design.showPhoto && person.photo
 
   return (
-    <article className="cv-moderne" style={{ '--cv-accent': design.accent }}>
+    <article
+      className="cv-feuille cv-moderne"
+      style={{ '--cv-accent': design.accent }}
+    >
       <aside className="cv-bandeau">
         {avecPhoto && <img className="cv-photo" src={person.photo} alt="" />}
 

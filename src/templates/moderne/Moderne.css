@@ -10,13 +10,9 @@
   --cv-muted: #555555;
   --cv-on-accent: #ffffff;
 
-  width: 210mm;
-  height: 297mm;
-  margin: 0 auto;
-  background: #ffffff;
+  /* Taille A4, fond blanc et coupe du contenu : voir `.cv-feuille` dans impression.css. */
   color: var(--cv-text);
   font-family: Arial, Helvetica, sans-serif;
-  overflow: hidden;
 
   display: grid;
   grid-template-columns: 62mm 1fr;
@@ -138,12 +134,4 @@
 
 .cv-entree ul {
   margin: 1mm 0;
-}
-
-/* À l'impression, la feuille remplit la page sans marge ni ombre. */
-@media print {
-  .cv-moderne {
-    margin: 0;
-    box-shadow: none;
-  }
 }

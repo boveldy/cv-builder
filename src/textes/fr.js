@@ -27,6 +27,12 @@ export const fr = {
     fermerMessage: 'Fermer le message',
   },
 
+  // Avertissement affiché au-dessus de l'aperçu quand le CV dépasse une page.
+  alertePage: {
+    titre: 'Votre CV dépasse une page.',
+    aide: 'Ce qui dépasse sera coupé dans le PDF. Raccourcissez des textes ou supprimez des éléments pour que tout tienne.',
+  },
+
   titresSections: {
     summary: 'Profil',
     experiences: 'Expériences',

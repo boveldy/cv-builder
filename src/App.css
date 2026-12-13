@@ -251,6 +251,26 @@
   box-shadow: var(--shadow);
 }
 
+/* Avertissement « le CV dépasse une page », aligné sur la largeur de la feuille. */
+.zone-apercu > .alerte-zone {
+  max-width: 210mm;
+  margin: 0 auto;
+  box-shadow: none;
+}
+
+.alerte-page {
+  margin-bottom: var(--s4);
+  padding: var(--s3) var(--s4);
+  color: var(--warning);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius);
+}
+
+.alerte-page p {
+  margin: var(--s1) 0 0;
+}
+
 .bouton-principal {
   min-height: 44px;
   padding: 0 var(--s4);

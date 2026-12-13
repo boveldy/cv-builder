@@ -5,6 +5,7 @@ import { ecrireCv, lireCv, nomDeFichier, TAILLE_MAX } from './cv/fichier.js'
 import { ajouter, modifier, retirer } from './cv/modifier.js'
 import { completerCv } from './cv/structure.js'
 import Formulaire from './editeur/Formulaire.jsx'
+import AlertePage from './editeur/AlertePage.jsx'
 import GardeErreur from './GardeErreur.jsx'
 import { fr } from './textes/fr.js'
 import './App.css'
@@ -123,6 +124,7 @@ function App() {
           <Formulaire cv={cv} actions={actions} />
         </GardeErreur>
         <main className="zone-apercu">
+          <AlertePage cv={cv} />
           <GardeErreur surveille={cv}>
             <Moderne cv={cv} />
           </GardeErreur>
