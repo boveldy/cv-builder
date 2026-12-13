@@ -45,7 +45,7 @@ Maquette interactive : `experiences/maquettes/ecran-editeur.html`
 
 ### État de l'implémentation (13/12)
 
-Écart avec la maquette : les réglages (couleur, affichage et ordre des sections) sont dans un bloc « Réglages du CV » en haut du formulaire, et non dans la barre du haut ; la barre contient le nom (retour à l'accueil), l'état de la sauvegarde, Importer, Exporter et « Télécharger en PDF ». La photo est dans les informations personnelles (choisir, changer, retirer, afficher ou non). Fait : aperçu en direct, alerte d'une page, sauvegarde automatique. Reste pour l'étape 3 : choix du modèle et de la police, libellé « Enregistrer en PDF ». Reste pour l'étape 5 : onglets Formulaire / Aperçu sur mobile.
+Écart avec la maquette : les réglages (couleur, affichage et ordre des sections) sont dans un bloc « Réglages du CV » en haut du formulaire, et non dans la barre du haut ; la barre contient le nom (retour à l'accueil), l'état de la sauvegarde, Importer, Exporter et « Enregistrer en PDF » (avec une petite aide dessous). La photo est dans les informations personnelles (choisir, changer, retirer, afficher ou non). Fait : aperçu en direct, alerte d'une page, sauvegarde automatique. Reste pour l'étape 3 : choix du modèle et de la police. Libellé « Enregistrer en PDF », aide et nom de fichier proposé (`cv-prenom-nom`) : faits et validés le 13/12. Reste pour l'étape 5 : onglets Formulaire / Aperçu sur mobile.
 
 ### Principe à retenir
 

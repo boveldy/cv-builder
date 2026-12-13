@@ -35,8 +35,9 @@ Mise à jour : cocher les cases au fur et à mesure.
 **Livrable** : un utilisateur peut remplir son CV de A à Z et le retrouver à sa prochaine visite.
 
 ## Étape 3 : PDF et modèles (L)
-- [ ] Téléchargement d'un PDF unique, texte sélectionnable (la fenêtre d'impression du navigateur est inévitable avec cette méthode : libellé « Enregistrer en PDF » et petite aide « choisir *Enregistrer au format PDF* » ; nom de fichier proposé à partir du nom du CV)
+- [x] Téléchargement d'un PDF unique, texte sélectionnable (la fenêtre d'impression du navigateur est inévitable avec cette méthode : libellé « Enregistrer en PDF » et petite aide « choisir *Enregistrer au format PDF* » ; nom de fichier proposé à partir du nom du CV). Fait le 13/12, validé par moi dans le navigateur : bouton « Enregistrer en PDF » avec son aide dessous (`fr.application.aidePdf`, reliée au bouton par `aria-describedby`) ; `enregistrerPdf(cv)` dans `src/EcranEditeur.jsx` règle `document.title` sur `titreDuPdf(cv)` (`src/cv/fichier.js`, ex. `cv-elodie-ndiaye`) le temps de l'impression, puis le remet à `afterprint` ; 1 test de plus
 - [ ] Vérifier que le PDF correspond à l'aperçu
+- [ ] Écran de téléchargement sur ordinateur : panneau latéral (variante C de `docs/ECRANS.md`) avec deux onglets, PDF et Mes données (JSON) ; nom du fichier, vérifications simples (une page ou plus, texte sélectionnable), rappel de garder le fichier JSON ; reprend `enregistrerPdf` et `titreDuPdf` de la case 1 et remplace les boutons PDF et Exporter de la barre. La version mobile (fenêtre modale, variante A) est faite à l'étape 5
 - [ ] 2e modèle « classique » : sobre, une colonne, compatible ATS (le 1er modèle est le « moderne » à bandeau latéral, voir l'étape 1)
 - [ ] 3e modèle original
 - [ ] Choix du modèle avec aperçu (aussi sur l'écran d'accueil, reporté de l'étape 2)
@@ -51,7 +52,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [ ] Sections créées par l'utilisateur (« Publications », « Bénévolat »...) : clé `custom-…`, titre libre et l'un des cinq types de sections ; ajout, renommage et suppression avec confirmation (voir `docs/SCHEMA_DONNEES.md`)
 
 ## Étape 5 : Finitions (M)
-- [ ] Interface utilisable sur téléphone
+- [ ] Interface utilisable sur téléphone (dont l'écran de téléchargement en fenêtre modale, variante A de `docs/ECRANS.md`, et les onglets Formulaire / Aperçu)
 - [ ] Accessibilité (clavier, contrastes, libellés)
 - [ ] Tests sur Chrome, Edge, Firefox, Safari
 - [ ] Messages d'aide et exemples dans le formulaire
