@@ -45,7 +45,7 @@ Maquette interactive : `experiences/maquettes/ecran-editeur.html`
 
 ### État de l'implémentation (13/12)
 
-Écart avec la maquette : les réglages (couleur, affichage et ordre des sections) sont dans un bloc « Réglages du CV » en haut du formulaire, et non dans la barre du haut ; la barre contient le nom (retour à l'accueil), l'état de la sauvegarde et un bouton « Exporter » qui ouvre le panneau d'export (écran 3 : onglets PDF et Mes données, voir plus bas). La photo est dans les informations personnelles (choisir, changer, retirer, afficher ou non). Fait : aperçu en direct, alerte d'une page, sauvegarde automatique. Reste pour l'étape 3 : choix du modèle et de la police. Libellé « Enregistrer en PDF », aide et nom de fichier proposé (`cv-prenom-nom`) : faits et validés le 13/12. Reste pour l'étape 5 : onglets Formulaire / Aperçu sur mobile.
+Écart avec la maquette : les réglages (couleur, affichage et ordre des sections) sont dans un bloc « Réglages du CV » en haut du formulaire, et non dans la barre du haut ; la barre contient le nom (retour à l'accueil), l'état de la sauvegarde et un bouton « Exporter » qui ouvre le panneau d'export (écran 3 : onglets PDF et Mes données, voir plus bas). La photo est dans les informations personnelles (choisir, changer, retirer, afficher ou non). Fait : aperçu en direct, alerte d'une page, sauvegarde automatique. Reste pour l'étape 3 : choix de la police (le choix du modèle est dans « Réglages du CV »). Libellé « Enregistrer en PDF », aide et nom de fichier proposé (`cv-prenom-nom`) : faits et validés le 13/12. Reste pour l'étape 5 : onglets Formulaire / Aperçu sur mobile.
 
 ### Principe à retenir
 
@@ -87,7 +87,7 @@ Chaque point de départ remplit l'objet de données avant d'ouvrir l'éditeur, q
 
 ### État de l'implémentation (13/12)
 
-Fait : promesses, entrées « Continuer mon CV », « Partir de zéro », « Partir d'un exemple » et « Importer un fichier », confirmation avant remplacement, validation de l'import. Reporté à l'étape 3 : choix du modèle (un seul modèle existe). Reporté : textes grisés dans l'aperçu pour « Partir de zéro ».
+Fait : promesses, entrées « Continuer mon CV », « Partir de zéro », « Partir d'un exemple » et « Importer un fichier », confirmation avant remplacement, validation de l'import. Choix du modèle (13/12, en attente de validation) : deux cartes avec miniature (`src/editeur/ChoixModele.jsx`) au-dessus des points de départ ; il s'applique à « Partir de zéro » et « Partir d'un exemple », un CV repris ou importé garde son modèle. Dans l'éditeur, le même composant ouvre le bloc « Réglages du CV ». Reporté : textes grisés dans l'aperçu pour « Partir de zéro ».
 
 ## Écran 3 : téléchargement (validé, C sur ordinateur et A sur mobile)
 
