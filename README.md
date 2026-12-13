@@ -1,6 +1,6 @@
 # CV Builder
 
-> Nom de travail. Projet en cours de développement (étape 2 : l'éditeur).
+> Nom de travail. Projet en cours de développement (étape 2 terminée ; prochaine étape : PDF et modèles).
 
 Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser et télécharger un PDF propre**. Les données restent dans le navigateur de l'utilisateur.
 
@@ -19,10 +19,11 @@ Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser
 - Sauvegarde automatique dans le navigateur
 - Écran d'accueil : continuer son CV, partir de zéro, d'un exemple ou d'un fichier JSON
 - Photo : choisir, recadrer au centre en carré, réduire, retirer ou masquer
+- Réglages : couleur (palette) et choix, affichage et ordre des sections
 - Export et import du CV en JSON, avec validation du fichier
 - Impression en PDF par le navigateur (« Télécharger en PDF » ouvre la fenêtre d'impression : choisir « Enregistrer au format PDF »)
 
-Pas encore : réglages (couleur, ordre et visibilité des sections), autres modèles (voir les étapes).
+Pas encore : autres modèles, choix de police (voir les étapes).
 
 ## Lancer le projet en local
 
@@ -45,7 +46,7 @@ Autres commandes : `npm test` (tests), `npm run lint` (vérification du code), `
 
 ## Statut
 
-Étape 2 : éditeur. Le socle (étape 1) est terminé ; le formulaire, l'alerte d'une page, la sauvegarde automatique, l'écran d'accueil et la photo sont faits, il reste les réglages.
+Les étapes 1 (socle) et 2 (éditeur) sont terminées : formulaire, alerte d'une page, sauvegarde automatique, écran d'accueil, photo et réglages. Prochaine étape : PDF et modèles (étape 3).
 
 ## Auteur
 
