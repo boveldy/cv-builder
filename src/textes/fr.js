@@ -40,6 +40,10 @@ export const fr = {
       nom: 'Classique',
       description: 'Une colonne sobre, pour les logiciels de tri',
     },
+    pilules: {
+      nom: 'Pilules',
+      description: 'Colonne latérale, en-tête coloré, titres en pilules',
+    },
     accueilAide:
       "S'applique à un CV vide ou à l'exemple. Un CV repris ou importé garde son modèle, modifiable ensuite dans l'éditeur.",
   },

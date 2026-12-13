@@ -1,5 +1,6 @@
 import Classique from './classique/Classique.jsx'
 import Moderne from './moderne/Moderne.jsx'
+import Pilules from './pilules/Pilules.jsx'
 
 /*
   Les modèles disponibles : la clé est la valeur de `design.template` dans le CV.
@@ -8,6 +9,7 @@ import Moderne from './moderne/Moderne.jsx'
 export const MODELES = {
   moderne: Moderne,
   classique: Classique,
+  pilules: Pilules,
 }
 
 export const MODELE_PAR_DEFAUT = 'moderne'
