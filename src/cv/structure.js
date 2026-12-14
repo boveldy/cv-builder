@@ -5,8 +5,15 @@
   y écrivait alors qu'elles n'existent pas, il créerait une section sans `type`,
   que l'aperçu n'affiche pas et que l'import refuserait. On complète donc le CV
   dès qu'on le charge : toute section standard existe, avec son bon type, et
-  figure dans l'ordre d'affichage (`design.sections`).
+  figure dans l'ordre d'affichage (`design.sections`). Il a aussi toujours au
+  moins un profil, et un profil actif qui existe (`meta.activeProfile`).
 */
+
+import { fr } from '../textes/fr.js'
+import { VERSION_ACTUELLE } from './version.js'
+
+// Clé du profil créé quand un CV n'en a aucun.
+export const CLE_PROFIL_PRINCIPAL = 'principal'
 
 // Clé de section -> type. C'est la forme que le formulaire suppose pour chacune.
 export const SECTIONS_STANDARD = {
@@ -26,7 +33,13 @@ function sectionVide(type) {
     : { type, title: null, items: [] }
 }
 
-// Renvoie une copie du CV où il ne manque plus aucune section standard.
+// Un profil qui n'enlève rien : tout le contenu visible, titre et résumé inchangés.
+export function profilVide(label) {
+  return { label, overrides: { title: null, summary: null }, selection: {} }
+}
+
+// Renvoie une copie du CV où il ne manque plus aucune section standard, où il y a au moins
+// un profil et où le profil actif existe.
 // L'original n'est pas modifié ; ce qui existe déjà n'est jamais changé.
 export function completerCv(cv) {
   const sections = { ...cv.sections }
@@ -39,7 +52,23 @@ export function completerCv(cv) {
     }
   }
 
-  return { ...cv, sections, design: { ...cv.design, sections: ordre } }
+  const profiles = { ...cv.profiles }
+  if (Object.keys(profiles).length === 0) {
+    profiles[CLE_PROFIL_PRINCIPAL] = profilVide(fr.profils.principal)
+  }
+  // Un profil actif introuvable (fichier édité à la main) est remplacé par le premier profil.
+  const meta = { ...cv.meta }
+  if (!Object.hasOwn(profiles, meta.activeProfile)) {
+    meta.activeProfile = Object.keys(profiles)[0]
+  }
+
+  return {
+    ...cv,
+    meta,
+    profiles,
+    sections,
+    design: { ...cv.design, sections: ordre },
+  }
 }
 
 // Une copie du CV avec un autre modèle (`design.template`). Le contenu et les autres réglages ne changent pas.
@@ -57,7 +86,7 @@ export function avecPhotoParDefaut(cv, photo) {
 // C'est le point de départ de « Partir de zéro ».
 export function cvVide() {
   return completerCv({
-    version: 1,
+    version: VERSION_ACTUELLE,
     meta: { language: 'fr' },
     person: {
       name: '',

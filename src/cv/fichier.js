@@ -1,5 +1,6 @@
 import { fr } from '../textes/fr.js'
 import { completerCv, SECTIONS_STANDARD } from './structure.js'
+import { VERSION_ACTUELLE } from './version.js'
 
 /*
   Export et import du CV au format JSON.
@@ -20,7 +21,7 @@ import { completerCv, SECTIONS_STANDARD } from './structure.js'
   Seul l'`id` des éléments de liste est obligatoire.
 */
 
-export const VERSION_ACTUELLE = 1
+export { VERSION_ACTUELLE }
 export const TAILLE_MAX = 5 * 1024 * 1024 // 5 Mo, photo en base64 comprise
 
 const TYPES_DE_SECTION = ['text', 'entries', 'groups', 'levels', 'tags']
@@ -34,11 +35,49 @@ const FORMAT_PHOTO = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/
 
 const MAX_PROBLEMES_AFFICHES = 10
 
+// Des clés qui n'ont pas leur place dans un objet venu d'un fichier (voir `modifier.js`).
+const CLES_INTERDITES = ['__proto__', 'constructor', 'prototype']
+
 // Migrations : la clé N sait convertir un fichier de version N en version N+1.
-// Il n'y en a pas encore (une seule version existe). Le jour où le schéma
-// change, on augmente VERSION_ACTUELLE et on ajoute ici la fonction de passage.
+// Une migration s'exécute AVANT la validation : le fichier peut être abimé, elle ne doit
+// jamais planter ni cacher un problème que la validation doit signaler.
+// Une migration est écrite une fois pour toutes : elle ne dépend pas du code qui évolue.
 const MIGRATIONS = {
-  // 1: (cv) => ({ ...cv, version: 2, /* ... */ }),
+  // 1 -> 2 : tout CV a un profil actif. On ajoute un profil « Principal » (tout le
+  // contenu, rien de retiré) en tête de ceux qui existent, et on l'active : le CV s'affiche
+  // exactement comme avant. Les profils déjà présents sont gardés tels quels.
+  1: (cv) => {
+    const profilsCorrects = cv.profiles === undefined || estObjet(cv.profiles)
+    const metaCorrecte = cv.meta === undefined || estObjet(cv.meta)
+    if (!profilsCorrects || !metaCorrecte) return { ...cv, version: 2 }
+
+    const anciens = cv.profiles ?? {}
+    let cle = 'principal'
+    for (let i = 2; Object.hasOwn(anciens, cle); i++) cle = `principal-${i}`
+
+    return {
+      ...cv,
+      version: 2,
+      meta: { ...cv.meta, activeProfile: cle },
+      profiles: {
+        [cle]: {
+          label: fr.profils.principal,
+          overrides: { title: null, summary: null },
+          selection: {},
+        },
+        ...anciens,
+      },
+    }
+  },
+}
+
+// Fait passer un CV de sa version à la version actuelle. Ne valide rien :
+// `lireCv` l'appelle avant la validation ; le CV d'exemple du dossier `exemples/` aussi.
+export function migrerCv(cv) {
+  while (cv.version < VERSION_ACTUELLE) {
+    cv = MIGRATIONS[cv.version](cv)
+  }
+  return cv
 }
 
 function estObjet(valeur) {
@@ -208,7 +247,44 @@ function verifierStructure(cv) {
   }
 
   exiger(cv.meta === undefined || estObjet(cv.meta), 'meta')
+  if (estObjet(cv.meta)) textes(cv.meta, 'meta', ['activeProfile'])
+
+  // Profils : on vérifie la forme, pas les références. Un identifiant d'élément qui n'existe plus
+  // (supprimé depuis) ou un profil actif introuvable ne rendent pas le fichier invalide :
+  // l'un est ignoré à l'affichage, l'autre est remplacé par le premier profil (`completerCv`).
   exiger(cv.profiles === undefined || estObjet(cv.profiles), 'profiles')
+  if (estObjet(cv.profiles)) {
+    for (const [cle, profil] of Object.entries(cv.profiles)) {
+      const nom = `profiles.${cle}`
+      if (cle === '' || CLES_INTERDITES.includes(cle) || !estObjet(profil)) {
+        problemes.push(fr.fichier.champ(nom))
+        continue
+      }
+      textes(profil, nom, ['label'])
+      exiger(
+        profil.overrides === undefined || estObjet(profil.overrides),
+        `${nom}.overrides`,
+      )
+      if (estObjet(profil.overrides)) {
+        for (const champ of ['title', 'summary']) {
+          const valeur = profil.overrides[champ]
+          exiger(
+            valeur === undefined || valeur === null || estTexte(valeur),
+            `${nom}.overrides.${champ}`,
+          )
+        }
+      }
+      exiger(
+        profil.selection === undefined || estObjet(profil.selection),
+        `${nom}.selection`,
+      )
+      if (estObjet(profil.selection)) {
+        for (const [section, ids] of Object.entries(profil.selection)) {
+          exiger(estListeDeTextes(ids), `${nom}.selection.${section}`)
+        }
+      }
+    }
+  }
 
   return problemes
 }
@@ -238,9 +314,7 @@ export function lireCv(texte) {
     return { ok: false, erreurs: [fr.fichier.versionInconnue] }
   }
 
-  while (cv.version < VERSION_ACTUELLE) {
-    cv = MIGRATIONS[cv.version](cv)
-  }
+  cv = migrerCv(cv)
 
   const erreurs = verifierStructure(cv)
   if (erreurs.length > 0) return { ok: false, erreurs: resumer(erreurs) }

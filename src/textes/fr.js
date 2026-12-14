@@ -20,6 +20,11 @@ export const fr = {
   aujourdhui: "aujourd'hui",
   contact: 'Contact',
 
+  // Profils (versions d'un même CV). Le nom du profil créé par défaut ; la personne peut le renommer.
+  profils: {
+    principal: 'Principal',
+  },
+
   // Barre du haut et messages de l'application.
   application: {
     nom: 'CV Builder',

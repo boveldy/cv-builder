@@ -5,6 +5,7 @@ import { sectionsAffichees } from './contenu.js'
 import { lireCv } from './fichier.js'
 import { ajouter, modifier } from './modifier.js'
 import { avecModele, completerCv, cvVide, SECTIONS_STANDARD } from './structure.js'
+import { VERSION_ACTUELLE } from './version.js'
 
 const exemple = JSON.parse(
   readFileSync(new URL('../../exemples/cv-exemple.json', import.meta.url), 'utf8'),
@@ -44,7 +45,9 @@ test("completerCv : ne modifie pas l'original", () => {
 })
 
 test("completerCv : un CV déjà complet ne change pas (exemple fictif)", () => {
-  assert.deepEqual(completerCv(exemple), exemple)
+  // L'exemple est un fichier de version 1 : on le fait d'abord passer par l'import (migration).
+  const complet = lireCv(JSON.stringify(exemple)).cv
+  assert.deepEqual(completerCv(complet), complet)
 })
 
 test("completerCv : garde ce qui existe, y compris l'ordre et les sections masquées", () => {
@@ -129,4 +132,55 @@ test('avecModele change seulement design.template, sans toucher à l\'original',
   assert.equal(copie.design.accent, original.design.accent)
   assert.equal(copie.person, original.person)
   assert.equal(copie.sections, original.sections)
+})
+
+// --- Profils ---
+
+test('completerCv : un CV sans profil reçoit un profil Principal actif', () => {
+  const cv = completerCv(cvMinimal)
+  assert.deepEqual(Object.keys(cv.profiles), ['principal'])
+  assert.equal(cv.profiles.principal.label, 'Principal')
+  assert.deepEqual(cv.profiles.principal.selection, {})
+  assert.equal(cv.meta.activeProfile, 'principal')
+})
+
+test('completerCv : les profils existants et le profil actif valide ne changent pas', () => {
+  const base = {
+    ...cvMinimal,
+    meta: { language: 'fr', activeProfile: 'b' },
+    profiles: { a: { label: 'A' }, b: { label: 'B', selection: { projects: ['p1'] } } },
+  }
+  const cv = completerCv(base)
+  assert.deepEqual(cv.profiles, base.profiles)
+  assert.deepEqual(cv.meta, base.meta)
+})
+
+test('completerCv : un profil actif introuvable est remplacé par le premier profil', () => {
+  const cv = completerCv({
+    ...cvMinimal,
+    meta: { activeProfile: 'disparu' },
+    profiles: { a: { label: 'A' }, b: { label: 'B' } },
+  })
+  assert.equal(cv.meta.activeProfile, 'a')
+})
+
+test("completerCv : ne modifie pas les profils de l'original", () => {
+  const base = { ...cvMinimal, meta: {}, profiles: {} }
+  completerCv(base)
+  assert.deepEqual(base.profiles, {})
+  assert.deepEqual(base.meta, {})
+})
+
+test('cvVide : version actuelle du schéma et profil Principal actif', () => {
+  const cv = cvVide()
+  assert.equal(cv.version, VERSION_ACTUELLE)
+  assert.equal(cv.meta.language, 'fr')
+  assert.equal(cv.meta.activeProfile, 'principal')
+  assert.deepEqual(Object.keys(cv.profiles), ['principal'])
+})
+
+test('cvVide : le fichier exporté est relu sans erreur', () => {
+  const resultat = lireCv(JSON.stringify(cvVide()))
+  assert.equal(resultat.ok, true)
+  assert.deepEqual(resultat.cv, cvVide())
 })

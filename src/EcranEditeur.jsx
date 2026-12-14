@@ -9,6 +9,7 @@ import {
 } from './cv/fichier.js'
 import { ajouter, modifier, retirer } from './cv/modifier.js'
 import { enregistrerCv } from './cv/stockage.js'
+import { cvDuProfil } from './cv/profils.js'
 import Formulaire from './editeur/Formulaire.jsx'
 import AlertePage from './editeur/AlertePage.jsx'
 import PanneauExport from './editeur/PanneauExport.jsx'
@@ -154,7 +155,7 @@ function EcranEditeur({ cvDepart, onAccueil }) {
         <main className="zone-apercu">
           <AlertePage cv={cv} />
           <GardeErreur surveille={cv}>
-            <Modele cv={cv} />
+            <Modele cv={cvDuProfil(cv)} />
           </GardeErreur>
         </main>
       </div>

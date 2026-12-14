@@ -36,9 +36,12 @@ test("l'exemple fictif est accepté", () => {
 })
 
 test('export puis import : le CV revient identique', () => {
-  const resultat = lireCv(ecrireCv(exemple))
-  assert.equal(resultat.ok, true)
-  assert.deepEqual(resultat.cv, exemple)
+  // L'exemple est un fichier de version 1 : le premier import le migre, ensuite plus rien ne change.
+  const premier = lireCv(ecrireCv(exemple))
+  assert.equal(premier.ok, true)
+  const second = lireCv(ecrireCv(premier.cv))
+  assert.equal(second.ok, true)
+  assert.deepEqual(second.cv, premier.cv)
 })
 
 test('un champ inconnu est conservé', () => {
@@ -178,4 +181,134 @@ test('nomPdfValide : limite la longueur et utilise le repli si rien ne reste', (
   assert.equal(nomPdfValide('a'.repeat(300), 'cv').length, 100)
   assert.equal(nomPdfValide('', 'cv-elodie'), 'cv-elodie')
   assert.equal(nomPdfValide(' /:*? .pdf', 'cv-elodie'), 'cv-elodie')
+})
+
+// --- Profils (schéma version 2) ---
+
+const profilDeTest = {
+  label: 'Stage data',
+  overrides: { title: 'Titre du profil', summary: null },
+  selection: { projects: ['p1'] },
+}
+
+test('migration 1 vers 2 : un profil Principal actif est ajouté, les profils existants sont gardés', () => {
+  const resultat = importer((cv) => {
+    cv.version = 1
+    cv.profiles = { 'stage-data': structuredClone(profilDeTest) }
+  })
+  assert.equal(resultat.ok, true)
+  const { cv } = resultat
+  assert.equal(cv.version, VERSION_ACTUELLE)
+  assert.equal(cv.meta.activeProfile, 'principal')
+  assert.deepEqual(Object.keys(cv.profiles), ['principal', 'stage-data'])
+  assert.deepEqual(cv.profiles.principal, {
+    label: 'Principal',
+    overrides: { title: null, summary: null },
+    selection: {},
+  })
+  assert.deepEqual(cv.profiles['stage-data'], profilDeTest)
+})
+
+test('migration 1 vers 2 : sans profils ni meta, il reste un profil Principal actif', () => {
+  const resultat = importer((cv) => {
+    cv.version = 1
+    delete cv.profiles
+    delete cv.meta
+  })
+  assert.equal(resultat.ok, true)
+  assert.deepEqual(Object.keys(resultat.cv.profiles), ['principal'])
+  assert.equal(resultat.cv.meta.activeProfile, 'principal')
+})
+
+test('migration 1 vers 2 : un profil déjà nommé « principal » n\'est pas écrasé', () => {
+  const resultat = importer((cv) => {
+    cv.version = 1
+    cv.profiles = { principal: structuredClone(profilDeTest) }
+  })
+  assert.equal(resultat.ok, true)
+  assert.deepEqual(Object.keys(resultat.cv.profiles), ['principal-2', 'principal'])
+  assert.equal(resultat.cv.meta.activeProfile, 'principal-2')
+  assert.deepEqual(resultat.cv.profiles.principal, profilDeTest)
+})
+
+test('migration 1 vers 2 : un fichier abîmé reste refusé, la migration ne le cache pas', () => {
+  refuse((cv) => { cv.version = 1; cv.profiles = 'abc' }, 'profiles')
+  refuse((cv) => { cv.version = 1; cv.meta = [] }, 'meta')
+})
+
+test('la migration ne modifie pas le fichier lu et le contenu reste identique', () => {
+  const avant = structuredClone(exemple)
+  const resultat = lireCv(JSON.stringify(exemple))
+  assert.deepEqual(exemple, avant)
+  assert.deepEqual(resultat.cv.person, exemple.person)
+  assert.deepEqual(resultat.cv.sections, exemple.sections)
+})
+
+test('version 2 : un CV sans aucun profil reçoit un profil Principal actif', () => {
+  const resultat = importer((cv) => {
+    cv.version = 2
+    cv.profiles = {}
+    cv.meta = {}
+  })
+  assert.equal(resultat.ok, true)
+  assert.deepEqual(Object.keys(resultat.cv.profiles), ['principal'])
+  assert.equal(resultat.cv.meta.activeProfile, 'principal')
+})
+
+test('version 2 : un profil actif introuvable est remplacé par le premier profil', () => {
+  const resultat = importer((cv) => {
+    cv.version = 2
+    cv.profiles = { a: { label: 'A' }, b: { label: 'B' } }
+    cv.meta = { activeProfile: 'disparu' }
+  })
+  assert.equal(resultat.ok, true)
+  assert.equal(resultat.cv.meta.activeProfile, 'a')
+})
+
+test('version 2 : un profil actif valide est gardé', () => {
+  const resultat = importer((cv) => {
+    cv.version = 2
+    cv.profiles = { a: { label: 'A' }, b: { label: 'B' } }
+    cv.meta = { activeProfile: 'b' }
+  })
+  assert.equal(resultat.ok, true)
+  assert.equal(resultat.cv.meta.activeProfile, 'b')
+})
+
+test('un id de la sélection qui n\'existe plus ne rend pas le fichier invalide', () => {
+  const resultat = importer((cv) => {
+    cv.version = 2
+    cv.profiles = { a: { label: 'A', selection: { projects: ['supprime'] } } }
+    cv.meta = { activeProfile: 'a' }
+  })
+  assert.equal(resultat.ok, true)
+})
+
+test('refuse des profils mal formés', () => {
+  const v2 = (cv, profil) => {
+    cv.version = 2
+    cv.profiles = { a: profil }
+    cv.meta = { activeProfile: 'a' }
+  }
+  refuse((cv) => v2(cv, 'texte'), 'profiles.a')
+  refuse((cv) => v2(cv, { label: 3 }), 'profiles.a.label')
+  refuse((cv) => v2(cv, { overrides: 'x' }), 'profiles.a.overrides')
+  refuse((cv) => v2(cv, { overrides: { title: 5 } }), 'profiles.a.overrides.title')
+  refuse((cv) => v2(cv, { overrides: { summary: [] } }), 'profiles.a.overrides.summary')
+  refuse((cv) => v2(cv, { selection: [] }), 'profiles.a.selection')
+  refuse((cv) => v2(cv, { selection: { projects: 'p1' } }), 'profiles.a.selection.projects')
+  refuse((cv) => v2(cv, { selection: { projects: [1] } }), 'profiles.a.selection.projects')
+  refuse((cv) => { v2(cv, {}); cv.meta.activeProfile = 3 }, 'meta.activeProfile')
+})
+
+test('refuse une clé de profil dangereuse', () => {
+  const cv = structuredClone(exemple)
+  cv.version = 2
+  cv.meta = {}
+  cv.profiles = { a: { label: 'A' } } // au moins un profil, pour que la virgule ajoutée ci-dessous soit valide
+  // JSON.parse crée bien une propriété nommée « __proto__ » : on passe par le texte.
+  const texte = JSON.stringify(cv).replace('"profiles":{', '"profiles":{"__proto__":{"label":"x"},')
+  const resultat = lireCv(texte)
+  assert.equal(resultat.ok, false)
+  assert.ok(resultat.erreurs.some((erreur) => erreur.includes('__proto__')))
 })

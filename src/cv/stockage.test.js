@@ -2,13 +2,12 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { chargerCv, CLE_STOCKAGE, enregistrerCv } from './stockage.js'
-import { completerCv } from './structure.js'
+import { lireCv } from './fichier.js'
 
-const exemple = completerCv(
-  JSON.parse(
-    readFileSync(new URL('../../exemples/cv-exemple.json', import.meta.url)),
-  ),
-)
+// L'exemple est un fichier de l'ancienne version : on le lit comme un import (migration, validation).
+const exemple = lireCv(
+  readFileSync(new URL('../../exemples/cv-exemple.json', import.meta.url), 'utf8'),
+).cv
 
 // Un faux localStorage, pour tester sans navigateur.
 function fauxStockage(contenu = {}) {

@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { modeleAffichePhoto } from '../templates/photo.js'
 import { AVATAR_EXEMPLE } from './avatarExemple.js'
-import { lireCv } from './fichier.js'
-import { avecPhotoParDefaut } from './structure.js'
+import { lireCv, migrerCv } from './fichier.js'
+import { cvDuProfil } from './profils.js'
+import { avecPhotoParDefaut, completerCv } from './structure.js'
 
 const exemple = JSON.parse(
   readFileSync(new URL('../../exemples/cv-exemple.json', import.meta.url), 'utf8'),
@@ -38,4 +39,12 @@ test("l'avatar d'exemple est une photo acceptée par l'import", () => {
   const resultat = lireCv(JSON.stringify(avecAvatar))
   assert.equal(resultat.ok, true)
   assert.match(AVATAR_EXEMPLE, /^data:image\/png;base64,/)
+})
+
+// `src/cv/exemple.js` charge l'exemple ainsi (migration, puis complétion) : si la migration
+// manquait, le premier profil de l'exemple deviendrait actif et réduirait son contenu.
+test("l'exemple migré s'affiche en entier : le profil Principal est actif", () => {
+  const cv = completerCv(migrerCv(exemple))
+  assert.equal(cv.meta.activeProfile, 'principal')
+  assert.deepEqual(cvDuProfil(cv).sections, cv.sections)
 })
