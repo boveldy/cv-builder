@@ -306,9 +306,29 @@
   box-shadow: var(--shadow);
 }
 
+/*
+  Aperçu ajusté à la largeur : la feuille A4 garde ses 210 mm (donc la mesure de
+  dépassement et le PDF ne changent pas) mais elle est réduite à l'écran par `scale`.
+  `--echelle` (1 = taille réelle) est posé sur .zone-apercu par useEchelleApercu.
+  `transform` ne change pas la place prise : le cadre réserve donc lui-même la
+  largeur et la hauteur réduites.
+*/
+.apercu-cadre {
+  width: calc(210mm * var(--echelle, 1));
+  height: calc(297mm * var(--echelle, 1));
+  margin: 0 auto;
+}
+
+.apercu-echelle {
+  width: 210mm;
+  height: 297mm;
+  transform: scale(var(--echelle, 1));
+  transform-origin: top left;
+}
+
 /* Avertissement « le CV dépasse une page », aligné sur la largeur de la feuille. */
 .zone-apercu > .alerte-zone {
-  max-width: 210mm;
+  max-width: calc(210mm * var(--echelle, 1));
   margin: 0 auto;
   box-shadow: none;
 }
@@ -416,6 +436,18 @@
 
   .zone-apercu > * {
     box-shadow: none;
+  }
+
+  /* À l'impression, la feuille reprend sa taille réelle : le PDF est identique. */
+  .apercu-cadre {
+    width: auto;
+    height: auto;
+  }
+
+  .apercu-echelle {
+    width: auto;
+    height: auto;
+    transform: none;
   }
 }
 

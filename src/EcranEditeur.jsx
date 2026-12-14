@@ -27,6 +27,7 @@ import {
 import Formulaire from './editeur/Formulaire.jsx'
 import AlertePage from './editeur/AlertePage.jsx'
 import PanneauExport from './editeur/PanneauExport.jsx'
+import { useEchelleApercu } from './editeur/useEchelleApercu.js'
 import { useSauvegardeAuto } from './editeur/useSauvegardeAuto.js'
 import GardeErreur from './GardeErreur.jsx'
 import Message from './Message.jsx'
@@ -64,6 +65,8 @@ function enregistrerPdf(titre) {
 function EcranEditeur({ cvDepart, onAccueil }) {
   const [cv, setCv] = useState(cvDepart)
   const etatSauvegarde = useSauvegardeAuto(cv)
+  // La feuille A4 est réduite à l'écran quand la zone d'aperçu est trop étroite.
+  const [zoneApercu, echelle] = useEchelleApercu()
   // { type: 'succes' | 'erreur', lignes: [...] } ou null
   const [message, setMessage] = useState(null)
   const [exportOuvert, setExportOuvert] = useState(false)
@@ -211,10 +214,18 @@ function EcranEditeur({ cvDepart, onAccueil }) {
         <GardeErreur surveille={cv}>
           <Formulaire cv={cv} actions={actions} />
         </GardeErreur>
-        <main className="zone-apercu">
+        <main
+          ref={zoneApercu}
+          className="zone-apercu"
+          style={{ '--echelle': echelle }}
+        >
           <AlertePage cv={cv} />
           <GardeErreur surveille={cv}>
-            <Modele cv={cvDuProfil(cv)} />
+            <div className="apercu-cadre">
+              <div className="apercu-echelle">
+                <Modele cv={cvDuProfil(cv)} />
+              </div>
+            </div>
           </GardeErreur>
         </main>
       </div>
