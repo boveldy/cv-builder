@@ -6,11 +6,13 @@
 
   `repere` : petit texte affiché à droite du titre (ex. « Masquée dans le CV »).
   C'est du texte, pas seulement une couleur : il est lu par les lecteurs d'écran.
+
+  `idResume` : (facultatif) l'`id` de la ligne du titre, pour pouvoir y replacer le focus.
 */
-function Repliable({ titre, ouvert = false, repere, children }) {
+function Repliable({ titre, ouvert = false, repere, idResume, children }) {
   return (
     <details className="repliable" open={ouvert}>
-      <summary>
+      <summary id={idResume}>
         <span>{titre}</span>
         {repere && <span className="repere">{repere}</span>}
       </summary>

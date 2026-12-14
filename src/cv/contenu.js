@@ -35,12 +35,14 @@ export function elementsVisibles(section) {
   )
 }
 
-// Titre à afficher : celui de l'utilisateur, sinon le titre par défaut.
+// Titre à afficher : celui de l'utilisateur, sinon le titre par défaut (un titre vide ou fait
+// d'espaces compte comme « pas de titre »). Une section libre sans titre s'appelle « Section sans titre ».
 export function titreSection(cle, section) {
-  const parDefaut = Object.hasOwn(fr.titresSections, cle)
-    ? fr.titresSections[cle]
-    : cle
-  return section.title ?? parDefaut
+  let parDefaut = cle
+  if (Object.hasOwn(fr.titresSections, cle)) parDefaut = fr.titresSections[cle]
+  else if (cle.startsWith('custom-')) parDefaut = fr.titresSections.sansTitre
+  const titre = section.title
+  return typeof titre === 'string' && titre.trim() !== '' ? titre : parDefaut
 }
 
 function estVide(section) {

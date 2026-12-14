@@ -8,6 +8,11 @@ import {
   titreDuPdf,
 } from './cv/fichier.js'
 import { ajouter, modifier, retirer } from './cv/modifier.js'
+import {
+  ajouterSectionPerso,
+  cleSectionLibre,
+  supprimerSectionPerso,
+} from './cv/sectionsPerso.js'
 import { enregistrerCv } from './cv/stockage.js'
 import {
   basculerDansProfil,
@@ -94,6 +99,13 @@ function EcranEditeur({ cvDepart, onAccueil }) {
     ajouter: (chemin, element) =>
       setCv((actuel) => ajouter(actuel, chemin, element)),
     retirer: (chemin, id) => setCv((actuel) => retirer(actuel, chemin, id)),
+    // Crée une section libre (renvoie sa clé) ou en supprime une avec tout son contenu.
+    ajouterSection: (titre, type) => {
+      const cle = cleSectionLibre(cv.sections, titre)
+      setCv((actuel) => ajouterSectionPerso(actuel, titre, type, cle))
+      return cle
+    },
+    supprimerSection: (cle) => setCv((actuel) => supprimerSectionPerso(actuel, cle)),
     // Version (profil) affichée dans l'aperçu et le PDF.
     choisirVersion: (cle) => setCv((actuel) => choisirProfil(actuel, cle)),
     // Duplique la version affichée (le double devient la version affichée) ou la supprime.

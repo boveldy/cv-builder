@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react'
 import { fr } from '../textes/fr.js'
 import { sectionMasquee } from '../cv/contenu.js'
+import { estSectionPerso } from '../cv/sectionsPerso.js'
 import { aUnRemplacement, estDansProfil, profilActif } from '../cv/profils.js'
+import AjoutSection from './AjoutSection.jsx'
 import Champ from './Champ.jsx'
 import ChampPhoto from './ChampPhoto.jsx'
 import ChoixVersion from './ChoixVersion.jsx'
@@ -8,6 +11,7 @@ import ListeDeChamps from './ListeDeChamps.jsx'
 import ListeDEntrees from './ListeDEntrees.jsx'
 import Reglages from './Reglages.jsx'
 import Repliable from './Repliable.jsx'
+import SectionPerso from './SectionPerso.jsx'
 
 /*
   Panneau de saisie, à gauche de l'aperçu.
@@ -73,7 +77,7 @@ function InfosPersonnelles({ person, design, actions, titreRemplace }) {
   )
 }
 
-function ContenuCV({ cv, actions }) {
+function ContenuCV({ cv, actions, cleOuverte, onAjoutee, onSupprimee }) {
   const { sections } = cv
   // Texte affiché sur un bloc dont la section n'est pas dans le CV (réglage `design.sections`).
   const repere = (cle) => (sectionMasquee(cv, cle) ? fr.editeur.masqueeDansCv : null)
@@ -161,11 +165,33 @@ function ContenuCV({ cv, actions }) {
           actions={actions}
         />
       </Repliable>
+      {Object.keys(sections)
+        .filter(estSectionPerso)
+        .map((cle) => (
+          <SectionPerso
+            key={cle}
+            cv={cv}
+            cle={cle}
+            selection={selectionPour(cle)}
+            ouvert={cle === cleOuverte}
+            actions={actions}
+            onSupprimee={onSupprimee}
+          />
+        ))}
+      <AjoutSection actions={actions} onAjoutee={onAjoutee} />
     </>
   )
 }
 
 function Formulaire({ cv, actions }) {
+  // Section libre qui vient d'être créée : son bloc s'ouvre et le focus va sur son titre.
+  // Après une suppression, le focus revient sur « Ajouter une section » (le bloc supprimé n'existe plus).
+  const [cleOuverte, setCleOuverte] = useState(null)
+  const [focus, setFocus] = useState(null)
+  useEffect(() => {
+    if (focus) document.getElementById(focus.cible)?.focus()
+  }, [focus])
+
   const actif = profilActif(cv)
   const titreRemplace =
     actif && aUnRemplacement(actif.profil, 'title')
@@ -181,7 +207,19 @@ function Formulaire({ cv, actions }) {
         actions={actions}
         titreRemplace={titreRemplace}
       />
-      <ContenuCV cv={cv} actions={actions} />
+      <ContenuCV
+        cv={cv}
+        actions={actions}
+        cleOuverte={cleOuverte}
+        onAjoutee={(cle) => {
+          setCleOuverte(cle)
+          setFocus({ cible: `champ-titre-${cle}` })
+        }}
+        onSupprimee={() => {
+          setCleOuverte(null)
+          setFocus({ cible: 'resume-ajout-section' })
+        }}
+      />
     </aside>
   )
 }

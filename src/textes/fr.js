@@ -135,6 +135,8 @@ export const fr = {
     skills: 'Compétences',
     languages: 'Langues',
     interests: "Centres d'intérêt",
+    // Titre d'une section créée par l'utilisateur dont il a vidé le titre.
+    sansTitre: 'Section sans titre',
   },
 
   mois: [
@@ -200,6 +202,43 @@ export const fr = {
         `La version « ${nom} » a son propre titre : modifiez-le dans « Version du CV » pour changer l'aperçu.`,
       resumeRemplace: (nom) =>
         `La version « ${nom} » a son propre résumé : modifiez-le dans « Version du CV » pour changer l'aperçu.`,
+    },
+    // Sections créées par l'utilisateur (clé `custom-…`).
+    sectionsPerso: {
+      titre: 'Ajouter une section',
+      aide: 'Créez une section à vous (Publications, Bénévolat...). Elle est ajoutée à la fin du CV ; dans « Réglages du CV », vous pouvez la masquer ou la déplacer.',
+      nomDeLaSection: 'Nom de la section',
+      type: 'Type de contenu',
+      ajouter: 'Ajouter la section',
+      types: {
+        entries: 'Entrées avec dates (comme les expériences)',
+        groups: 'Catégories avec liste (comme les compétences)',
+        levels: 'Éléments avec niveau (comme les langues)',
+        tags: 'Liste simple (comme les centres d’intérêt)',
+        text: 'Paragraphe de texte',
+      },
+      titreDeLaSection: 'Titre de la section',
+      supprimer: 'Supprimer cette section',
+      titreConfirmation: 'Supprimer la section ?',
+      confirmerSuppression: (nom) =>
+        `Supprimer la section « ${nom} » et tout son contenu ? Cette action est définitive. Pour seulement la cacher, décochez-la dans « Réglages du CV ».`,
+      texte: 'Texte',
+      ajouterElement: 'Ajouter un élément',
+      ajouterCategorie: 'Ajouter une catégorie',
+      categorie: 'Catégorie',
+      valeurs: 'Éléments (séparés par des virgules)',
+      nom: 'Nom',
+      niveau: 'Niveau',
+      valeur: 'Élément',
+      // Libellés des champs d'une entrée (même forme que `fr.editeur.entrees`).
+      entrees: {
+        ...libellesEntreeCommuns,
+        entree: 'Élément',
+        titre: 'Titre',
+        sousTitre: 'Sous-titre',
+        enCours: 'En cours',
+        technologies: 'Mots-clés (séparés par des virgules)',
+      },
     },
     // Case d'un élément : `nom` = nom de la version, `element` = nom de l'élément (lu par les lecteurs d'écran).
     dansLaVersion: (nom) => `Dans la version « ${nom} »`,
