@@ -68,6 +68,7 @@ Règles :
 - **Le contenu n'est jamais copié dans un profil.** Il reste dans `person` et `sections` ; le profil dit seulement quoi en montrer.
 - **La sélection restreint, elle ne force rien** : un élément masqué (`visible: false`) le reste, un `id` qui n'existe plus est ignoré, une section absente de `selection` garde tous ses éléments, une liste vide la vide (elle n'est alors pas imprimée).
 - **Seuls l'aperçu et le PDF appliquent le profil** (`cvDuProfil`, `src/cv/profils.js`). Le formulaire travaille toujours sur le contenu complet.
+- **Interface (14/12)** : le bloc « Version du CV » change `meta.activeProfile` ; la case « Dans la version … » d'un projet ou d'un groupe de compétences modifie `selection` du profil actif. Décocher crée la liste de tous les autres `id` de la section ; quand tous les éléments sont de nouveau cochés, la clé de la section est retirée de `selection` (retour à « tout montrer »). Les `id` disparus sont perdus à la première modification de la liste.
 - **Import** : on vérifie la forme (identifiant non vide, ni `__proto__`, `constructor` ni `prototype` ; `label` en texte ; `overrides.title` et `overrides.summary` en texte ou `null` ; `selection` = listes de textes), pas les références. Un profil actif introuvable est remplacé par le premier profil.
 
 ## `design`
