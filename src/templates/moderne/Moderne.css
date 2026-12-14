@@ -38,8 +38,11 @@
   margin: 0;
 }
 
-/* Bandeau latéral : touche les bords de la feuille, gère son propre espacement. */
+/* Bandeau latéral : touche les bords de la feuille, gère son propre espacement.
+   Placé en colonne 1 par la grille, bien qu'il soit après le contenu dans le HTML. */
 .cv-bandeau {
+  grid-column: 1;
+  grid-row: 1;
   background: var(--cv-accent);
   color: var(--cv-on-accent);
   padding: 14mm 8mm;
@@ -81,8 +84,10 @@
   object-fit: cover;
 }
 
-/* Colonne principale */
+/* Colonne principale : colonne 2 de la grille (première dans le HTML). */
 .cv-contenu {
+  grid-column: 2;
+  grid-row: 1;
   padding: 14mm 12mm 14mm 10mm;
 }
 

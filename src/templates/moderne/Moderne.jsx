@@ -122,6 +122,17 @@ function Moderne({ cv }) {
         '--cv-font': pilePolice(design.font),
       }}
     >
+      {/* Ordre dans le HTML = ordre de lecture du PDF (nom, contenu, puis
+          bandeau). La grille CSS garde le bandeau visuellement à gauche. */}
+      <main className="cv-contenu">
+        <h1>{person.name}</h1>
+        {person.title && <p className="cv-titre">{person.title}</p>}
+
+        {principales.map(({ cle, section }) => (
+          <SectionPrincipale key={cle} cle={cle} section={section} />
+        ))}
+      </main>
+
       <aside className="cv-bandeau">
         {avecPhoto && <img className="cv-photo" src={person.photo} alt="" />}
 
@@ -131,15 +142,6 @@ function Moderne({ cv }) {
           <SectionBandeau key={cle} cle={cle} section={section} />
         ))}
       </aside>
-
-      <main className="cv-contenu">
-        <h1>{person.name}</h1>
-        {person.title && <p className="cv-titre">{person.title}</p>}
-
-        {principales.map(({ cle, section }) => (
-          <SectionPrincipale key={cle} cle={cle} section={section} />
-        ))}
-      </main>
     </article>
   )
 }
