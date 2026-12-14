@@ -27,7 +27,9 @@ import {
 import Formulaire from './editeur/Formulaire.jsx'
 import AlertePage from './editeur/AlertePage.jsx'
 import PanneauExport from './editeur/PanneauExport.jsx'
+import { useDepassement } from './editeur/useDepassement.js'
 import { useEchelleApercu } from './editeur/useEchelleApercu.js'
+import { useEcranEtroit } from './editeur/useEcranEtroit.js'
 import { useSauvegardeAuto } from './editeur/useSauvegardeAuto.js'
 import GardeErreur from './GardeErreur.jsx'
 import Message from './Message.jsx'
@@ -67,6 +69,11 @@ function EcranEditeur({ cvDepart, onAccueil }) {
   const etatSauvegarde = useSauvegardeAuto(cv)
   // La feuille A4 est réduite à l'écran quand la zone d'aperçu est trop étroite.
   const [zoneApercu, echelle] = useEchelleApercu()
+  // Petit écran : onglets Formulaire / Aperçu, et export en fenêtre modale.
+  const etroit = useEcranEtroit()
+  const [vue, setVue] = useState('formulaire')
+  // L'alerte d'une page est dans l'aperçu : sur l'onglet Formulaire, on la signale sur l'onglet Aperçu.
+  const depasse = useDepassement(cv)
   // { type: 'succes' | 'erreur', lignes: [...] } ou null
   const [message, setMessage] = useState(null)
   const [exportOuvert, setExportOuvert] = useState(false)
@@ -83,6 +90,12 @@ function EcranEditeur({ cvDepart, onAccueil }) {
   function retourAccueil() {
     if (cv !== cvDepart) enregistrerCv(cv)
     onAccueil()
+  }
+
+  // Changer d'onglet ouvre l'autre vue en haut de page, pas à l'endroit où on défilait.
+  function choisirVue(nouvelle) {
+    setVue(nouvelle)
+    window.scrollTo(0, 0)
   }
 
   // À la fermeture du panneau, le focus revient sur le bouton qui l'a ouvert.
@@ -210,7 +223,32 @@ function EcranEditeur({ cvDepart, onAccueil }) {
 
       {message && <Message message={message} onFermer={() => setMessage(null)} />}
 
-      <div className={`editeur${exportOuvert ? ' editeur-avec-export' : ''}`}>
+      {/* Visible seulement sur petit écran (CSS) : deux boutons, un seul état `vue`. */}
+      <div
+        role="group"
+        aria-label={fr.editeur.vues.groupe}
+        className="onglets-vue no-print"
+      >
+        <button
+          type="button"
+          aria-pressed={vue === 'formulaire'}
+          onClick={() => choisirVue('formulaire')}
+        >
+          {fr.editeur.vues.formulaire}
+        </button>
+        <button
+          type="button"
+          aria-pressed={vue === 'apercu'}
+          onClick={() => choisirVue('apercu')}
+        >
+          {fr.editeur.vues.apercu}
+          {depasse && <span className="repere">{fr.editeur.vues.apercuDepasse}</span>}
+        </button>
+      </div>
+
+      <div
+        className={`editeur editeur-vue-${vue}${exportOuvert ? ' editeur-avec-export' : ''}`}
+      >
         <GardeErreur surveille={cv}>
           <Formulaire cv={cv} actions={actions} />
         </GardeErreur>
@@ -239,6 +277,7 @@ function EcranEditeur({ cvDepart, onAccueil }) {
           onExporterJson={exporter}
           onImporter={() => champFichier.current.click()}
           onFermer={fermerExport}
+          modale={etroit}
         />
       )}
     </div>

@@ -614,13 +614,18 @@
   right: 0;
   bottom: 0;
   z-index: 10;
-  display: flex;
   flex-direction: column;
   width: min(380px, 100%);
   background: var(--surface);
   border-left: 1px solid var(--border);
   box-shadow: var(--shadow);
   animation: export-glisse 0.2s ease-out;
+}
+
+/* `display: flex` seulement quand le panneau est visible (un dialogue fermé doit rester caché). */
+aside.panneau-export,
+dialog.panneau-export[open] {
+  display: flex;
 }
 
 @keyframes export-glisse {
@@ -767,4 +772,140 @@
 
 .textes-propres .case-a-cocher {
   margin-top: var(--s2);
+}
+
+/*
+  Petit écran (téléphone, fenêtre étroite). `screen` : rien de tout cela ne vaut pour
+  l'impression, où la page fait aussi moins de 900 px de large. Le seuil (900 px) est le
+  même que dans `useEcranEtroit.js`.
+*/
+.onglets-vue {
+  display: none;
+}
+
+@media screen and (max-width: 900px) {
+  .barre {
+    flex-wrap: wrap;
+    gap: var(--s2);
+    padding: var(--s2) var(--s3);
+  }
+
+  .message {
+    margin: var(--s3) var(--s3) 0;
+  }
+
+  .panneau {
+    padding: var(--s4) var(--s3);
+  }
+
+  .zone-apercu {
+    padding: var(--s3);
+  }
+
+  /* Deux onglets, collés en haut de l'écran quand on défile le formulaire. */
+  .onglets-vue {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .onglets-vue button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s2);
+    min-height: 44px;
+    padding: 0 var(--s3);
+    font: inherit;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+  }
+
+  .onglets-vue button[aria-pressed='true'] {
+    font-weight: 700;
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  .onglets-vue button:focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* Une seule vue à la fois. */
+  .editeur {
+    position: relative;
+  }
+
+  .editeur-vue-apercu .panneau {
+    display: none;
+  }
+
+  /*
+    L'aperçu masqué n'est pas retiré de la page (pas de display: none) : sa feuille
+    garde sa hauteur, donc la mesure « le CV dépasse une page » reste juste. Il est sorti
+    du flux, invisible, et ne reçoit ni clic ni focus (visibility: hidden).
+  */
+  .editeur-vue-formulaire .zone-apercu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Fenêtre modale d'export (petit écran) : feuille posée en bas de l'écran, fond grisé. */
+dialog.panneau-export-modale {
+  inset: auto 0 0;
+  width: min(480px, 100%);
+  max-width: none;
+  height: auto;
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: 0 auto;
+  padding: 0;
+  color: var(--text);
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  animation: export-monte 0.2s ease-out;
+}
+
+dialog.panneau-export-modale::backdrop {
+  background: var(--overlay);
+}
+
+dialog.panneau-export-modale .export-volet {
+  min-height: 0;
+}
+
+@keyframes export-monte {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.panneau-export-modale {
+    animation: none;
+  }
+}
+
+/* Fenêtre modale ouverte : la page derrière ne défile plus. */
+@media screen {
+  html.page-modale {
+    overflow: hidden;
+  }
 }

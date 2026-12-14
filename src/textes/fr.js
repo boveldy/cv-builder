@@ -177,6 +177,13 @@ export const fr = {
   // Panneau de l'éditeur (formulaire à gauche de l'aperçu).
   editeur: {
     titrePanneau: 'Mon CV',
+    // Petit écran : deux onglets pour passer du formulaire à l'aperçu.
+    vues: {
+      groupe: 'Affichage',
+      formulaire: 'Formulaire',
+      apercu: 'Aperçu',
+      apercuDepasse: 'Dépasse 1 page',
+    },
     masqueeDansCv: 'Masquée dans le CV',
     // Choix de la version (profil) affichée dans l'aperçu et le PDF.
     version: {
