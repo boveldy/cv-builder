@@ -2,10 +2,13 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { sectionsAffichees } from './contenu.js'
 import {
+  aUnRemplacement,
   basculerDansProfil,
+  basculerRemplacement,
   choisirProfil,
   cleLibre,
   cvDuProfil,
+  definirRemplacement,
   dupliquerProfil,
   estDansProfil,
   profilActif,
@@ -284,6 +287,54 @@ test('supprimerProfil : jamais le dernier profil, ni un profil inconnu', () => {
   assert.equal(supprimerProfil(seul, 'principal'), seul)
   assert.equal(supprimerProfil(cv, 'disparu'), cv)
   assert.equal(supprimerProfil(cv, 'constructor'), cv)
+})
+
+test('aUnRemplacement : vrai seulement pour un texte, faux pour null ou absent', () => {
+  const cv = cvDeTest()
+  assert.equal(aUnRemplacement(cv.profiles.principal, 'title'), false)
+  assert.equal(aUnRemplacement(cv.profiles.data, 'title'), true)
+  assert.equal(aUnRemplacement({ label: 'x' }, 'summary'), false)
+  assert.equal(aUnRemplacement(undefined, 'summary'), false)
+})
+
+test('definirRemplacement : change le titre du profil, jamais le contenu du CV', () => {
+  const cv = cvDeTest()
+  const copie = structuredClone(cv)
+  const suite = definirRemplacement(cv, 'principal', 'title', 'Autre titre')
+  assert.equal(suite.profiles.principal.overrides.title, 'Autre titre')
+  assert.equal(suite.profiles.principal.overrides.summary, null)
+  assert.equal(suite.person.title, 'Titre de base')
+  assert.deepEqual(cv, copie)
+  suite.meta.activeProfile = 'principal'
+  assert.equal(cvDuProfil(suite).person.title, 'Autre titre')
+})
+
+test('definirRemplacement : repart de zéro si le profil n\'a pas d\'overrides', () => {
+  const cv = cvDeTest()
+  delete cv.profiles.principal.overrides
+  const suite = definirRemplacement(cv, 'principal', 'summary', 'Résumé propre')
+  assert.deepEqual(suite.profiles.principal.overrides, { title: null, summary: 'Résumé propre' })
+})
+
+test('definirRemplacement : null rend le texte du CV ; entrées invalides sans effet', () => {
+  const cv = cvDeTest()
+  assert.equal(definirRemplacement(cv, 'data', 'title', null).profiles.data.overrides.title, null)
+  assert.equal(definirRemplacement(cv, 'disparu', 'title', 'x'), cv)
+  assert.equal(definirRemplacement(cv, 'constructor', 'title', 'x'), cv)
+  assert.equal(definirRemplacement(cv, 'data', 'name', 'x'), cv)
+  assert.equal(definirRemplacement(cv, 'data', 'title', 42), cv)
+})
+
+test('basculerRemplacement : cocher part du texte du CV, décocher y revient', () => {
+  const cv = cvDeTest()
+  const coche = basculerRemplacement(cv, 'principal', 'title')
+  assert.equal(coche.profiles.principal.overrides.title, 'Titre de base')
+  const resume = basculerRemplacement(coche, 'principal', 'summary')
+  assert.equal(resume.profiles.principal.overrides.summary, 'Résumé de base')
+  const decoche = basculerRemplacement(resume, 'principal', 'title')
+  assert.equal(decoche.profiles.principal.overrides.title, null)
+  assert.equal(decoche.profiles.principal.overrides.summary, 'Résumé de base')
+  assert.equal(basculerRemplacement(cv, 'disparu', 'title'), cv)
 })
 
 test('une section de type texte ou une clé inconnue dans la sélection ne plante pas', () => {

@@ -187,6 +187,19 @@ export const fr = {
       confirmerSuppression: (nom) =>
         `Supprimer la version « ${nom} » ? Son choix de projets et de compétences sera perdu. Le contenu de votre CV et les autres versions ne changent pas.`,
       aide: "Une version montre une partie de votre contenu. Dans « Projets » et « Compétences », décochez un élément pour le retirer de cette version : il n'est pas effacé. Pour créer une autre version, dupliquez celle-ci puis renommez-la.",
+      // Titre et résumé propres à une version (`overrides`).
+      textesPropres: 'Titre et résumé de cette version',
+      titrePropre: 'Titre propre à cette version',
+      titreDeLaVersion: 'Titre de cette version',
+      resumePropre: 'Résumé propre à cette version',
+      resumeDeLaVersion: 'Résumé de cette version',
+      propreAide:
+        'Décoché, le CV utilise le titre et le résumé de votre contenu. Coché, cette version a les siens : le texte du CV, lui, ne change pas.',
+      // Affiché sous « Titre » et « Résumé » du formulaire quand la version affichée a son propre texte.
+      titreRemplace: (nom) =>
+        `La version « ${nom} » a son propre titre : modifiez-le dans « Version du CV » pour changer l'aperçu.`,
+      resumeRemplace: (nom) =>
+        `La version « ${nom} » a son propre résumé : modifiez-le dans « Version du CV » pour changer l'aperçu.`,
     },
     // Case d'un élément : `nom` = nom de la version, `element` = nom de l'élément (lu par les lecteurs d'écran).
     dansLaVersion: (nom) => `Dans la version « ${nom} »`,

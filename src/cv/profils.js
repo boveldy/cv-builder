@@ -69,6 +69,43 @@ export function choisirProfil(cv, cle) {
   return { ...cv, meta: { ...cv.meta, activeProfile: cle } }
 }
 
+// Remplacements propres à une version : `title` (titre du CV) et `summary` (résumé).
+const CHAMPS_REMPLACABLES = ['title', 'summary']
+
+// Ce profil a-t-il son propre titre ou résumé ? (`null` ou absent = il utilise celui du CV.)
+export function aUnRemplacement(profil, champ) {
+  return typeof profil?.overrides?.[champ] === 'string'
+}
+
+// Le texte que le CV complet donne pour ce champ : la valeur de départ d'un remplacement.
+export function texteDeBase(cv, champ) {
+  const texte = champ === 'title' ? cv.person?.title : cv.sections?.summary?.content
+  return typeof texte === 'string' ? texte : ''
+}
+
+// Une copie du CV où le profil `cleProfil` a pour `champ` (`title` ou `summary`) le texte `valeur`,
+// ou, avec `null`, de nouveau celui du CV. Le contenu du CV n'est jamais touché. Un profil inconnu
+// ou un autre champ ne change rien.
+export function definirRemplacement(cv, cleProfil, champ, valeur) {
+  const profils = cv.profiles ?? {}
+  if (!Object.hasOwn(profils, cleProfil)) return cv
+  if (!CHAMPS_REMPLACABLES.includes(champ)) return cv
+  if (valeur !== null && typeof valeur !== 'string') return cv
+
+  const profil = profils[cleProfil]
+  const overrides = { title: null, summary: null, ...profil.overrides, [champ]: valeur }
+  return { ...cv, profiles: { ...profils, [cleProfil]: { ...profil, overrides } } }
+}
+
+// Coche ou décoche « propre à cette version » : cocher part du texte actuel du CV (rien ne change
+// à l'écran), décocher revient au texte du CV. Le texte propre écrit avant est alors oublié.
+export function basculerRemplacement(cv, cleProfil, champ) {
+  const profil = Object.hasOwn(cv.profiles ?? {}, cleProfil) ? cv.profiles[cleProfil] : null
+  if (!profil) return cv
+  const valeur = aUnRemplacement(profil, champ) ? null : texteDeBase(cv, champ)
+  return definirRemplacement(cv, cleProfil, champ, valeur)
+}
+
 const CLES_INTERDITES = ['__proto__', 'constructor', 'prototype']
 
 // Une clé pour un nouveau profil, tirée de son nom (« Stage data » -> « stage-data ») : sans accent,

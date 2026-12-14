@@ -1,6 +1,6 @@
 import { fr } from '../textes/fr.js'
 import { sectionMasquee } from '../cv/contenu.js'
-import { estDansProfil, profilActif } from '../cv/profils.js'
+import { aUnRemplacement, estDansProfil, profilActif } from '../cv/profils.js'
 import Champ from './Champ.jsx'
 import ChampPhoto from './ChampPhoto.jsx'
 import ChoixVersion from './ChoixVersion.jsx'
@@ -18,7 +18,7 @@ import Repliable from './Repliable.jsx'
   toujours le même objet, et l'édition directe pourra s'y brancher plus tard.
 */
 
-function InfosPersonnelles({ person, design, actions }) {
+function InfosPersonnelles({ person, design, actions, titreRemplace }) {
   const champ = (cle, libelle, type) => (
     <Champ
       id={`champ-${cle}`}
@@ -33,6 +33,7 @@ function InfosPersonnelles({ person, design, actions }) {
     <Repliable titre={fr.editeur.infosPersonnelles} ouvert>
       {champ('name', fr.editeur.nom)}
       {champ('title', fr.editeur.titre)}
+      {titreRemplace && <p className="reglage-aide">{titreRemplace}</p>}
       {champ('email', fr.editeur.email, 'email')}
       {champ('phone', fr.editeur.telephone, 'tel')}
       {champ('location', fr.editeur.lieu)}
@@ -78,6 +79,8 @@ function ContenuCV({ cv, actions }) {
   const repere = (cle) => (sectionMasquee(cv, cle) ? fr.editeur.masqueeDansCv : null)
   // Cases « Dans la version … » des projets et des compétences : elles lisent et changent le profil actif.
   const actif = profilActif(cv)
+  const nomVersion = actif ? actif.profil.label || fr.profils.sansNom : ''
+  const resumeRemplace = actif && aUnRemplacement(actif.profil, 'summary')
   const selectionPour = (cle) =>
     actif
       ? {
@@ -97,6 +100,9 @@ function ContenuCV({ cv, actions }) {
           multiline
           onChange={(valeur) => actions.changer(['sections', 'summary', 'content'], valeur)}
         />
+        {resumeRemplace && (
+          <p className="reglage-aide">{fr.editeur.version.resumeRemplace(nomVersion)}</p>
+        )}
       </Repliable>
 
       {[
@@ -160,11 +166,21 @@ function ContenuCV({ cv, actions }) {
 }
 
 function Formulaire({ cv, actions }) {
+  const actif = profilActif(cv)
+  const titreRemplace =
+    actif && aUnRemplacement(actif.profil, 'title')
+      ? fr.editeur.version.titreRemplace(actif.profil.label || fr.profils.sansNom)
+      : null
   return (
     <aside className="panneau no-print" aria-label={fr.editeur.titrePanneau}>
       <ChoixVersion cv={cv} actions={actions} />
       <Reglages cv={cv} actions={actions} />
-      <InfosPersonnelles person={cv.person} design={cv.design} actions={actions} />
+      <InfosPersonnelles
+        person={cv.person}
+        design={cv.design}
+        actions={actions}
+        titreRemplace={titreRemplace}
+      />
       <ContenuCV cv={cv} actions={actions} />
     </aside>
   )

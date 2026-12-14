@@ -719,3 +719,20 @@
 .export-rappel {
   font-weight: 600;
 }
+
+/* Titre et résumé propres à une version (bloc « Version du CV »). */
+.textes-propres {
+  margin: var(--s3) 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.textes-propres legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.textes-propres .case-a-cocher {
+  margin-top: var(--s2);
+}

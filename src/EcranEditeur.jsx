@@ -11,8 +11,10 @@ import { ajouter, modifier, retirer } from './cv/modifier.js'
 import { enregistrerCv } from './cv/stockage.js'
 import {
   basculerDansProfil,
+  basculerRemplacement,
   choisirProfil,
   cvDuProfil,
+  definirRemplacement,
   dupliquerProfil,
   profilActif,
   supprimerProfil,
@@ -110,6 +112,17 @@ function EcranEditeur({ cvDepart, onAccueil }) {
       setCv((actuel) => {
         const actif = profilActif(actuel)
         return actif ? supprimerProfil(actuel, actif.cle) : actuel
+      }),
+    // Titre ou résumé propre à la version affichée : l'activer ou le désactiver, puis en changer le texte.
+    basculerRemplacement: (champ) =>
+      setCv((actuel) => {
+        const actif = profilActif(actuel)
+        return actif ? basculerRemplacement(actuel, actif.cle, champ) : actuel
+      }),
+    changerRemplacement: (champ, valeur) =>
+      setCv((actuel) => {
+        const actif = profilActif(actuel)
+        return actif ? definirRemplacement(actuel, actif.cle, champ, valeur) : actuel
       }),
     // Coche ou décoche un élément (projet, groupe de compétences) pour la version affichée.
     basculerElement: (cleSection, id) =>

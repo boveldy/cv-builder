@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { profilActif } from '../cv/profils.js'
+import { aUnRemplacement, profilActif } from '../cv/profils.js'
 import { fr } from '../textes/fr.js'
 import Champ from './Champ.jsx'
 import DialogueConfirmation from './DialogueConfirmation.jsx'
@@ -18,6 +18,32 @@ import Repliable from './Repliable.jsx'
 
 const ID_LISTE = 'champ-version'
 const ID_NOM = 'champ-nom-version'
+
+// Un titre ou un résumé propre à la version : une case pour l'activer, et le champ une fois cochée.
+function TextePropre({ id, champ, libelleCase, libelleChamp, profil, actions, multiline = false }) {
+  const propre = aUnRemplacement(profil, champ)
+  return (
+    <>
+      <label className="case-a-cocher">
+        <input
+          type="checkbox"
+          checked={propre}
+          onChange={() => actions.basculerRemplacement(champ)}
+        />
+        {libelleCase}
+      </label>
+      {propre && (
+        <Champ
+          id={id}
+          libelle={libelleChamp}
+          valeur={profil.overrides[champ]}
+          multiline={multiline}
+          onChange={(texte) => actions.changerRemplacement(champ, texte)}
+        />
+      )}
+    </>
+  )
+}
 
 function ChoixVersion({ cv, actions }) {
   const textes = fr.editeur.version
@@ -76,6 +102,27 @@ function ChoixVersion({ cv, actions }) {
             valeur={actif.profil.label}
             onChange={(nom) => actions.changer(['profiles', actif.cle, 'label'], nom)}
           />
+          <fieldset className="textes-propres">
+            <legend>{textes.textesPropres}</legend>
+            <p className="reglage-aide">{textes.propreAide}</p>
+            <TextePropre
+              id="champ-titre-version"
+              champ="title"
+              libelleCase={textes.titrePropre}
+              libelleChamp={textes.titreDeLaVersion}
+              profil={actif.profil}
+              actions={actions}
+            />
+            <TextePropre
+              id="champ-resume-version"
+              champ="summary"
+              libelleCase={textes.resumePropre}
+              libelleChamp={textes.resumeDeLaVersion}
+              profil={actif.profil}
+              actions={actions}
+              multiline
+            />
+          </fieldset>
           <div className="version-actions">
             <button type="button" className="bouton-secondaire" onClick={dupliquer}>
               {textes.dupliquer}
