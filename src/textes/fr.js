@@ -24,6 +24,8 @@ export const fr = {
   profils: {
     principal: 'Principal',
     sansNom: 'Sans nom',
+    // Nom proposé à une version dupliquée ; la personne le change ensuite.
+    copie: (nom) => `${nom} (copie)`,
   },
 
   // Barre du haut et messages de l'application.
@@ -178,7 +180,13 @@ export const fr = {
     version: {
       titre: 'Version du CV',
       libelle: 'Version affichée',
-      aide: "Une version montre une partie de votre contenu. Dans « Projets » et « Compétences », décochez un élément pour le retirer de cette version : il n'est pas effacé.",
+      nom: 'Nom de la version',
+      dupliquer: 'Dupliquer cette version',
+      supprimer: 'Supprimer cette version',
+      derniereVersion: 'Il faut garder au moins une version : celle-ci ne peut pas être supprimée.',
+      confirmerSuppression: (nom) =>
+        `Supprimer la version « ${nom} » ? Son choix de projets et de compétences sera perdu. Le contenu de votre CV et les autres versions ne changent pas.`,
+      aide: "Une version montre une partie de votre contenu. Dans « Projets » et « Compétences », décochez un élément pour le retirer de cette version : il n'est pas effacé. Pour créer une autre version, dupliquez celle-ci puis renommez-la.",
     },
     // Case d'un élément : `nom` = nom de la version, `element` = nom de l'élément (lu par les lecteurs d'écran).
     dansLaVersion: (nom) => `Dans la version « ${nom} »`,

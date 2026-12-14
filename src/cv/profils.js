@@ -69,6 +69,65 @@ export function choisirProfil(cv, cle) {
   return { ...cv, meta: { ...cv.meta, activeProfile: cle } }
 }
 
+const CLES_INTERDITES = ['__proto__', 'constructor', 'prototype']
+
+// Une clé pour un nouveau profil, tirée de son nom (« Stage data » -> « stage-data ») : sans accent,
+// en minuscules, jamais déjà prise (« stage-data-2 »...) et jamais dangereuse (« constructor »).
+// Une clé faite de chiffres seuls est préfixée : JavaScript rangerait ces clés-là en premier.
+export function cleLibre(profils, nom) {
+  let base = nom
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40)
+    .replace(/-+$/, '')
+  if (base === '') base = 'version'
+  if (/^\d+$/.test(base)) base = `version-${base}`
+
+  let cle = base
+  for (
+    let numero = 2;
+    CLES_INTERDITES.includes(cle) || Object.hasOwn(profils, cle);
+    numero += 1
+  ) {
+    cle = `${base}-${numero}`
+  }
+  return cle
+}
+
+// Une copie du CV où le profil `cle` est dupliqué sous le nom `label`, à la fin de la liste.
+// Le double devient le profil actif. Son titre, son résumé et sa sélection sont copiés, pas partagés :
+// les modifier ne touche pas l'original. Un profil inconnu ne change rien.
+export function dupliquerProfil(cv, cle, label) {
+  const profils = cv.profiles ?? {}
+  if (!Object.hasOwn(profils, cle)) return cv
+  const nouvelle = cleLibre(profils, label)
+  return {
+    ...cv,
+    meta: { ...cv.meta, activeProfile: nouvelle },
+    profiles: { ...profils, [nouvelle]: { ...structuredClone(profils[cle]), label } },
+  }
+}
+
+// Une copie du CV sans le profil `cle`. On garde toujours au moins un profil : s'il n'y en a qu'un,
+// ou si la clé est inconnue, rien ne change. Si le profil supprimé était actif, c'est son voisin
+// (le précédent, sinon le suivant) qui le devient. Le contenu du CV n'est jamais touché.
+export function supprimerProfil(cv, cle) {
+  const profils = cv.profiles ?? {}
+  const cles = Object.keys(profils)
+  if (!Object.hasOwn(profils, cle) || cles.length <= 1) return cv
+
+  const reste = Object.fromEntries(
+    Object.entries(profils).filter(([autre]) => autre !== cle),
+  )
+  const rang = cles.indexOf(cle)
+  const voisin = cles[rang > 0 ? rang - 1 : 1]
+  const actif = cv.meta?.activeProfile === cle ? voisin : cv.meta?.activeProfile
+  return { ...cv, meta: { ...cv.meta, activeProfile: actif }, profiles: reste }
+}
+
 // Le CV tel que le profil actif veut le montrer. C'est lui que reçoivent les modèles ;
 // le formulaire, lui, travaille toujours sur le CV complet.
 export function cvDuProfil(cv) {

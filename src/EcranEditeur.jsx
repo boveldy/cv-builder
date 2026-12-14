@@ -13,7 +13,9 @@ import {
   basculerDansProfil,
   choisirProfil,
   cvDuProfil,
+  dupliquerProfil,
   profilActif,
+  supprimerProfil,
 } from './cv/profils.js'
 import Formulaire from './editeur/Formulaire.jsx'
 import AlertePage from './editeur/AlertePage.jsx'
@@ -92,6 +94,23 @@ function EcranEditeur({ cvDepart, onAccueil }) {
     retirer: (chemin, id) => setCv((actuel) => retirer(actuel, chemin, id)),
     // Version (profil) affichée dans l'aperçu et le PDF.
     choisirVersion: (cle) => setCv((actuel) => choisirProfil(actuel, cle)),
+    // Duplique la version affichée (le double devient la version affichée) ou la supprime.
+    dupliquerVersion: () =>
+      setCv((actuel) => {
+        const actif = profilActif(actuel)
+        return actif
+          ? dupliquerProfil(
+              actuel,
+              actif.cle,
+              fr.profils.copie(actif.profil.label || fr.profils.sansNom),
+            )
+          : actuel
+      }),
+    supprimerVersion: () =>
+      setCv((actuel) => {
+        const actif = profilActif(actuel)
+        return actif ? supprimerProfil(actuel, actif.cle) : actuel
+      }),
     // Coche ou décoche un élément (projet, groupe de compétences) pour la version affichée.
     basculerElement: (cleSection, id) =>
       setCv((actuel) => {

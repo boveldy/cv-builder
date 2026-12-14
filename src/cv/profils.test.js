@@ -4,9 +4,12 @@ import { sectionsAffichees } from './contenu.js'
 import {
   basculerDansProfil,
   choisirProfil,
+  cleLibre,
   cvDuProfil,
+  dupliquerProfil,
   estDansProfil,
   profilActif,
+  supprimerProfil,
 } from './profils.js'
 
 // Un CV court avec deux profils : « tout » (Principal) et « data » (sélection et titre propres).
@@ -207,6 +210,80 @@ test('choisirProfil change le profil actif, une clé inconnue ou dangereuse ne c
   assert.equal(cv.meta.activeProfile, 'principal')
   assert.equal(choisirProfil(cv, 'disparu'), cv)
   assert.equal(choisirProfil(cv, 'constructor'), cv)
+})
+
+test('cleLibre : minuscules, sans accent, tirets, et une clé jamais déjà prise', () => {
+  assert.equal(cleLibre({}, 'Stage Data'), 'stage-data')
+  assert.equal(cleLibre({}, ' Développeur, été ! '), 'developpeur-ete')
+  assert.equal(cleLibre({ principal: {} }, 'Principal'), 'principal-2')
+  assert.equal(cleLibre({ principal: {}, 'principal-2': {} }, 'Principal'), 'principal-3')
+})
+
+test('cleLibre : nom vide, chiffres seuls ou clé dangereuse', () => {
+  assert.equal(cleLibre({}, ''), 'version')
+  assert.equal(cleLibre({}, '!!!'), 'version')
+  assert.equal(cleLibre({}, '2024'), 'version-2024')
+  assert.equal(cleLibre({}, 'constructor'), 'constructor-2')
+  assert.equal(cleLibre({}, '__proto__'), 'proto')
+  assert.equal(cleLibre({}, 'x'.repeat(80)).length, 40)
+})
+
+test('dupliquerProfil : le double est copié, ajouté à la fin et devient actif', () => {
+  const cv = cvDeTest()
+  const suite = dupliquerProfil(cv, 'data', 'Data (copie)')
+  assert.deepEqual(Object.keys(suite.profiles), ['principal', 'data', 'data-copie'])
+  assert.equal(suite.meta.activeProfile, 'data-copie')
+  assert.equal(suite.profiles['data-copie'].label, 'Data (copie)')
+  assert.deepEqual(suite.profiles['data-copie'].overrides, cv.profiles.data.overrides)
+  assert.deepEqual(suite.profiles['data-copie'].selection, cv.profiles.data.selection)
+})
+
+test('dupliquerProfil : le double ne partage rien avec l\'original', () => {
+  const cv = cvDeTest()
+  const avant = structuredClone(cv)
+  const suite = dupliquerProfil(cv, 'data', 'Autre')
+  assert.deepEqual(cv, avant)
+  assert.notEqual(suite.profiles.autre.selection, cv.profiles.data.selection)
+  assert.notEqual(suite.profiles.autre.selection.projects, cv.profiles.data.selection.projects)
+  const modifie = basculerDansProfil(suite, 'autre', 'projects', 'p1')
+  assert.deepEqual(modifie.profiles.data.selection, cv.profiles.data.selection)
+})
+
+test('dupliquerProfil : un profil inconnu ou dangereux ne change rien', () => {
+  const cv = cvDeTest()
+  assert.equal(dupliquerProfil(cv, 'disparu', 'X'), cv)
+  assert.equal(dupliquerProfil(cv, 'constructor', 'X'), cv)
+})
+
+test('supprimerProfil : retire le profil, le contenu du CV ne change pas', () => {
+  const cv = cvDeTest()
+  const avant = structuredClone(cv)
+  const suite = supprimerProfil(cv, 'data')
+  assert.deepEqual(Object.keys(suite.profiles), ['principal'])
+  assert.equal(suite.sections, cv.sections)
+  assert.deepEqual(cv, avant)
+})
+
+test('supprimerProfil : le profil actif supprimé laisse la place à son voisin', () => {
+  const cv = cvDeTest()
+  cv.meta.activeProfile = 'data'
+  assert.equal(supprimerProfil(cv, 'data').meta.activeProfile, 'principal')
+  cv.meta.activeProfile = 'principal'
+  assert.equal(supprimerProfil(cv, 'principal').meta.activeProfile, 'data')
+})
+
+test('supprimerProfil : supprimer un autre profil garde le profil actif', () => {
+  const cv = cvDeTest()
+  cv.meta.activeProfile = 'principal'
+  assert.equal(supprimerProfil(cv, 'data').meta.activeProfile, 'principal')
+})
+
+test('supprimerProfil : jamais le dernier profil, ni un profil inconnu', () => {
+  const cv = cvDeTest()
+  const seul = supprimerProfil(cv, 'data')
+  assert.equal(supprimerProfil(seul, 'principal'), seul)
+  assert.equal(supprimerProfil(cv, 'disparu'), cv)
+  assert.equal(supprimerProfil(cv, 'constructor'), cv)
 })
 
 test('une section de type texte ou une clé inconnue dans la sélection ne plante pas', () => {

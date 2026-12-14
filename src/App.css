@@ -260,6 +260,19 @@
 .puce-edition { display: flex; align-items: flex-start; gap: var(--s2); }
 .puce-edition .champ { flex: 1; }
 
+/* Dupliquer et supprimer la version affichée. */
+.version-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+
+.bouton-supprimer:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
 /* Case « Dans la version … » en tête d'un projet ou d'un groupe de compétences. */
 .case-version {
   min-height: 44px;
