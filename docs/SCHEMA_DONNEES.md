@@ -1,6 +1,6 @@
 # Schéma de données
 
-Version du schéma : 1 · 12 décembre 2026 · statut : **validé le 12/12/2026**
+Version du schéma : 2 · 14 décembre 2026 · statut : version 1 validée le 12/12/2026, version 2 (profils) faite le 14/12/2026
 
 Exemple complet : `exemples/cv-exemple.json` (données fictives).
 
@@ -21,7 +21,7 @@ Exemple complet : `exemples/cv-exemple.json` (données fictives).
 | Clé | Rôle |
 |---|---|
 | `version` | numéro du schéma, pour migrer les anciens fichiers |
-| `meta` | informations générales (langue du CV) |
+| `meta` | informations générales : langue du CV, profil actif (`meta.activeProfile`, la clé d'un profil de `profiles`) |
 | `person` | identité et contact |
 | `sections` | tout le contenu, rangé par clé de section |
 | `profiles` | versions du CV pour différentes offres |
@@ -53,13 +53,22 @@ Une section libre est une clé `custom-…` avec l'un des cinq types et un `titl
 
 ## `profiles`
 
+Plusieurs versions d'un même CV, pour différentes offres. **Il y en a toujours au moins une** : le profil actif (`meta.activeProfile`) dit laquelle est affichée. Un CV qui n'en a aucune reçoit un profil « Principal », qui ne retire rien.
+
 ```
-"<nom>": {
+"<identifiant>": {
   "label": "...",
   "overrides": { "title": "...", "summary": null },   // remplace le titre ou le résumé, null = inchangé
   "selection": { "<clé de section>": ["id1", "id2"] } // ids affichés, une section absente affiche tout ce qui est visible
 }
 ```
+
+Règles :
+
+- **Le contenu n'est jamais copié dans un profil.** Il reste dans `person` et `sections` ; le profil dit seulement quoi en montrer.
+- **La sélection restreint, elle ne force rien** : un élément masqué (`visible: false`) le reste, un `id` qui n'existe plus est ignoré, une section absente de `selection` garde tous ses éléments, une liste vide la vide (elle n'est alors pas imprimée).
+- **Seuls l'aperçu et le PDF appliquent le profil** (`cvDuProfil`, `src/cv/profils.js`). Le formulaire travaille toujours sur le contenu complet.
+- **Import** : on vérifie la forme (identifiant non vide, ni `__proto__`, `constructor` ni `prototype` ; `label` en texte ; `overrides.title` et `overrides.summary` en texte ou `null` ; `selection` = listes de textes), pas les références. Un profil actif introuvable est remplacé par le premier profil.
 
 ## `design`
 
@@ -77,6 +86,13 @@ Chaque modèle fournit un **manifeste** : ce qu'il sait afficher et ses options.
 - L'éditeur utilise le manifeste pour signaler « ce modèle n'affiche pas cette section ».
 
 ## Évolution du schéma
+
+Historique des versions :
+
+- **1** (12/12/2026) : première version.
+- **2** (14/12/2026) : un CV a toujours un profil actif. Migration 1 → 2 : un profil « Principal » (clé `principal`, ou `principal-2`... si elle est prise) est ajouté en tête des profils existants, qui sont gardés tels quels, et devient `meta.activeProfile` : le CV s'affiche exactement comme avant. Le fichier d'exemple `exemples/cv-exemple.json` est encore en version 1 : il est migré à chaque lecture.
+
+Règles :
 
 - **Ajouter un champ facultatif** avec une valeur par défaut : pas de changement de `version`, les anciens fichiers restent valides.
 - **Changer ou supprimer un champ** : on augmente `version` et on écrit une migration qui convertit les anciens fichiers.

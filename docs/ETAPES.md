@@ -46,7 +46,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 **Livrable** : un CV complet, dans 3 modèles, téléchargeable en PDF.
 
 ## Étape 4 : Versions du CV (M)
-- [ ] Profils : plusieurs versions d'un même CV
+- [ ] Profils : plusieurs versions d'un même CV. Fait le 14/12, validé par moi le 14/12 pour le modèle de données (la case reste ouverte tant qu'il n'y a pas d'interface) : modèle de données (schéma version 2, voir `docs/SCHEMA_DONNEES.md`) : `profiles` toujours non vide, `meta.activeProfile`, profil « Principal » créé par la migration 1 → 2 (`migrerCv` dans `src/cv/fichier.js`, `src/cv/version.js`) et par `completerCv` ; import qui valide la forme des profils ; `src/cv/profils.js` (`profilActif`, `cvDuProfil` : titre, résumé et sélection) branché sur l'aperçu et le PDF dans `EcranEditeur`. Pas encore d'interface : le profil actif ne se change qu'en éditant le JSON (cases suivantes)
 - [ ] Choisir quels projets et compétences apparaissent pour chaque version
 - [ ] Dupliquer, renommer, supprimer une version
 - [ ] Sections créées par l'utilisateur (« Publications », « Bénévolat »...) : clé `custom-…`, titre libre et l'un des cinq types de sections ; ajout, renommage et suppression avec confirmation (voir `docs/SCHEMA_DONNEES.md`)
