@@ -49,6 +49,8 @@ Maquette interactive : `experiences/maquettes/ecran-editeur.html`
 
 Versions du CV (14/12, étape 4, validé) : un bloc « Version du CV » ouvert en tête du formulaire, avec une liste pour choisir la version montrée par l'aperçu et le PDF ; dans « Projets » et « Compétences », chaque élément a en tête une case « Dans la version « … » ». Sous la liste : un champ « Nom de la version » (renommer), un bouton « Dupliquer cette version » (le double devient la version affichée et le focus va sur son nom) et un bouton « Supprimer cette version » (avec confirmation, grisé s'il ne reste qu'une version) ; un groupe « Titre et résumé de cette version » avec deux cases (« Titre propre », « Résumé propre ») qui font apparaître un champ, et un rappel sous « Titre » et « Résumé » du formulaire quand la version affichée a son propre texte ; validé le 14/12.
 
+Sections créées par l'utilisateur (14/12, étape 4, validé) : en bas du formulaire, un bloc « Ajouter une section » (nom de la section, type de contenu, bouton) ; chaque section créée a ensuite son propre bloc (titre, contenu selon son type, bouton « Supprimer cette section » avec confirmation) ; elle apparaît dans la liste de « Réglages du CV » comme les autres sections.
+
 ### Principe à retenir
 
 Le formulaire et l'aperçu lisent et modifient **le même objet de données** (le JSON du cahier des charges, chapitre 7). L'aperçu est simplement un affichage de cet objet.

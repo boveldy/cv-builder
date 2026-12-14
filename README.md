@@ -1,6 +1,6 @@
 # CV Builder
 
-> Nom de travail. Projet en cours de développement (étape 3 terminée ; prochaine étape : versions du CV).
+> Nom de travail. Projet en cours de développement (étape 4 terminée ; prochaine étape : finitions).
 
 Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser et télécharger un PDF propre**. Les données restent dans le navigateur de l'utilisateur.
 
@@ -21,6 +21,7 @@ Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser
 - Photo : choisir, recadrer au centre en carré, réduire, retirer ou masquer
 - Réglages : couleur (palette) et choix, affichage et ordre des sections
 - Versions du CV : choix de la version affichée, dupliquer, renommer et supprimer une version, choix des projets et des groupes de compétences montrés dans chaque version, titre et résumé propres à une version
+- Sections créées par vous (Publications, Bénévolat...) : nom et type de contenu au choix, masquables, déplaçables et supprimables
 - Export et import du CV en JSON, avec validation du fichier
 - Panneau « Exporter » (ordinateur) à deux onglets : PDF (vérifications : une page, A4, texte sélectionnable ; nom de fichier modifiable, proposé à partir du nom du CV, par exemple `cv-prenom-nom.pdf` ; « Enregistrer en PDF » ouvre la fenêtre d'impression, avec une aide : choisir « Enregistrer au format PDF ») et Mes données (export et import JSON, rappel de garder le fichier)
 
@@ -47,7 +48,7 @@ Autres commandes : `npm test` (tests), `npm run lint` (vérification du code), `
 
 ## Statut
 
-Les étapes 1 (socle), 2 (éditeur) et 3 (PDF et modèles) sont terminées. L'étape 4 (versions du CV) est en cours : le modèle de données des versions et le choix des projets et compétences par version sont faits ; la gestion des versions (dupliquer, renommer, supprimer) est faite ; le titre et le résumé propres à une version sont modifiables ; reste les sections personnalisées.
+Les étapes 1 (socle), 2 (éditeur), 3 (PDF et modèles) et 4 (versions du CV et sections personnalisées) sont terminées. Prochaine étape : finitions (téléphone, tailles d'écran, accessibilité, tests sur plusieurs navigateurs).
 
 ## Auteur
 

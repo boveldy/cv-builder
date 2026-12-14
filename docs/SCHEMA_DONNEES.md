@@ -51,6 +51,11 @@ Chaque section a aussi `title` (`null` = titre par défaut).
 
 Une section libre est une clé `custom-…` avec l'un des cinq types et un `title` choisi. Exemple : « Publications » en type `entries`.
 
+- **Clé (14/12)** : tirée du titre au moment de la création (« Bénévolat » donne `custom-benevolat`, puis `custom-benevolat-2`... si elle existe, `custom-section` si le titre ne donne rien) ; elle ne change plus ensuite, même si on renomme la section.
+- **Création** : section vide du type choisi (`content` pour `text`, `items` pour les autres), ajoutée à la fin de `design.sections` avec `visible: true`.
+- **Suppression** : retire la section de `sections`, de `design.sections` et de la `selection` de chaque profil. Seules les sections `custom-…` peuvent être supprimées ; les sections standard restent toujours (on peut seulement les masquer).
+- **Titre** : un `title` vide ou fait d'espaces compte comme `null` ; pour une section libre, le titre affiché est alors « Section sans titre ».
+
 ## `profiles`
 
 Plusieurs versions d'un même CV, pour différentes offres. **Il y en a toujours au moins une** : le profil actif (`meta.activeProfile`) dit laquelle est affichée. Un CV qui n'en a aucune reçoit un profil « Principal », qui ne retire rien.
