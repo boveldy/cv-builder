@@ -41,7 +41,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [x] 2e modèle « classique » : sobre, une colonne, compatible ATS (le 1er modèle est le « moderne » à bandeau latéral, voir l'étape 1). Fait et validé par moi le 13/12 : `src/templates/classique/` (`Classique.jsx`, `Classique.css`), une colonne, ordre de lecture = ordre visuel (nom, titre, contact sur une ligne, puis sections dans l'ordre choisi), dates à droite du titre, pas de photo ; `src/templates/index.js` (registre `MODELES`, `cleDuModele` : un nom inconnu retombe sur « moderne ») ; `src/templates/Lien.jsx` (lien sûr, partagé avec `Moderne`) ; `EcranEditeur` choisit le modèle selon `design.template`. Test PDF automatique (Edge) : 1 page A4 sur l'exemple et un CV vide, alerte de dépassement déclenchée sur un CV trop long, texte extrait dans le bon ordre (nom, titre, contact, profil...). Pas encore de sélecteur dans l'interface (case « Choix du modèle ») : pour l'essayer, exporter le JSON, mettre `"template": "classique"` dans `design`, puis réimporter
 - [x] 3e modèle original « pilules ». Fait et validé par moi dans le navigateur le 13/12 : `src/templates/pilules/` (`Pilules.jsx`, `Pilules.css`), inspiré de la disposition d'un CV de référence (colonne latérale colorée, grand en-tête coloré à droite, titres en pilules, langues avec trait de niveau, outils en étiquettes) sans reprendre ses données, textes, photo ni éléments graphiques ; sections placées selon leur type (text, levels, tags dans la colonne latérale ; entries et groups dans la colonne principale) ; ordre dans le HTML = ordre de lecture (nom, contenu, puis colonne latérale), la grille CSS place la colonne à gauche, ce qui règle aussi le point d'ordre de lecture du PDF pour ce modèle ; inscrit dans `MODELES` (`src/templates/index.js`) et `fr.modeles`. Lint, 79 tests et build OK ; test PDF Edge pas encore fait
 - [x] Choix du modèle avec aperçu (aussi sur l'écran d'accueil, reporté de l'étape 2). Fait et validé par moi dans le navigateur le 13/12 : `src/editeur/ChoixModele.jsx` et `.css` (une carte par modèle de `MODELES`, boutons radio, miniature dessinée par le vrai composant du modèle réduit par CSS `scale`, `inert` et `aria-hidden` sur la miniature), placé d'abord en tête du bloc « Réglages du CV », puis retiré de l'éditeur à ma demande (13/12) : il ne reste que sur l'accueil, au-dessus des points de départ (CV d'exemple) ; sur l'accueil, le modèle s'applique à « Partir de zéro » et « Partir d'un exemple » (`avecModele` dans `src/cv/structure.js`), un CV repris ou importé garde le sien ; `useDepassement` mesure maintenant `.zone-apercu .cv-feuille` (les miniatures portent aussi `.cv-feuille`) ; textes dans `fr.modeles`. Avatar illustré sur le CV d'exemple (13/12, à ma demande) : dessin original `exemples/avatar-exemple.svg`, converti en PNG et embarqué dans `src/cv/avatarExemple.js` (data URL), posé par `exemplePourModele(cle)` (`src/cv/exemple.js`) seulement pour les modèles qui affichent une photo (`src/templates/photo.js` : moderne et pilules, pas classique) et jamais par-dessus une photo déjà présente ; `exemples/cv-exemple.json` non modifié ; `ChoixModele` reçoit `cvPour(cle)` au lieu de `cv` ; 4 tests de plus (83). Test automatique (Edge) : choix sur l'accueil appliqué, changement dans l'éditeur appliqué, une seule feuille à l'impression, 1 page de PDF, aucune erreur console
-- [x] Choix de police (13/12 : décision V1 = polices du système avec repli, 6 polices : Arial, Verdana, Trebuchet MS, Georgia, Times New Roman, Courier New ; fait et validé par moi dans le navigateur le 13/12 : `src/cv/polices.js` (`POLICES`, `cleDePolice`, `pilePolice` : une valeur inconnue n'est jamais effacée, le rendu retombe sur Arial) avec `polices.test.js` (87 tests au total), les 3 modèles lisent la variable `--cv-font` posée en ligne sur leur feuille, sélecteur (boutons radio, chaque police affichée dans sa police) dans « Réglages du CV », texte d'aide « le rendu peut varier d'un appareil à l'autre » ; lint et build OK. Test PDF avec les 6 polices reporté à l'étape 5 (décision du 13/12). Amélioration possible plus tard : polices hébergées avec le site, voir l'étape 8)
+- [x] Choix de police (13/12 : décision V1 = polices du système avec repli, 6 polices : Arial, Verdana, Trebuchet MS, Georgia, Times New Roman, Courier New ; fait et validé par moi dans le navigateur le 13/12 : `src/cv/polices.js` (`POLICES`, `cleDePolice`, `pilePolice` : une valeur inconnue n'est jamais effacée, le rendu retombe sur Arial) avec `polices.test.js` (87 tests au total), les 3 modèles lisent la variable `--cv-font` posée en ligne sur leur feuille, sélecteur (boutons radio, chaque police affichée dans sa police) dans « Réglages du CV », texte d'aide « le rendu peut varier d'un appareil à l'autre » ; lint et build OK. Test PDF avec les 6 polices reporté à l'étape 5 (décision du 13/12). Amélioration possible plus tard : polices hébergées avec le site, voir l'étape 11)
 
 **Livrable** : un CV complet, dans 3 modèles, téléchargeable en PDF.
 
@@ -60,7 +60,28 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [ ] Messages d'aide et exemples dans le formulaire
 - [ ] Test avec 3 à 5 personnes qui n'ont jamais vu l'outil, puis corrections
 
-## Étape 6 : Lancement (S)
+## Étape 6 : Moteur de modèles (M)
+Préparer le terrain pour passer de 3 à 10, puis 20 modèles sans recopier le même code (ajoutée le 14/12).
+- [ ] Relever ce que les 3 modèles (`moderne`, `classique`, `pilules`) ont en commun (dates, liens, sections par type, photo, police, couleur) et le factoriser dans des briques réutilisables
+- [ ] Un nouveau modèle tient en un dossier (composant + CSS) et s'inscrit en une ligne dans `MODELES` ; modifier `docs/SCHEMA_DONNEES.md` (manifeste d'un modèle) et un guide court « Créer un modèle »
+- [ ] Miniature de la galerie produite automatiquement par le vrai composant (déjà le cas sur l'accueil, à généraliser) ; galerie avec familles et filtres quand il y a plus de 6 modèles
+- [ ] Test PDF automatique (Edge sans interface) lancé sur **tous** les modèles, avec toutes les polices et un CV long : 1 page A4, texte sélectionnable, ordre de lecture correct
+- [ ] Repères de style communs : marges, tailles de texte, contraste minimum de chaque couleur de la palette sur chaque modèle
+
+**Livrable** : créer un 4e modèle prend une séance et il est vérifié automatiquement.
+
+## Étape 7 : Modèles supplémentaires (L)
+Par lots de 5, chaque lot validé avec le test PDF avant de passer au suivant (ajoutée le 14/12). Modèles originaux : on reprend des dispositions courantes, jamais les données, textes, photos ni éléments graphiques d'un CV de référence.
+- [ ] Lot 1 : 3 → 8 modèles (au moins 2 sobres une colonne pour les logiciels de tri, 2 deux colonnes, 1 créatif)
+- [ ] Lot 2 : 8 → 13 modèles (variantes par métier : technique, santé, commerce, étudiant, créatif)
+- [ ] Lot 3 : 13 → 20 modèles
+- [ ] Pour chaque lot : miniatures, noms et descriptions dans `fr.modeles`, test PDF, test avec un CV long et un CV vide, mise à jour du README
+- [ ] Exemples de CV fictifs par métier pour la galerie (données inventées)
+
+**Livrable** : une galerie de 10 à 20 modèles, tous vérifiés.
+
+## Étape 8 : Lancement (S)
+- [ ] Choisir le nom définitif du projet (case de l'étape 0, à faire juste avant de rendre le dépôt public)
 - [ ] README complet avec captures d'écran
 - [ ] Licence ajoutée au dépôt
 - [ ] Vérifier qu'**aucune donnée personnelle** n'est dans le dépôt ni dans son historique
@@ -68,7 +89,20 @@ Mise à jour : cocher les cases au fur et à mesure.
 - [ ] Rendre le dépôt public
 - [ ] Présenter le projet sur mon portfolio, LinkedIn et GitHub
 
-## Étape 7 : Version en ligne de commande (S à M)
+## Étape 9 : Vidéos de promotion avec Remotion (M)
+Ajoutée le 14/12 : faire connaître l'outil sur Facebook, YouTube Shorts, TikTok (et Reels si possible).
+- [ ] Définir le public, le message en une phrase (« Un CV propre en moins de 10 minutes, gratuit, sans compte ») et 3 à 5 idées de vidéos : démo en 60 secondes, avant / après, la galerie de modèles, un CV par métier, un conseil CV
+- [ ] Créer le projet Remotion dans un dossier à part (hors du dossier de l'application, ou dans `promo/` bien séparé) avec des composants réutilisables : titre animé, capture de l'éditeur, galerie qui défile, appel à l'action
+- [ ] Format vertical 9:16 (1080 × 1920), 15 à 60 secondes, zone de sécurité pour les boutons des plateformes, sous-titres lisibles (beaucoup regardent sans le son)
+- [ ] Captures et enregistrements de l'outil sur des **données fictives** uniquement ; aucun CV réel
+- [ ] Musique et polices libres de droits (licence notée pour chacune) ; aucun logo ni extrait d'un tiers
+- [ ] Export en MP4, une version par plateforme si nécessaire (durées et formats), titres, descriptions et mots-clés prêts à coller
+- [ ] Calendrier de publication (par exemple 2 à 3 vidéos par semaine pendant un mois) et lien vers l'outil dans chaque description
+- [ ] Regarder les statistiques après une semaine et refaire les vidéos qui marchent le mieux
+
+**Livrable** : 3 à 5 vidéos publiées sur les trois plateformes, et un projet Remotion pour en refaire facilement.
+
+## Étape 10 : Version en ligne de commande (S à M)
 Pour les développeurs : installer et lancer l'outil en local avec une commande (fonction F18). Même code que la version web, seule la façon de le livrer change.
 - [ ] Ajouter la commande dans `package.json` (champ `bin`) : un petit programme qui lance un serveur local
 - [ ] Ce serveur sert le dossier produit par le « build » (les mêmes fichiers que ceux de GitHub Pages)
@@ -81,11 +115,16 @@ Pour les développeurs : installer et lancer l'outil en local avec une commande 
 
 **Livrable** : un développeur tape une commande, et l'outil s'ouvre dans son navigateur.
 
-## Étape 8 : Après le lancement
+## Étape 11 : Après le lancement
+Les cinq dernières cases sont des idées notées le 14/12, à trier et à découper avant de les commencer.
 - [ ] Mode d'édition directe sur l'aperçu (F19), au choix de l'utilisateur
 - [ ] Version anglaise (interface et modèles)
 - [ ] Adaptation à une offre : coller une offre, score de correspondance, mots-clés manquants
 - [ ] Suggestions de reformulation (IA)
-- [ ] Nouveaux modèles
 - [ ] Polices hébergées avec le site (fichiers `.woff2` sous licence libre, type SIL OFL) pour un rendu identique sur tous les ordinateurs, à la place ou en complément des polices du système de la V1
 - [ ] Lettre de motivation
+- [ ] Page de présentation du site (référencement, galerie des modèles, questions fréquentes)
+- [ ] Vérificateur de lisibilité pour logiciels de tri (score et conseils)
+- [ ] Application installable et utilisable hors ligne (PWA) ; mode sombre de l'éditeur ; ambiances de couleur 2 et 3 (notées à l'étape 0)
+- [ ] Import depuis un PDF ou LinkedIn ; aperçu et export sur plusieurs pages
+- [ ] Mesure d'audience sans cookies, formulaire de retours, guide de contribution pour proposer des modèles, autres langues
