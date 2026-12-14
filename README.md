@@ -16,6 +16,7 @@ Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser
 - Un modèle de CV (« moderne », A4, une page) rendu à partir d'un fichier JSON
 - Un formulaire avec aperçu en direct : informations personnelles, résumé, expériences, formations, projets, certifications, compétences, langues, centres d'intérêt
 - Alerte quand le CV dépasse une page
+- Aperçu ajusté à la largeur de l'écran (la feuille est réduite à l'écran si besoin, le PDF reste à taille réelle)
 - Sauvegarde automatique dans le navigateur
 - Écran d'accueil : continuer son CV, partir de zéro, d'un exemple ou d'un fichier JSON
 - Photo : choisir, recadrer au centre en carré, réduire, retirer ou masquer
@@ -48,7 +49,7 @@ Autres commandes : `npm test` (tests), `npm run lint` (vérification du code), `
 
 ## Statut
 
-Les étapes 1 (socle), 2 (éditeur), 3 (PDF et modèles) et 4 (versions du CV et sections personnalisées) sont terminées. Prochaine étape : finitions (téléphone, tailles d'écran, accessibilité, tests sur plusieurs navigateurs).
+Les étapes 1 (socle), 2 (éditeur), 3 (PDF et modèles) et 4 (versions du CV et sections personnalisées) sont terminées. Étape 5 (finitions) en cours : tailles d'écran d'ordinateur faites ; reste le téléphone, l'accessibilité et les tests sur plusieurs navigateurs.
 
 ## Auteur
 
