@@ -53,6 +53,7 @@ Mise à jour : cocher les cases au fur et à mesure.
 
 ## Étape 5 : Finitions (M)
 - [ ] Interface utilisable sur téléphone (dont l'écran de téléchargement en fenêtre modale, variante A de `docs/ECRANS.md`, et les onglets Formulaire / Aperçu)
+- [ ] Adaptation à différentes tailles d'écran d'ordinateur (petit portable, écran standard, grand écran) : l'éditeur paraît « bizarre » sur mon PC (13/12) ; relever d'abord le problème avec une capture et la largeur de l'écran, puis corriger la grille formulaire / aperçu, le panneau d'export (l'aperçu défile horizontalement sous environ 1540 px quand il est ouvert) et la taille de la feuille A4 affichée. Constat du 13/12 (capture à 100 %) : la feuille A4 s'affiche en taille réelle (794 px), elle tient tout juste sur mon écran et est coupée à droite avec un zoom du navigateur ou une fenêtre étroite. À faire : « ajuster à la largeur » (l'aperçu rétrécit la feuille pour tenir dans la zone, par CSS, sans toucher au PDF ni à `useDepassement`), éventuellement un réglage de zoom de l'aperçu (ajuster / 100 %)
 - [ ] Accessibilité (clavier, contrastes, libellés)
 - [ ] Tests sur Chrome, Edge, Firefox, Safari
 - [ ] Test PDF automatique (Edge sans interface) avec les 6 polices sur les 3 modèles : 1 page A4, texte sélectionnable, alerte de dépassement avec les polices larges (Verdana, Courier New) ; test PDF du modèle « pilules » à faire aussi
