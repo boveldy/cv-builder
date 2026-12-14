@@ -3,6 +3,7 @@ import { aDuContenu } from '../cv/contenu.js'
 import { nouvelId } from '../cv/modifier.js'
 import Champ from './Champ.jsx'
 import ChampDate from './ChampDate.jsx'
+import CaseVersion from './CaseVersion.jsx'
 import ChampListe from './ChampListe.jsx'
 import DialogueConfirmation from './DialogueConfirmation.jsx'
 import { useFocusAjout } from './useFocusAjout.js'
@@ -16,6 +17,8 @@ import { useState } from 'react'
   - libelles  : les mots affichés pour cette section (voir `fr.editeur.entrees`).
                 Si `libelles.technologies` est défini, l'entrée a un champ de
                 technologies (le champ `tags` du schéma) ; sinon il n'est pas montré.
+  - selection : (facultatif) { nom, coche(id), basculer(id) } : ajoute la case « Dans la version … »
+                à chaque entrée (voir CaseVersion)
   - actions   : { changer, ajouter, retirer }, fournies par App
 */
 
@@ -43,6 +46,7 @@ function ListeDEntrees({
   prefixe,
   libelleAjout,
   libelles,
+  selection = null,
   actions,
 }) {
   const [aSupprimer, setASupprimer] = useState(null)
@@ -74,6 +78,13 @@ function ListeDEntrees({
       {elements.map((element, index) => (
         <fieldset className="liste-element" key={element.id}>
           <legend>{`${libelles.entree} ${index + 1}`}</legend>
+          {selection && (
+            <CaseVersion
+              selection={selection}
+              id={element.id}
+              element={element.title || `${libelles.entree} ${index + 1}`}
+            />
+          )}
           {champs.map(({ cle, libelle, type, multiline, date }) => {
             const id = `${element.id}-${cle}`
             const changer = (valeur) => actions.changer([...chemin, index, cle], valeur)

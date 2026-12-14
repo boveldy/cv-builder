@@ -9,7 +9,12 @@ import {
 } from './cv/fichier.js'
 import { ajouter, modifier, retirer } from './cv/modifier.js'
 import { enregistrerCv } from './cv/stockage.js'
-import { cvDuProfil } from './cv/profils.js'
+import {
+  basculerDansProfil,
+  choisirProfil,
+  cvDuProfil,
+  profilActif,
+} from './cv/profils.js'
 import Formulaire from './editeur/Formulaire.jsx'
 import AlertePage from './editeur/AlertePage.jsx'
 import PanneauExport from './editeur/PanneauExport.jsx'
@@ -85,6 +90,16 @@ function EcranEditeur({ cvDepart, onAccueil }) {
     ajouter: (chemin, element) =>
       setCv((actuel) => ajouter(actuel, chemin, element)),
     retirer: (chemin, id) => setCv((actuel) => retirer(actuel, chemin, id)),
+    // Version (profil) affichée dans l'aperçu et le PDF.
+    choisirVersion: (cle) => setCv((actuel) => choisirProfil(actuel, cle)),
+    // Coche ou décoche un élément (projet, groupe de compétences) pour la version affichée.
+    basculerElement: (cleSection, id) =>
+      setCv((actuel) => {
+        const actif = profilActif(actuel)
+        return actif
+          ? basculerDansProfil(actuel, actif.cle, cleSection, id)
+          : actuel
+      }),
   }
 
   async function importer(evenement) {

@@ -260,6 +260,13 @@
 .puce-edition { display: flex; align-items: flex-start; gap: var(--s2); }
 .puce-edition .champ { flex: 1; }
 
+/* Case « Dans la version … » en tête d'un projet ou d'un groupe de compétences. */
+.case-version {
+  min-height: 44px;
+  margin-top: 0;
+  font-weight: 600;
+}
+
 /* Le remplissage est sur .dialogue-contenu : un clic dans la marge de la fenêtre ne doit pas la fermer. */
 .dialogue-confirmation {
   width: min(440px, calc(100vw - var(--s6)));

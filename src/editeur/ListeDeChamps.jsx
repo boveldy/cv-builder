@@ -2,6 +2,7 @@ import { fr } from '../textes/fr.js'
 import { aDuContenu } from '../cv/contenu.js'
 import { nouvelId } from '../cv/modifier.js'
 import Champ from './Champ.jsx'
+import CaseVersion from './CaseVersion.jsx'
 import ChampListe from './ChampListe.jsx'
 import DialogueConfirmation from './DialogueConfirmation.jsx'
 import { useFocusAjout } from './useFocusAjout.js'
@@ -16,6 +17,8 @@ import { useState } from 'react'
                       (format: 'liste' pour un texte séparé par des virgules)
   - prefixe         : début des `id` des nouveaux éléments, ex. 'lien'
   - avecVisibilite  : ajoute `visible: true` aux nouveaux éléments (éléments de section)
+  - selection       : (facultatif) { nom, coche(id), basculer(id) } : ajoute la case « Dans la version … »
+                      à chaque élément (voir CaseVersion)
   - actions         : { changer, ajouter, retirer }, fournies par App
 */
 
@@ -27,6 +30,7 @@ function ListeDeChamps({
   prefixe,
   libelleAjout,
   avecVisibilite = false,
+  selection = null,
   actions,
 }) {
   const [aSupprimer, setASupprimer] = useState(null)
@@ -55,6 +59,13 @@ function ListeDeChamps({
 
       {elements.map((element, index) => (
         <div className="liste-element" key={element.id}>
+          {selection && (
+            <CaseVersion
+              selection={selection}
+              id={element.id}
+              element={element.label || `${titre} ${index + 1}`}
+            />
+          )}
           {champs.map(({ cle, libelle, format }) => {
             const id = `${element.id}-${cle}`
             const changer = (valeur) =>

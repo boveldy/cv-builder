@@ -23,6 +23,7 @@ export const fr = {
   // Profils (versions d'un même CV). Le nom du profil créé par défaut ; la personne peut le renommer.
   profils: {
     principal: 'Principal',
+    sansNom: 'Sans nom',
   },
 
   // Barre du haut et messages de l'application.
@@ -173,6 +174,15 @@ export const fr = {
   editeur: {
     titrePanneau: 'Mon CV',
     masqueeDansCv: 'Masquée dans le CV',
+    // Choix de la version (profil) affichée dans l'aperçu et le PDF.
+    version: {
+      titre: 'Version du CV',
+      libelle: 'Version affichée',
+      aide: "Une version montre une partie de votre contenu. Dans « Projets » et « Compétences », décochez un élément pour le retirer de cette version : il n'est pas effacé.",
+    },
+    // Case d'un élément : `nom` = nom de la version, `element` = nom de l'élément (lu par les lecteurs d'écran).
+    dansLaVersion: (nom) => `Dans la version « ${nom} »`,
+    dansLaVersionElement: (nom, element) => `Dans la version « ${nom} » : ${element}`,
     infosPersonnelles: 'Informations personnelles',
     nom: 'Nom',
     titre: 'Titre ou poste recherché',

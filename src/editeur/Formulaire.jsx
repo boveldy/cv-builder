@@ -1,7 +1,9 @@
 import { fr } from '../textes/fr.js'
 import { sectionMasquee } from '../cv/contenu.js'
+import { estDansProfil, profilActif } from '../cv/profils.js'
 import Champ from './Champ.jsx'
 import ChampPhoto from './ChampPhoto.jsx'
+import ChoixVersion from './ChoixVersion.jsx'
 import ListeDeChamps from './ListeDeChamps.jsx'
 import ListeDEntrees from './ListeDEntrees.jsx'
 import Reglages from './Reglages.jsx'
@@ -74,6 +76,16 @@ function ContenuCV({ cv, actions }) {
   const { sections } = cv
   // Texte affiché sur un bloc dont la section n'est pas dans le CV (réglage `design.sections`).
   const repere = (cle) => (sectionMasquee(cv, cle) ? fr.editeur.masqueeDansCv : null)
+  // Cases « Dans la version … » des projets et des compétences : elles lisent et changent le profil actif.
+  const actif = profilActif(cv)
+  const selectionPour = (cle) =>
+    actif
+      ? {
+          nom: actif.profil.label || fr.profils.sansNom,
+          coche: (id) => estDansProfil(actif.profil, cle, id),
+          basculer: (id) => actions.basculerElement(cle, id),
+        }
+      : null
 
   return (
     <>
@@ -101,6 +113,7 @@ function ContenuCV({ cv, actions }) {
             prefixe={prefixe}
             libelleAjout={libelleAjout}
             libelles={fr.editeur.entrees[cle]}
+            selection={cle === 'projects' ? selectionPour(cle) : null}
             actions={actions}
           />
         </Repliable>
@@ -114,6 +127,7 @@ function ContenuCV({ cv, actions }) {
           prefixe="competence"
           libelleAjout={fr.editeur.ajouterGroupeCompetences}
           avecVisibilite
+          selection={selectionPour('skills')}
           actions={actions}
         />
       </Repliable>
@@ -148,6 +162,7 @@ function ContenuCV({ cv, actions }) {
 function Formulaire({ cv, actions }) {
   return (
     <aside className="panneau no-print" aria-label={fr.editeur.titrePanneau}>
+      <ChoixVersion cv={cv} actions={actions} />
       <Reglages cv={cv} actions={actions} />
       <InfosPersonnelles person={cv.person} design={cv.design} actions={actions} />
       <ContenuCV cv={cv} actions={actions} />

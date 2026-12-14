@@ -22,6 +22,53 @@ export function profilActif(cv) {
   return { cle, profil: profils[cle] }
 }
 
+// Ce profil montre-t-il cet élément ? Sans liste pour la section, il les montre tous.
+export function estDansProfil(profil, cleSection, id) {
+  const ids =
+    profil?.selection && Object.hasOwn(profil.selection, cleSection)
+      ? profil.selection[cleSection]
+      : undefined
+  return !Array.isArray(ids) || ids.includes(id)
+}
+
+// Coche ou décoche un élément pour un profil. Renvoie une copie du CV ; si le profil, la section
+// ou l'élément n'existent pas, le CV est renvoyé tel quel.
+// Quand tous les éléments sont de nouveau cochés, la liste est retirée de la sélection :
+// la section revient à « tout montrer », et un élément ajouté plus tard y apparaît.
+export function basculerDansProfil(cv, cleProfil, cleSection, id) {
+  const profils = cv.profiles ?? {}
+  if (!Object.hasOwn(profils, cleProfil)) return cv
+  if (!Object.hasOwn(cv.sections ?? {}, cleSection)) return cv
+  const items = cv.sections[cleSection].items
+  if (!Array.isArray(items)) return cv
+
+  const toutes = items.map((element) => element.id)
+  if (!toutes.includes(id)) return cv
+
+  const profil = profils[cleProfil]
+  const voulus = new Set(
+    toutes.filter((autre) => estDansProfil(profil, cleSection, autre)),
+  )
+  if (voulus.has(id)) voulus.delete(id)
+  else voulus.add(id)
+  const liste = toutes.filter((autre) => voulus.has(autre))
+
+  const selection = { ...profil.selection }
+  if (liste.length === toutes.length) delete selection[cleSection]
+  else selection[cleSection] = liste
+
+  return {
+    ...cv,
+    profiles: { ...profils, [cleProfil]: { ...profil, selection } },
+  }
+}
+
+// Une copie du CV avec un autre profil actif. Une clé inconnue ne change rien.
+export function choisirProfil(cv, cle) {
+  if (!Object.hasOwn(cv.profiles ?? {}, cle)) return cv
+  return { ...cv, meta: { ...cv.meta, activeProfile: cle } }
+}
+
 // Le CV tel que le profil actif veut le montrer. C'est lui que reçoivent les modèles ;
 // le formulaire, lui, travaille toujours sur le CV complet.
 export function cvDuProfil(cv) {

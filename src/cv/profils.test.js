@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { sectionsAffichees } from './contenu.js'
-import { cvDuProfil, profilActif } from './profils.js'
+import {
+  basculerDansProfil,
+  choisirProfil,
+  cvDuProfil,
+  estDansProfil,
+  profilActif,
+} from './profils.js'
 
 // Un CV court avec deux profils : « tout » (Principal) et « data » (sélection et titre propres).
 function cvDeTest() {
@@ -128,6 +134,79 @@ test('cvDuProfil ne modifie jamais le CV d\'origine', () => {
   const avant = structuredClone(cv)
   cvDuProfil(cv)
   assert.deepEqual(cv, avant)
+})
+
+test('estDansProfil : sans liste pour la section tout est dans le profil, sinon seulement la liste', () => {
+  const cv = cvDeTest()
+  assert.equal(estDansProfil(cv.profiles.principal, 'projects', 'p1'), true)
+  assert.equal(estDansProfil(cv.profiles.data, 'projects', 'p1'), false)
+  assert.equal(estDansProfil(cv.profiles.data, 'projects', 'p2'), true)
+  assert.equal(estDansProfil(cv.profiles.data, 'interests', 'x'), true)
+  assert.equal(estDansProfil(undefined, 'projects', 'p1'), true)
+  assert.equal(estDansProfil(cv.profiles.data, 'constructor', 'p1'), true)
+})
+
+test('décocher dans un profil sans liste crée la liste de tous les autres éléments, dans l\'ordre', () => {
+  const cv = cvDeTest()
+  const suite = basculerDansProfil(cv, 'principal', 'projects', 'p2')
+  assert.deepEqual(suite.profiles.principal.selection.projects, ['p1', 'p3'])
+})
+
+test('recocher le dernier élément retire la liste : la section revient à « tout montrer »', () => {
+  const cv = cvDeTest()
+  const decoche = basculerDansProfil(cv, 'principal', 'projects', 'p2')
+  const recoche = basculerDansProfil(decoche, 'principal', 'projects', 'p2')
+  assert.deepEqual(recoche.profiles.principal.selection, {})
+})
+
+test('cocher un élément ajoute son id à la liste et laisse tomber les id disparus', () => {
+  const cv = cvDeTest()
+  const suite = basculerDansProfil(cv, 'data', 'skills', 's2')
+  assert.deepEqual(suite.profiles.data.selection, { projects: ['p2', 'p3', 'disparu'] })
+  const projets = basculerDansProfil(cv, 'data', 'projects', 'p1')
+  assert.deepEqual(projets.profiles.data.selection, { skills: ['s1'] })
+})
+
+test('décocher le dernier élément coché vide la liste : la section n\'est pas affichée', () => {
+  const cv = cvDeTest()
+  const suite = basculerDansProfil(cv, 'data', 'skills', 's1')
+  assert.deepEqual(suite.profiles.data.selection.skills, [])
+  suite.meta.activeProfile = 'data'
+  const cles = sectionsAffichees(cvDuProfil(suite)).map(({ cle }) => cle)
+  assert.ok(!cles.includes('skills'))
+})
+
+test('basculerDansProfil ne touche ni l\'original ni les autres profils', () => {
+  const cv = cvDeTest()
+  const avant = structuredClone(cv)
+  const suite = basculerDansProfil(cv, 'data', 'projects', 'p1')
+  assert.deepEqual(cv, avant)
+  assert.equal(suite.profiles.principal, cv.profiles.principal)
+  assert.equal(suite.sections, cv.sections)
+})
+
+test('basculerDansProfil : profil, section ou élément inconnus ne changent rien', () => {
+  const cv = cvDeTest()
+  assert.equal(basculerDansProfil(cv, 'disparu', 'projects', 'p1'), cv)
+  assert.equal(basculerDansProfil(cv, 'principal', 'inconnue', 'p1'), cv)
+  assert.equal(basculerDansProfil(cv, 'principal', 'projects', 'disparu'), cv)
+  assert.equal(basculerDansProfil(cv, 'principal', 'summary', 'p1'), cv)
+  assert.equal(basculerDansProfil(cv, 'principal', '__proto__', 'p1'), cv)
+  assert.equal(basculerDansProfil(cv, 'constructor', 'projects', 'p1'), cv)
+})
+
+test('la sélection faite par basculerDansProfil se retrouve dans cvDuProfil', () => {
+  const cv = basculerDansProfil(cvDeTest(), 'principal', 'projects', 'p1')
+  assert.deepEqual(idsDe(cvDuProfil(cv), 'projects'), ['p2', 'p3'])
+})
+
+test('choisirProfil change le profil actif, une clé inconnue ou dangereuse ne change rien', () => {
+  const cv = cvDeTest()
+  const suite = choisirProfil(cv, 'data')
+  assert.equal(suite.meta.activeProfile, 'data')
+  assert.equal(cv.meta.activeProfile, 'principal')
+  assert.equal(choisirProfil(cv, 'disparu'), cv)
+  assert.equal(choisirProfil(cv, 'constructor'), cv)
 })
 
 test('une section de type texte ou une clé inconnue dans la sélection ne plante pas', () => {
