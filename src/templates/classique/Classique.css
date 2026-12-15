@@ -5,9 +5,7 @@
 */
 
 .cv-classique {
-  --cv-text: #222222;
-  --cv-muted: #555555;
-
+  /* Couleurs, tailles et espacements communs : voir `reperes.css`. */
   /* Taille A4, fond blanc et coupe du contenu : voir `.cv-feuille` dans impression.css. */
   box-sizing: border-box;
   padding: 14mm 16mm;
@@ -22,21 +20,21 @@
 
 .cv-classique p {
   margin: 0;
-  font-size: 9.5pt;
-  line-height: 1.4;
+  font-size: var(--cv-t-corps);
+  line-height: var(--cv-interligne);
 }
 
 .cv-classique ul {
   margin: 1mm 0;
   padding-left: 5mm;
-  font-size: 9.5pt;
-  line-height: 1.4;
+  font-size: var(--cv-t-corps);
+  line-height: var(--cv-interligne);
 }
 
 /* En-tête */
 .cv-classique h1 {
   margin: 0;
-  font-size: 22pt;
+  font-size: var(--cv-t-nom);
   color: var(--cv-accent);
 }
 
@@ -54,7 +52,7 @@
   margin: 3mm 0 0;
   padding: 0;
   list-style: none;
-  font-size: 9pt;
+  font-size: var(--cv-t-petit);
   color: var(--cv-muted);
 }
 
@@ -65,7 +63,7 @@
 
 /* Sections */
 .cv-classique h2 {
-  margin: 6mm 0 3mm;
+  margin: var(--cv-espace-section) 0 3mm;
   padding-bottom: 1mm;
   font-size: 11pt;
   letter-spacing: 0.04em;
@@ -75,7 +73,7 @@
 }
 
 .cl-entree {
-  margin-bottom: 3mm;
+  margin-bottom: var(--cv-espace-entree);
 }
 
 /* Titre à gauche, période à droite, sur la même ligne. */
@@ -87,16 +85,16 @@
 
 .cv-classique .cl-poste {
   font-weight: bold;
-  font-size: 10pt;
+  font-size: var(--cv-t-poste);
 }
 
 .cv-classique .cl-periode {
   flex-shrink: 0;
-  font-size: 9pt;
+  font-size: var(--cv-t-petit);
   color: var(--cv-muted);
 }
 
 .cv-classique .cl-detail {
-  font-size: 9pt;
+  font-size: var(--cv-t-petit);
   color: var(--cv-muted);
 }

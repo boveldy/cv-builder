@@ -1,0 +1,16 @@
+{
+  "name": "verif-pdf",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Test PDF automatique de tous les modèles (hors de l'application : ces dépendances ne sont pas livrées)",
+  "scripts": {
+    "verif": "node verif-pdf.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^5.6.205",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^24.43.1"
+  }
+}

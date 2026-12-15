@@ -6,10 +6,7 @@
 */
 
 .cv-pilules {
-  --cv-text: #222222;
-  --cv-muted: #555555;
-  --cv-on-accent: #ffffff;
-
+  /* Couleurs, tailles et espacements communs : voir `reperes.css`. */
   color: var(--cv-text);
   font-family: var(--cv-font);
 
@@ -73,7 +70,7 @@
 
 .cp-cote p,
 .cp-cote li {
-  font-size: 9pt;
+  font-size: var(--cv-t-petit);
   line-height: 1.45;
 }
 
@@ -95,13 +92,13 @@
 
 .cp-contenu p,
 .cp-contenu li {
-  font-size: 9.5pt;
-  line-height: 1.4;
+  font-size: var(--cv-t-corps);
+  line-height: var(--cv-interligne);
 }
 
 /* Sections et titres en pilules */
 .cp-section {
-  margin-bottom: 6mm;
+  margin-bottom: var(--cv-espace-section);
 }
 
 .cp-pilule {
@@ -167,16 +164,16 @@
 
 /* Entrées et groupes */
 .cp-entree {
-  margin-bottom: 3mm;
+  margin-bottom: var(--cv-espace-entree);
 }
 
 .cp-poste {
   font-weight: bold;
-  font-size: 10pt;
+  font-size: var(--cv-t-poste);
 }
 
 .cp-contenu .cp-detail {
-  font-size: 9pt;
+  font-size: var(--cv-t-petit);
   color: var(--cv-muted);
 }
 

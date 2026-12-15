@@ -27,6 +27,14 @@ function luminance(couleur) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
+// Rapport de contraste entre deux couleurs « #rrggbb » (de 1 à 21), peu importe laquelle est la plus claire.
+export function contraste(couleurA, couleurB) {
+  const [claire, foncee] = [luminance(couleurA), luminance(couleurB)].sort(
+    (a, b) => b - a,
+  )
+  return (claire + 0.05) / (foncee + 0.05)
+}
+
 // Rapport de contraste entre du blanc et la couleur (de 1 à 21). WCAG AA : 4,5 au minimum.
 export function contrasteAvecBlanc(couleur) {
   return 1.05 / (luminance(couleur) + 0.05)

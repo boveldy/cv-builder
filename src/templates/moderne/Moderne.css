@@ -6,10 +6,7 @@
 */
 
 .cv-moderne {
-  --cv-text: #222222;
-  --cv-muted: #555555;
-  --cv-on-accent: #ffffff;
-
+  /* Couleurs, tailles et espacements communs : voir `reperes.css`. */
   /* Taille A4, fond blanc et coupe du contenu : voir `.cv-feuille` dans impression.css. */
   color: var(--cv-text);
   font-family: var(--cv-font);
@@ -50,15 +47,15 @@
 
 .cv-bandeau h2 {
   font-size: 11pt;
-  margin: 6mm 0 2mm;
+  margin: var(--cv-espace-section) 0 2mm;
   padding-bottom: 2mm;
   border-bottom: 1px solid var(--cv-on-accent);
 }
 
 .cv-bandeau p,
 .cv-bandeau li {
-  font-size: 9pt;
-  line-height: 1.4;
+  font-size: var(--cv-t-petit);
+  line-height: var(--cv-interligne);
 }
 
 .cv-bandeau ul {
@@ -93,7 +90,7 @@
 
 .cv-contenu h1 {
   margin: 0;
-  font-size: 22pt;
+  font-size: var(--cv-t-nom);
   color: var(--cv-accent);
 }
 
@@ -104,7 +101,7 @@
 }
 
 .cv-section {
-  margin: 6mm 0 3mm;
+  margin: var(--cv-espace-section) 0 3mm;
   padding-bottom: 1mm;
   font-size: 12pt;
   color: var(--cv-accent);
@@ -113,27 +110,27 @@
 
 .cv-contenu p,
 .cv-contenu li {
-  font-size: 9.5pt;
-  line-height: 1.4;
+  font-size: var(--cv-t-corps);
+  line-height: var(--cv-interligne);
 }
 
 .cv-entree {
-  margin-bottom: 3mm;
+  margin-bottom: var(--cv-espace-entree);
 }
 
 .cv-poste {
   font-weight: bold;
-  font-size: 10pt;
+  font-size: var(--cv-t-poste);
 }
 
 .cv-detail {
-  font-size: 9pt;
+  font-size: var(--cv-t-petit);
   color: var(--cv-muted);
 }
 
 .cv-contenu .cv-tags,
 .cv-contenu .cv-lien {
-  font-size: 9pt;
+  font-size: var(--cv-t-petit);
   color: var(--cv-muted);
 }
 

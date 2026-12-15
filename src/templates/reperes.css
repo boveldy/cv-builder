@@ -1,0 +1,30 @@
+/*
+  Repères de style communs à tous les modèles de CV.
+
+  Une seule source pour les valeurs partagées : un modèle les lit avec var(--cv-…)
+  au lieu de les réécrire. Ce fichier est testé (`reperes.test.js`) : contraste de
+  chaque couleur de la palette, taille de texte minimale, aucune couleur écrite en
+  dur dans le CSS d'un modèle.
+
+  Ce qui reste propre à un modèle : le dessin (grille, marges de la feuille, titres,
+  pilules, bandeaux) et la couleur d'accent (design.accent, posée en ligne).
+*/
+
+.cv-feuille {
+  /* Couleurs : texte, texte atténué (dates, lieux), texte posé sur l'accent.
+     Contraste avec le blanc, ou avec chaque couleur de la palette pour --cv-on-accent. */
+  --cv-text: #222222;
+  --cv-muted: #555555;
+  --cv-on-accent: #ffffff;
+
+  /* Tailles de texte : jamais moins de 9 pt (lisible une fois imprimé). */
+  --cv-t-corps: 9.5pt;
+  --cv-t-petit: 9pt;
+  --cv-t-poste: 10pt;
+  --cv-t-nom: 22pt;
+  --cv-interligne: 1.4;
+
+  /* Espacements verticaux. */
+  --cv-espace-entree: 3mm;
+  --cv-espace-section: 6mm;
+}
