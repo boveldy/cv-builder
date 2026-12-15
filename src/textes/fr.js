@@ -177,6 +177,8 @@ export const fr = {
   // Panneau de l'éditeur (formulaire à gauche de l'aperçu).
   editeur: {
     titrePanneau: 'Mon CV',
+    // Titre de page pour les lecteurs d'écran (non affiché).
+    titreEcran: 'Éditeur de CV',
     // Petit écran : deux onglets pour passer du formulaire à l'aperçu.
     vues: {
       groupe: 'Affichage',

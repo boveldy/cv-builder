@@ -180,6 +180,7 @@ function EcranEditeur({ cvDepart, onAccueil }) {
 
   return (
     <div className="espace">
+      <h1 className="visuellement-cache">{fr.editeur.titreEcran}</h1>
       <header className="barre no-print">
         <div className="titre-barre">
           <button

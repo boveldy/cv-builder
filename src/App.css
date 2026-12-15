@@ -184,7 +184,7 @@
   color: var(--text);
   font: inherit;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius);
 }
 
@@ -592,7 +592,7 @@
   font: inherit;
   color: var(--primary);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius);
   cursor: pointer;
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { fr } from '../textes/fr.js'
 
 /*
@@ -22,6 +22,8 @@ function DialogueConfirmation({
   onAnnuler,
 }) {
   const dialogue = useRef(null)
+  // Un identifiant par fenêtre : plusieurs existent dans la page (une par liste), un id fixe serait en double.
+  const idTitre = useId()
 
   useEffect(() => {
     const fenetre = dialogue.current
@@ -34,7 +36,7 @@ function DialogueConfirmation({
     <dialog
       ref={dialogue}
       className="dialogue-confirmation"
-      aria-labelledby="dialogue-titre"
+      aria-labelledby={idTitre}
       onCancel={(evenement) => {
         // Échap : on laisse l'état décider de la fermeture.
         evenement.preventDefault()
@@ -45,7 +47,7 @@ function DialogueConfirmation({
       }}
     >
       <div className="dialogue-contenu">
-        <h2 id="dialogue-titre">{titre}</h2>
+        <h2 id={idTitre}>{titre}</h2>
         <p>{message}</p>
         <div className="dialogue-actions">
           <button

@@ -20,10 +20,12 @@
   --text: #1d2733;
   --muted: #5d6b7a;
   --border: #d5dbe3;
+  /* Bordure des champs et des boutons-icônes : 3:1 minimum contre le fond (WCAG 1.4.11). */
+  --border-control: #737f8c;
   --soft: #e8f0f8;
 
   /* États */
-  --success: #2a7d4f;
+  --success: #27744a;
   --success-bg: #e6f4ec;
   --warning: #8a5a00;
   --warning-bg: #fff4d6;
