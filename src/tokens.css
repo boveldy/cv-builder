@@ -19,6 +19,8 @@
   --surface: #ffffff;
   --text: #1d2733;
   --muted: #5d6b7a;
+  /* Exemple grisé dans un champ vide : 4,5:1 minimum contre le blanc (WCAG 1.4.3). */
+  --placeholder: #6b7886;
   --border: #d5dbe3;
   /* Bordure des champs et des boutons-icônes : 3:1 minimum contre le fond (WCAG 1.4.11). */
   --border-control: #737f8c;

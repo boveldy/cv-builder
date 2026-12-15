@@ -53,13 +53,13 @@ function ListeDEntrees({
   const { boutonAjout, rendreLeFocus } = useFocusAjout()
 
   const champs = [
-    { cle: 'title', libelle: libelles.titre },
-    { cle: 'subtitle', libelle: libelles.sousTitre },
-    { cle: 'place', libelle: libelles.lieu },
+    { cle: 'title', libelle: libelles.titre, exemple: libelles.exemples?.titre },
+    { cle: 'subtitle', libelle: libelles.sousTitre, exemple: libelles.exemples?.sousTitre },
+    { cle: 'place', libelle: libelles.lieu, exemple: libelles.exemples?.lieu },
     { cle: 'start', libelle: libelles.debut, date: true },
     { cle: 'end', libelle: libelles.fin, date: true },
     { cle: 'link', libelle: libelles.lien, type: 'url' },
-    { cle: 'text', libelle: libelles.description, multiline: true },
+    { cle: 'text', libelle: libelles.description, multiline: true, exemple: libelles.exemples?.description },
   ]
 
   function ajouterEntree() {
@@ -85,7 +85,7 @@ function ListeDEntrees({
               element={element.title || `${libelles.entree} ${index + 1}`}
             />
           )}
-          {champs.map(({ cle, libelle, type, multiline, date }) => {
+          {champs.map(({ cle, libelle, type, multiline, date, exemple }) => {
             const id = `${element.id}-${cle}`
             const changer = (valeur) => actions.changer([...chemin, index, cle], valeur)
             return date ? (
@@ -97,6 +97,7 @@ function ListeDEntrees({
                 libelle={libelle}
                 type={type}
                 multiline={multiline}
+                exemple={exemple}
                 valeur={element[cle]}
                 onChange={changer}
               />
@@ -104,12 +105,14 @@ function ListeDEntrees({
           })}
           <div className="liste-puces">
             <h4>{fr.editeur.taches}</h4>
+            <p className="reglage-aide">{fr.editeur.aides.taches}</p>
             {(element.bullets ?? []).map((puce, indexPuce) => (
               <div className="puce-edition" key={`${element.id}-puce-${indexPuce}`}>
                 <Champ
                   id={`${element.id}-puce-${indexPuce}`}
                   libelle={`${fr.editeur.tache} ${indexPuce + 1}`}
                   valeur={puce}
+                  exemple={libelles.exemples?.tache}
                   multiline
                   onChange={(valeur) => actions.changer([...chemin, index, 'bullets', indexPuce], valeur)}
                 />
@@ -136,6 +139,7 @@ function ListeDEntrees({
               id={`${element.id}-tags`}
               libelle={libelles.technologies}
               valeur={element.tags}
+              exemple={libelles.exemples?.technologies}
               onChange={(liste) => actions.changer([...chemin, index, 'tags'], liste)}
             />
           )}

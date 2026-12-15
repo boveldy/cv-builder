@@ -909,3 +909,17 @@ dialog.panneau-export-modale .export-volet {
     overflow: hidden;
   }
 }
+
+/* Aide sous un champ, et exemple grisé dans un champ vide. */
+.champ-aide {
+  margin: 0;
+  font-size: var(--text-size-small);
+  color: var(--muted);
+}
+
+.champ input::placeholder,
+.champ textarea::placeholder {
+  color: var(--placeholder);
+  font-style: italic;
+  opacity: 1;
+}

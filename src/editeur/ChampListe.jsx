@@ -10,13 +10,15 @@ import Champ from './Champ.jsx'
   changement. Quand le champ perd le focus, le brouillon est abandonné : le champ
   se remet à afficher le CV, donc il ne peut jamais rester en désaccord avec lui.
 */
-function ChampListe({ id, libelle, valeur, onChange }) {
+function ChampListe({ id, libelle, valeur, onChange, aide, exemple }) {
   const [brouillon, setBrouillon] = useState(null)
 
   return (
     <Champ
       id={id}
       libelle={libelle}
+      aide={aide}
+      exemple={exemple}
       valeur={brouillon ?? texteDepuisListe(valeur)}
       onChange={(texte) => {
         setBrouillon(texte)

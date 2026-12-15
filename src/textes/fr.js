@@ -217,6 +217,7 @@ export const fr = {
       titre: 'Ajouter une section',
       aide: 'Créez une section à vous (Publications, Bénévolat...). Elle est ajoutée à la fin du CV ; dans « Réglages du CV », vous pouvez la masquer ou la déplacer.',
       nomDeLaSection: 'Nom de la section',
+      exemple: 'Bénévolat',
       type: 'Type de contenu',
       ajouter: 'Ajouter la section',
       types: {
@@ -299,6 +300,31 @@ export const fr = {
     libelleMois: 'Mois',
     libelleAnnee: 'Année',
 
+    // Aides sous les champs et exemples grisés dans les champs vides (voir Champ.jsx).
+    aides: {
+      titre: 'Le poste que vous visez, en quelques mots.',
+      resume: 'Deux à quatre phrases : qui vous êtes, ce que vous savez faire, ce que vous cherchez.',
+      taches: 'Une phrase par tâche, qui commence par un verbe (« Développé… », « Mis en place… »). Ajoutez un chiffre quand vous en avez un.',
+      competences: 'Regroupez par catégories : c’est plus lisible qu’une longue liste.',
+    },
+    exemples: {
+      name: 'Camille Martin',
+      title: 'Développeuse web junior',
+      email: 'camille.martin@exemple.fr',
+      phone: '06 12 34 56 78',
+      location: 'Lyon, France',
+      lienNom: 'Portfolio',
+      lienAdresse: 'https://monsite.exemple.fr',
+      detailNom: 'Permis',
+      detailValeur: 'B',
+      resume: 'Développeuse web junior, diplômée en 2026, à l’aise avec React et les bases de données. Je cherche un premier poste dans une équipe produit.',
+      categorieCompetence: 'Langages',
+      valeursCompetence: 'JavaScript, Python, SQL',
+      nomLangue: 'Anglais',
+      niveauLangue: 'Courant (C1)',
+      interet: 'Photographie',
+    },
+
     // Réglages : couleur et sections (affichage et ordre).
     reglages: {
       titre: 'Réglages du CV',
@@ -348,6 +374,14 @@ export const fr = {
         sousTitre: 'Entreprise',
         enCours: "J'occupe encore ce poste",
         technologies: 'Outils et technologies (séparés par des virgules)',
+        exemples: {
+          titre: 'Développeuse web',
+          sousTitre: 'Atelier Numérique',
+          lieu: 'Lyon',
+          description: 'Le contexte et votre rôle, en une ou deux phrases.',
+          tache: 'Développé un tableau de bord utilisé par 40 clients',
+          technologies: 'React, Node.js, Git',
+        },
       },
       education: {
         ...libellesEntreeCommuns,
@@ -356,6 +390,12 @@ export const fr = {
         sousTitre: 'Établissement',
         description: 'Description (mention, option, matières...)',
         enCours: 'Cette formation est en cours',
+        exemples: {
+          titre: 'Licence professionnelle Développement web',
+          sousTitre: 'Université Lyon 1',
+          lieu: 'Lyon',
+          description: 'Mention bien, option cybersécurité',
+        },
       },
       projects: {
         ...libellesEntreeCommuns,
@@ -364,6 +404,13 @@ export const fr = {
         sousTitre: 'Cadre (école, personnel, stage...)',
         enCours: 'Ce projet est en cours',
         technologies: 'Technologies (séparées par des virgules)',
+        exemples: {
+          titre: 'Application de suivi de budget',
+          sousTitre: 'Projet personnel',
+          description: 'Ce que fait le projet, en une phrase.',
+          tache: 'Ajouté l’import automatique des relevés bancaires',
+          technologies: 'React, SQLite',
+        },
       },
       certifications: {
         ...libellesEntreeCommuns,
@@ -373,6 +420,10 @@ export const fr = {
         debut: "Date d'obtention",
         fin: "Date d'expiration",
         enCours: 'Cette certification est toujours valide',
+        exemples: {
+          titre: 'AWS Cloud Practitioner',
+          sousTitre: 'Amazon Web Services',
+        },
       },
     },
   },

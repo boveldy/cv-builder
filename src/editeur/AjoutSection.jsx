@@ -37,6 +37,7 @@ function AjoutSection({ actions, onAjoutee }) {
           id="champ-nom-section"
           libelle={textes.nomDeLaSection}
           valeur={nom}
+          exemple={textes.exemple}
           onChange={setNom}
         />
         <div className="champ">

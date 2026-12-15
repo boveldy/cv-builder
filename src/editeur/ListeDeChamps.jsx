@@ -19,6 +19,8 @@ import { useState } from 'react'
   - avecVisibilite  : ajoute `visible: true` aux nouveaux éléments (éléments de section)
   - selection       : (facultatif) { nom, coche(id), basculer(id) } : ajoute la case « Dans la version … »
                       à chaque élément (voir CaseVersion)
+  - aide            : (facultatif) phrase d'aide affichée sous le titre de la liste
+  - champs[].exemple: (facultatif) exemple grisé dans le champ vide
   - actions         : { changer, ajouter, retirer }, fournies par App
 */
 
@@ -30,6 +32,7 @@ function ListeDeChamps({
   prefixe,
   libelleAjout,
   avecVisibilite = false,
+  aide = null,
   selection = null,
   actions,
 }) {
@@ -56,6 +59,7 @@ function ListeDeChamps({
   return (
     <section className="liste">
       <h3>{titre}</h3>
+      {aide && <p className="reglage-aide">{aide}</p>}
 
       {elements.map((element, index) => (
         <div className="liste-element" key={element.id}>
@@ -66,7 +70,7 @@ function ListeDeChamps({
               element={element.label || `${titre} ${index + 1}`}
             />
           )}
-          {champs.map(({ cle, libelle, format }) => {
+          {champs.map(({ cle, libelle, format, exemple }) => {
             const id = `${element.id}-${cle}`
             const changer = (valeur) =>
               actions.changer([...chemin, index, cle], valeur)
@@ -76,6 +80,7 @@ function ListeDeChamps({
                 key={cle}
                 id={id}
                 libelle={libelle}
+                exemple={exemple}
                 valeur={element[cle]}
                 onChange={changer}
               />
@@ -84,6 +89,7 @@ function ListeDeChamps({
                 key={cle}
                 id={id}
                 libelle={libelle}
+                exemple={exemple}
                 valeur={element[cle]}
                 onChange={changer}
               />
