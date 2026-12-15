@@ -180,13 +180,13 @@ function Pilules({ cv }) {
         {person.title && <p className="cp-titre">{person.title}</p>}
       </header>
 
-      <main className="cp-contenu">
+      <div className="cp-contenu">
         {principales.map(({ cle, section }) => (
           <SectionPrincipale key={cle} cle={cle} section={section} />
         ))}
-      </main>
+      </div>
 
-      <aside className="cp-cote">
+      <div className="cp-cote">
         {avecPhoto && <img className="cp-photo" src={person.photo} alt="" />}
 
         {coteTextes.map(({ cle, section }) => (
@@ -198,7 +198,7 @@ function Pilules({ cv }) {
         {coteListes.map(({ cle, section }) => (
           <SectionCote key={cle} cle={cle} section={section} />
         ))}
-      </aside>
+      </div>
     </article>
   )
 }
