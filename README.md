@@ -1,6 +1,6 @@
 # CV Builder
 
-> Nom de travail. Projet en cours de développement (étape 4 terminée ; prochaine étape : finitions).
+> Nom de travail. Projet en cours de développement (étape 5 terminée ; prochaine étape : moteur de modèles).
 
 Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser et télécharger un PDF propre**. Les données restent dans le navigateur de l'utilisateur.
 
@@ -52,7 +52,7 @@ Autres commandes : `npm test` (tests), `npm run lint` (vérification du code), `
 
 ## Statut
 
-Les étapes 1 (socle), 2 (éditeur), 3 (PDF et modèles) et 4 (versions du CV et sections personnalisées) sont terminées. Étape 5 (finitions) en cours : tailles d'écran d'ordinateur, téléphone, accessibilité (première passe) et aides du formulaire faits ; reste le test avec un lecteur d'écran, les tests sur plusieurs navigateurs et le test avec des utilisateurs.
+Les étapes 1 à 5 (socle, éditeur, PDF et modèles, versions du CV et sections personnalisées, finitions) sont terminées. Le test avec un lecteur d'écran, les tests sur Firefox et Safari et le test avec des utilisateurs sont prévus à l'étape 8, avant la publication. Prochaine étape : moteur de modèles (étape 6).
 
 ## Auteur
 
