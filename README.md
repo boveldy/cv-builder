@@ -49,6 +49,7 @@ Autres commandes : `npm test` (tests), `npm run lint` (vérification du code), `
 - [Écrans de l'application](docs/ECRANS.md)
 - [Schéma de données](docs/SCHEMA_DONNEES.md)
 - [Identité visuelle](docs/IDENTITE_VISUELLE.md)
+- [Créer un modèle](docs/CREER_UN_MODELE.md)
 
 ## Statut
 

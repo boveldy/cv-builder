@@ -86,12 +86,13 @@ Règles :
 
 ## Modèles
 
-Chaque modèle fournit un **manifeste** : ce qu'il sait afficher et ses options.
+Chaque modèle fournit un **manifeste** (`src/templates/<modèle>/manifeste.js`, voir `CREER_UN_MODELE.md`) : `famille` (`sobre`, `colonnes` ou `creatif`), `photo` (affiche la photo ou non) et `ats` (pensé pour les logiciels de tri). Le nom et la description affichés sont dans `fr.modeles`.
 
-- Il sait afficher les cinq types de sections, au minimum dans un style simple, donc aucune section n'est perdue.
+- Il sait afficher les cinq types de sections, au minimum dans un style simple, donc aucune section n'est perdue (cela ne se déclare pas : c'est obligatoire).
 - Il n'imprime jamais le titre d'une section vide.
 - Sa feuille est un seul élément A4 (210 × 297 mm, `overflow: hidden`) portant la classe `.cv-feuille`. L'alerte de dépassement d'une page compare la hauteur du contenu à celle de cette feuille, sans connaître la mise en page du modèle : un nouveau modèle n'a qu'à poser cette classe. Vaut pour les modèles d'une page (contrainte de la V1).
-- L'éditeur utilise le manifeste pour signaler « ce modèle n'affiche pas cette section ».
+- Les règles communes (éléments vides, liens sûrs, contact, police, couleur) sont dans `src/templates/briques.js` et `src/templates/Contact.jsx`, pas dans chaque modèle.
+- L'éditeur utilise le manifeste pour savoir si le modèle affiche la photo (`modeleAffichePhoto`, `src/templates/photo.js`).
 
 ## Évolution du schéma
 
