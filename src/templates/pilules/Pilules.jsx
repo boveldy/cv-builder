@@ -1,12 +1,18 @@
 import './Pilules.css'
+import Contact from '../Contact.jsx'
 import Lien from '../Lien.jsx'
-import { pilePolice } from '../../cv/polices.js'
+import {
+  detailsEntree,
+  lignesContact,
+  photoAffichee,
+  repartirSections,
+  styleFeuille,
+  valeursGroupe,
+} from '../briques.js'
 import { fr } from '../../textes/fr.js'
-import { formaterPeriode } from '../../cv/dates.js'
 import {
   elementsVisibles,
   sectionsAffichees,
-  textesNonVides,
   titreSection,
 } from '../../cv/contenu.js'
 
@@ -21,21 +27,20 @@ import {
   - Ordre dans le HTML = ordre de lecture voulu (nom, contenu, puis colonne
     latérale). La grille CSS place la colonne latérale à gauche à l'écran :
     l'ordre visuel et l'ordre du texte du PDF ne sont donc pas liés.
+  - Les règles communes (quoi afficher, liens sûrs, police, couleur) viennent
+    de `../briques.js`, `../Contact.jsx` et `../Lien.jsx`.
 */
 
 const TYPES_DU_COTE = ['text', 'levels', 'tags']
 
 // Une entrée : une expérience, une formation, un projet, une certification...
 function Entree({ element }) {
-  const lieu = [element.subtitle, element.place].filter(Boolean).join(', ')
-  const detail = [lieu, formaterPeriode(element)].filter(Boolean).join(' · ')
-  const puces = textesNonVides(element.bullets)
-  const technologies = textesNonVides(element.tags)
+  const { ligneDetail, puces, technologies } = detailsEntree(element)
 
   return (
     <div className="cp-entree">
       <p className="cp-poste">{element.title}</p>
-      {detail && <p className="cp-detail">{detail}</p>}
+      {ligneDetail && <p className="cp-detail">{ligneDetail}</p>}
       {element.text && <p>{element.text}</p>}
       {puces.length > 0 && (
         <ul>
@@ -71,7 +76,7 @@ function SectionPrincipale({ cle, section }) {
           <p key={groupe.id} className="cp-groupe">
             <strong>{groupe.label}</strong>
             {groupe.label && ' : '}
-            {textesNonVides(groupe.values).join(', ')}
+            {valeursGroupe(groupe)}
           </p>
         ))}
     </section>
@@ -116,64 +121,35 @@ function SectionCote({ cle, section }) {
 
 // Coordonnées, liens et détails libres (permis, nationalité...).
 // Rien n'est imprimé, titre compris, s'il n'y a rien à montrer.
-function Contact({ person }) {
-  const coordonnees = [person.email, person.phone, person.location].filter(
-    Boolean,
-  )
-  const liens = (person.links ?? []).filter((lien) => lien.url?.trim())
-  const details = (person.details ?? []).filter((detail) =>
-    detail.value?.trim(),
-  )
-
-  if (coordonnees.length + liens.length + details.length === 0) return null
+function ContactCote({ person }) {
+  const lignes = lignesContact(person)
+  if (lignes.length === 0) return null
 
   return (
     <section className="cp-section">
       <h2 className="cp-pilule">{fr.contact}</h2>
-      <ul className="cp-contact">
-        {coordonnees.map((ligne, i) => (
-          <li key={i}>{ligne}</li>
-        ))}
-        {liens.map((lien) => (
-          <li key={lien.id}>
-            {lien.label && `${lien.label} : `}
-            <Lien url={lien.url} />
-          </li>
-        ))}
-        {details.map((detail) => (
-          <li key={detail.id}>
-            {detail.label && `${detail.label} : `}
-            {detail.value}
-          </li>
-        ))}
-      </ul>
+      <Contact lignes={lignes} className="cp-contact" />
     </section>
   )
 }
 
 function Pilules({ cv }) {
-  const { person, design } = cv
+  const { person } = cv
 
-  const sections = sectionsAffichees(cv)
-  const principales = sections.filter(
-    ({ section }) => !TYPES_DU_COTE.includes(section.type),
-  )
-  const cote = sections.filter(({ section }) =>
-    TYPES_DU_COTE.includes(section.type),
+  const { principales, cote } = repartirSections(
+    sectionsAffichees(cv),
+    TYPES_DU_COTE,
   )
   // Les textes (profil) passent avant le contact, les listes courtes après.
   const coteTextes = cote.filter(({ section }) => section.type === 'text')
   const coteListes = cote.filter(({ section }) => section.type !== 'text')
 
-  const avecPhoto = design.showPhoto && person.photo
+  const photo = photoAffichee(cv)
 
   return (
     <article
       className="cv-feuille cv-pilules"
-      style={{
-        '--cv-accent': design.accent,
-        '--cv-font': pilePolice(design.font),
-      }}
+      style={styleFeuille(cv.design)}
     >
       <header className="cp-entete">
         <h1>{person.name}</h1>
@@ -187,13 +163,13 @@ function Pilules({ cv }) {
       </div>
 
       <div className="cp-cote">
-        {avecPhoto && <img className="cp-photo" src={person.photo} alt="" />}
+        {photo && <img className="cp-photo" src={photo} alt="" />}
 
         {coteTextes.map(({ cle, section }) => (
           <SectionCote key={cle} cle={cle} section={section} />
         ))}
 
-        <Contact person={person} />
+        <ContactCote person={person} />
 
         {coteListes.map(({ cle, section }) => (
           <SectionCote key={cle} cle={cle} section={section} />

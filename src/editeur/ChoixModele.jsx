@@ -1,4 +1,11 @@
-import { MODELES } from '../templates/index.js'
+import { useState } from 'react'
+import { MANIFESTES, MODELES } from '../templates/index.js'
+import {
+  TOUTES,
+  clesFiltrees,
+  famillesPresentes,
+  filtresVisibles,
+} from '../templates/galerie.js'
 import { fr } from '../textes/fr.js'
 import './ChoixModele.css'
 
@@ -13,13 +20,42 @@ import './ChoixModele.css'
 
   Les miniatures sont masquées aux lecteurs d'écran et au clavier (`inert`) : le choix
   se fait avec les boutons radio, qui portent le nom et la description du modèle.
+
+  Au-delà de quelques modèles (voir `src/templates/galerie.js`), des filtres par
+  famille apparaissent. Filtrer ne change pas le modèle choisi : s'il est
+  masqué par le filtre, il reste choisi et réapparaît avec « Tous ».
 */
 function ChoixModele({ cvPour, valeur, onChoisir, nom }) {
+  const [filtre, setFiltre] = useState(TOUTES)
+  const avecFiltres = filtresVisibles(MANIFESTES)
+  const cles = clesFiltrees(MANIFESTES, avecFiltres ? filtre : TOUTES)
+
   return (
     <fieldset className="choix-modele">
       <legend>{fr.modeles.titre}</legend>
+      {avecFiltres && (
+        <div
+          className="modeles-filtres"
+          role="group"
+          aria-label={fr.modeles.filtre}
+        >
+          {[TOUTES, ...famillesPresentes(MANIFESTES)].map((famille) => (
+            <button
+              key={famille}
+              type="button"
+              className="modeles-filtre"
+              aria-pressed={filtre === famille}
+              onClick={() => setFiltre(famille)}
+            >
+              {fr.modeles.familles[famille]}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="modeles">
-        {Object.entries(MODELES).map(([cle, Modele]) => (
+        {Object.entries(MODELES)
+          .filter(([cle]) => cles.includes(cle))
+          .map(([cle, Modele]) => (
           <div
             key={cle}
             className={`modele-carte${valeur === cle ? ' modele-choisi' : ''}`}

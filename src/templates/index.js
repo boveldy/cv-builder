@@ -1,10 +1,13 @@
 import Classique from './classique/Classique.jsx'
 import Moderne from './moderne/Moderne.jsx'
 import Pilules from './pilules/Pilules.jsx'
+import { MANIFESTES, MODELE_PAR_DEFAUT } from './manifestes.js'
 
 /*
   Les modèles disponibles : la clé est la valeur de `design.template` dans le CV.
-  Ajouter un modèle = écrire son composant et l'ajouter ici.
+  Ajouter un modèle = écrire son dossier (composant, CSS, manifeste), puis
+  l'inscrire ici (le composant) et dans `manifestes.js` (le manifeste).
+  Voir docs/CREER_UN_MODELE.md.
 */
 export const MODELES = {
   moderne: Moderne,
@@ -12,7 +15,20 @@ export const MODELES = {
   pilules: Pilules,
 }
 
-export const MODELE_PAR_DEFAUT = 'moderne'
+export { MANIFESTES, MODELE_PAR_DEFAUT }
+
+// Garde-fou : un modèle inscrit d'un côté seulement se voit tout de suite, pas chez l'utilisateur.
+const sansManifeste = Object.keys(MODELES).filter(
+  (cle) => !Object.hasOwn(MANIFESTES, cle),
+)
+const sansComposant = Object.keys(MANIFESTES).filter(
+  (cle) => !Object.hasOwn(MODELES, cle),
+)
+if (sansManifeste.length + sansComposant.length > 0) {
+  throw new Error(
+    `Modèles mal inscrits. Sans manifeste : ${sansManifeste.join(', ') || 'aucun'}. Sans composant : ${sansComposant.join(', ') || 'aucun'}.`,
+  )
+}
 
 // Le modèle d'un CV. Un nom inconnu (fichier venu d'une autre version) retombe sur le modèle par défaut.
 export function cleDuModele(cv) {

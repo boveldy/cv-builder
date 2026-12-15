@@ -40,6 +40,14 @@ export const fr = {
   // Modèles de CV : nom et courte description (clé = clé de `MODELES` dans src/templates/index.js).
   modeles: {
     titre: 'Modèle',
+    // Filtres de la galerie (affichés quand il y a beaucoup de modèles) ; clé = famille du manifeste.
+    filtre: 'Afficher les modèles',
+    familles: {
+      toutes: 'Tous',
+      sobre: 'Sobres',
+      colonnes: 'Deux colonnes',
+      creatif: 'Créatifs',
+    },
     moderne: {
       nom: 'Moderne',
       description: 'Bandeau coloré à gauche, deux colonnes',

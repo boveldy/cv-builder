@@ -1,12 +1,19 @@
 import './Moderne.css'
+import Contact from '../Contact.jsx'
 import Lien from '../Lien.jsx'
-import { pilePolice } from '../../cv/polices.js'
+import {
+  detailsEntree,
+  lignesContact,
+  photoAffichee,
+  repartirSections,
+  styleFeuille,
+  texteNiveau,
+  valeursGroupe,
+} from '../briques.js'
 import { fr } from '../../textes/fr.js'
-import { formaterPeriode } from '../../cv/dates.js'
 import {
   elementsVisibles,
   sectionsAffichees,
-  textesNonVides,
   titreSection,
 } from '../../cv/contenu.js'
 
@@ -15,6 +22,8 @@ import {
 
   Le composant reçoit tout le CV dans la prop `cv` (l'objet JSON du schéma)
   et ne contient aucun texte du CV : c'est une fonction données -> page.
+  Les règles communes (quoi afficher, liens sûrs, police, couleur) viennent
+  de `../briques.js`, `../Contact.jsx` et `../Lien.jsx`.
 
   Placement des sections selon leur TYPE, pas leur nom, pour que les sections
   créées par l'utilisateur trouvent aussi leur place :
@@ -26,15 +35,12 @@ const TYPES_DU_BANDEAU = ['groups', 'levels', 'tags']
 
 // Une entrée : une expérience, une formation, un projet, une certification...
 function Entree({ element }) {
-  const lieu = [element.subtitle, element.place].filter(Boolean).join(', ')
-  const detail = [lieu, formaterPeriode(element)].filter(Boolean).join(' · ')
-  const puces = textesNonVides(element.bullets)
-  const technologies = textesNonVides(element.tags)
+  const { ligneDetail, puces, technologies } = detailsEntree(element)
 
   return (
     <div className="cv-entree">
       <p className="cv-poste">{element.title}</p>
-      {detail && <p className="cv-detail">{detail}</p>}
+      {ligneDetail && <p className="cv-detail">{ligneDetail}</p>}
       {element.text && <p>{element.text}</p>}
       {puces.length > 0 && (
         <ul>
@@ -80,16 +86,14 @@ function SectionBandeau({ cle, section }) {
           <p key={groupe.id} className="cv-groupe">
             <strong>{groupe.label}</strong>
             <br />
-            {textesNonVides(groupe.values).join(', ')}
+            {valeursGroupe(groupe)}
           </p>
         ))}
 
       {section.type === 'levels' && (
         <ul>
           {elements.map((langue) => (
-            <li key={langue.id}>
-              {langue.level ? `${langue.name} : ${langue.level}` : langue.name}
-            </li>
+            <li key={langue.id}>{texteNiveau(langue)}</li>
           ))}
         </ul>
       )}
@@ -101,26 +105,33 @@ function SectionBandeau({ cle, section }) {
   )
 }
 
+// Coordonnées, liens et détails libres (permis, nationalité...).
+// Rien n'est imprimé, titre compris, s'il n'y a rien à montrer.
+function ContactBandeau({ person }) {
+  const lignes = lignesContact(person)
+  if (lignes.length === 0) return null
+
+  return (
+    <section>
+      <h2>{fr.contact}</h2>
+      <Contact lignes={lignes} className="cv-contact" />
+    </section>
+  )
+}
+
 function Moderne({ cv }) {
-  const { person, design } = cv
+  const { person } = cv
 
-  const sections = sectionsAffichees(cv)
-  const principales = sections.filter(
-    ({ section }) => !TYPES_DU_BANDEAU.includes(section.type),
+  const { principales, cote: bandeau } = repartirSections(
+    sectionsAffichees(cv),
+    TYPES_DU_BANDEAU,
   )
-  const bandeau = sections.filter(({ section }) =>
-    TYPES_DU_BANDEAU.includes(section.type),
-  )
-
-  const avecPhoto = design.showPhoto && person.photo
+  const photo = photoAffichee(cv)
 
   return (
     <article
       className="cv-feuille cv-moderne"
-      style={{
-        '--cv-accent': design.accent,
-        '--cv-font': pilePolice(design.font),
-      }}
+      style={styleFeuille(cv.design)}
     >
       {/* Des <div>, pas <main> ni <aside> : la page de l'éditeur a déjà ses repères (un seul <main>).
           Ordre dans le HTML = ordre de lecture du PDF (nom, contenu, puis
@@ -135,7 +146,7 @@ function Moderne({ cv }) {
       </div>
 
       <div className="cv-bandeau">
-        {avecPhoto && <img className="cv-photo" src={person.photo} alt="" />}
+        {photo && <img className="cv-photo" src={photo} alt="" />}
 
         <ContactBandeau person={person} />
 
@@ -144,45 +155,6 @@ function Moderne({ cv }) {
         ))}
       </div>
     </article>
-  )
-}
-
-// Coordonnées, liens et détails libres (permis, nationalité...).
-// Rien n'est imprimé, titre compris, s'il n'y a rien à montrer.
-function ContactBandeau({ person }) {
-  const coordonnees = [person.email, person.phone, person.location].filter(
-    Boolean,
-  )
-  // Un lien sans adresse ou un détail sans valeur ne s'imprime pas (cas d'un
-  // élément tout juste ajouté dans le formulaire, encore vide).
-  const liens = (person.links ?? []).filter((lien) => lien.url?.trim())
-  const details = (person.details ?? []).filter((detail) =>
-    detail.value?.trim(),
-  )
-
-  if (coordonnees.length + liens.length + details.length === 0) return null
-
-  return (
-    <section>
-      <h2>{fr.contact}</h2>
-      <ul className="cv-contact">
-        {coordonnees.map((ligne, i) => (
-          <li key={i}>{ligne}</li>
-        ))}
-        {liens.map((lien) => (
-          <li key={lien.id}>
-            {lien.label && `${lien.label} : `}
-            <Lien url={lien.url} />
-          </li>
-        ))}
-        {details.map((detail) => (
-          <li key={detail.id}>
-            {detail.label && `${detail.label} : `}
-            {detail.value}
-          </li>
-        ))}
-      </ul>
-    </section>
   )
 }
 

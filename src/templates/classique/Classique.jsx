@@ -1,11 +1,16 @@
 import './Classique.css'
+import Contact from '../Contact.jsx'
 import Lien from '../Lien.jsx'
-import { pilePolice } from '../../cv/polices.js'
-import { formaterPeriode } from '../../cv/dates.js'
+import {
+  detailsEntree,
+  lignesContact,
+  styleFeuille,
+  texteNiveau,
+  valeursGroupe,
+} from '../briques.js'
 import {
   elementsVisibles,
   sectionsAffichees,
-  textesNonVides,
   titreSection,
 } from '../../cv/contenu.js'
 
@@ -18,14 +23,13 @@ import {
   - Chaque section s'affiche selon son TYPE, donc les sections créées par
     l'utilisateur trouvent aussi leur place.
   - Dates sur la même ligne que le titre, en texte simple.
+  - Les règles communes (quoi afficher, liens sûrs, police, couleur) viennent
+    de `../briques.js`, `../Contact.jsx` et `../Lien.jsx`.
 */
 
 // Une entrée : une expérience, une formation, un projet, une certification...
 function Entree({ element }) {
-  const periode = formaterPeriode(element)
-  const detail = [element.subtitle, element.place].filter(Boolean).join(', ')
-  const puces = textesNonVides(element.bullets)
-  const technologies = textesNonVides(element.tags)
+  const { lieu, periode, puces, technologies } = detailsEntree(element)
 
   return (
     <div className="cl-entree">
@@ -33,7 +37,7 @@ function Entree({ element }) {
         <p className="cl-poste">{element.title}</p>
         {periode && <p className="cl-periode">{periode}</p>}
       </div>
-      {detail && <p className="cl-detail">{detail}</p>}
+      {lieu && <p className="cl-detail">{lieu}</p>}
       {element.text && <p>{element.text}</p>}
       {puces.length > 0 && (
         <ul>
@@ -71,18 +75,12 @@ function Section({ cle, section }) {
           <p key={groupe.id}>
             <strong>{groupe.label}</strong>
             {groupe.label && ' : '}
-            {textesNonVides(groupe.values).join(', ')}
+            {valeursGroupe(groupe)}
           </p>
         ))}
 
       {section.type === 'levels' && (
-        <p>
-          {elements
-            .map((langue) =>
-              langue.level ? `${langue.name} : ${langue.level}` : langue.name,
-            )
-            .join(' · ')}
-        </p>
+        <p>{elements.map(texteNiveau).join(' · ')}</p>
       )}
 
       {section.type === 'tags' && (
@@ -92,63 +90,18 @@ function Section({ cle, section }) {
   )
 }
 
-// Coordonnées, liens et détails libres (permis, nationalité...) sur une ligne.
-// Un lien sans adresse ou un détail sans valeur ne s'imprime pas.
-function Contact({ person }) {
-  const items = [
-    ...[person.email, person.phone, person.location]
-      .filter(Boolean)
-      .map((texte, i) => ({ cle: `contact-${i}`, noeud: texte })),
-    ...(person.links ?? [])
-      .filter((lien) => lien.url?.trim())
-      .map((lien) => ({
-        cle: lien.id,
-        noeud: (
-          <>
-            {lien.label && `${lien.label} : `}
-            <Lien url={lien.url} />
-          </>
-        ),
-      })),
-    ...(person.details ?? [])
-      .filter((detail) => detail.value?.trim())
-      .map((detail) => ({
-        cle: detail.id,
-        noeud: (
-          <>
-            {detail.label && `${detail.label} : `}
-            {detail.value}
-          </>
-        ),
-      })),
-  ]
-
-  if (items.length === 0) return null
-
-  return (
-    <ul className="cl-contact">
-      {items.map(({ cle, noeud }) => (
-        <li key={cle}>{noeud}</li>
-      ))}
-    </ul>
-  )
-}
-
 function Classique({ cv }) {
-  const { person, design } = cv
+  const { person } = cv
 
   return (
     <article
       className="cv-feuille cv-classique"
-      style={{
-        '--cv-accent': design.accent,
-        '--cv-font': pilePolice(design.font),
-      }}
+      style={styleFeuille(cv.design)}
     >
       <header>
         <h1>{person.name}</h1>
         {person.title && <p className="cl-titre">{person.title}</p>}
-        <Contact person={person} />
+        <Contact lignes={lignesContact(person)} className="cl-contact" />
       </header>
 
       {sectionsAffichees(cv).map(({ cle, section }) => (

@@ -1,11 +1,10 @@
-/*
-  Quels modèles affichent la photo (design.showPhoto) ?
-  Fichier sans JSX pour pouvoir être testé : à mettre à jour quand un modèle
-  est ajouté dans `src/templates/index.js`. « classique » n'a pas de photo
-  (compatible logiciels de tri).
-*/
-const MODELES_AVEC_PHOTO = ['moderne', 'pilules']
+import { MANIFESTES } from './manifestes.js'
 
+/*
+  Quels modèles affichent la photo (design.showPhoto) ? Réponse lue dans le
+  manifeste du modèle (`photo` dans `src/templates/<modèle>/manifeste.js`) :
+  plus de liste à mettre à jour à la main. Fichier sans JSX pour pouvoir être testé.
+*/
 export function modeleAffichePhoto(cle) {
-  return MODELES_AVEC_PHOTO.includes(cle)
+  return Object.hasOwn(MANIFESTES, cle) && MANIFESTES[cle].photo === true
 }
