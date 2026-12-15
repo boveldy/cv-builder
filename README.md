@@ -24,6 +24,8 @@ Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser
 - Réglages : couleur (palette) et choix, affichage et ordre des sections
 - Versions du CV : choix de la version affichée, dupliquer, renommer et supprimer une version, choix des projets et des groupes de compétences montrés dans chaque version, titre et résumé propres à une version
 - Sections créées par vous (Publications, Bénévolat...) : nom et type de contenu au choix, masquables, déplaçables et supprimables
+- Aides sous les champs clés et exemples grisés dans les champs vides
+- Accessibilité : focus visible, bordures et textes contrastés, libellés reliés aux champs, repères et titre de page pour les lecteurs d'écran
 - Export et import du CV en JSON, avec validation du fichier
 - Panneau « Exporter » (ordinateur) à deux onglets : PDF (vérifications : une page, A4, texte sélectionnable ; nom de fichier modifiable, proposé à partir du nom du CV, par exemple `cv-prenom-nom.pdf` ; « Enregistrer en PDF » ouvre la fenêtre d'impression, avec une aide : choisir « Enregistrer au format PDF ») et Mes données (export et import JSON, rappel de garder le fichier)
 
@@ -50,7 +52,7 @@ Autres commandes : `npm test` (tests), `npm run lint` (vérification du code), `
 
 ## Statut
 
-Les étapes 1 (socle), 2 (éditeur), 3 (PDF et modèles) et 4 (versions du CV et sections personnalisées) sont terminées. Étape 5 (finitions) en cours : tailles d'écran d'ordinateur faites, téléphone fait ; reste l'accessibilité et les tests sur plusieurs navigateurs.
+Les étapes 1 (socle), 2 (éditeur), 3 (PDF et modèles) et 4 (versions du CV et sections personnalisées) sont terminées. Étape 5 (finitions) en cours : tailles d'écran d'ordinateur, téléphone, accessibilité (première passe) et aides du formulaire faits ; reste le test avec un lecteur d'écran, les tests sur plusieurs navigateurs et le test avec des utilisateurs.
 
 ## Auteur
 
