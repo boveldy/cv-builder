@@ -13,8 +13,8 @@ Exemple pour un modèle `nordique` :
 2. **Inscrire le manifeste** dans `src/templates/manifestes.js` (import + une ligne dans `MANIFESTES`).
 3. **Inscrire le composant** dans `src/templates/index.js` (import + une ligne dans `MODELES`). Si l'une des deux inscriptions manque, l'application s'arrête avec un message qui nomme le modèle.
 4. **Ajouter le nom et la description** dans `fr.modeles` (`src/textes/fr.js`) : `nordique: { nom: '…', description: '…' }`.
-5. **Vérifier** : `npm test` (le manifeste et les textes sont testés), `npm run lint`, puis ouvrir l'accueil : la miniature apparaît toute seule.
-6. **Test PDF** (Edge sans interface) : 1 page A4, texte sélectionnable, ordre de lecture correct, avec les 6 polices et un CV long.
+5. **Vérifier** : `npm test` (le manifeste, les textes et les repères de style sont testés), `npm run lint`, puis ouvrir l'accueil : la miniature apparaît toute seule.
+6. **Test PDF** (Edge ou Chrome sans interface) : depuis `outils/verif-pdf`, `npm install` la première fois, puis `node verif-pdf.mjs`. Le script lit `MANIFESTES` et `POLICES` du dépôt : le nouveau modèle est testé tout seul, avec les 6 polices et quatre CV d'essai (exemple, long, vide, avec photo si le modèle l'affiche). Il vérifie : 1 page A4, texte sélectionnable, nom en premier, rien de coupé, alerte « dépasse 1 page » exactement quand le contenu dépasse, ordre des sections pour un modèle `ats`. Un échec est détaillé et ses PDF et images sont gardés dans `outils/verif-pdf/output/` (ignoré par Git). Options utiles : `--sans-build` (ne pas refaire le build), `--modele nordique`, `--police Verdana`, `--variante long`, `--garder` (garder tous les PDF). Après un changement du code commun des modèles, `--reference <dossier dist d'avant>` compare aussi le texte et l'image de la feuille, pixel pour pixel, avec un build précédent.
 
 ## Le composant
 
@@ -45,6 +45,18 @@ export default {
 ```
 
 Fichier sans JSX, pour pouvoir être testé. Le test vérifie la famille, les deux booléens, la présence du nom et de la description dans `fr.modeles`, et qu'un modèle `ats` n'affiche pas de photo.
+
+## Les repères de style communs (`src/templates/reperes.css`)
+
+Les valeurs partagées par tous les modèles sont écrites une seule fois, dans `reperes.css`, sur `.cv-feuille`. Un modèle les lit avec `var(--cv-…)` au lieu de les réécrire :
+
+- **Couleurs** : `--cv-text` (texte), `--cv-muted` (dates, lieux), `--cv-on-accent` (texte posé sur la couleur d'accent) ; l'accent lui-même (`--cv-accent`) vient des données, posé en ligne par `styleFeuille`.
+- **Tailles de texte** : `--cv-t-corps`, `--cv-t-petit`, `--cv-t-poste`, `--cv-t-nom`, et `--cv-interligne`. Jamais moins de 9 pt (lisible une fois imprimé).
+- **Espacements verticaux** : `--cv-espace-entree` et `--cv-espace-section`.
+
+Reste propre au modèle : le dessin (grille, marges de la feuille, titres, bandeaux, pilules). Un titre peut avoir sa propre taille (au moins 9 pt).
+
+`src/templates/reperes.test.js` lit le vrai CSS : un nouveau modèle est contrôlé sans rien ajouter. Il vérifie le contraste (texte sur blanc, et chaque couleur de la palette en titre sur blanc et en fond sous du texte, 4,5:1 au minimum), les tailles (9 pt au moins), l'absence de couleur écrite en dur (`#…`, `rgb()`, `hsl()`) et que le CSS du modèle utilise `var(--cv-t-corps)` et un espacement commun.
 
 ## Ce qu'on ne fait pas
 
