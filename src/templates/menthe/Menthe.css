@@ -1,0 +1,133 @@
+/*
+  Modèle « menthe ».
+  Couleurs, tailles et espacements communs : voir `reperes.css`.
+*/
+
+.cv-menthe {
+  color: var(--cv-text);
+  font-family: var(--cv-font);
+  overflow-wrap: anywhere;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72mm;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    'nom droite'
+    'bande droite'
+    'gauche droite';
+}
+
+.cv-menthe a {
+  color: inherit;
+}
+
+.cv-menthe p,
+.cv-menthe ul {
+  margin: 0;
+}
+
+.cv-menthe p,
+.cv-menthe li {
+  font-size: var(--cv-t-corps);
+  line-height: var(--cv-interligne);
+}
+
+.cm-entete {
+  grid-area: nom;
+  min-height: 24mm;
+  padding: 10mm 8mm 6mm 10mm;
+}
+
+.cm-entete h1 {
+  margin: 0;
+  font-size: var(--cv-t-nom);
+  line-height: 1.15;
+}
+
+.cv-menthe .cm-titre {
+  margin-top: 1mm;
+  font-size: 13pt;
+  font-weight: bold;
+}
+
+.cm-bande {
+  grid-area: bande;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  min-height: 34mm;
+  box-sizing: border-box;
+  padding: 5mm 8mm 5mm 10mm;
+  background: color-mix(in srgb, var(--cv-accent) 22%, var(--cv-on-accent));
+}
+
+.cm-gauche {
+  grid-area: gauche;
+  min-width: 0;
+  padding: 7mm 8mm 8mm 10mm;
+}
+
+.cm-droite {
+  grid-area: droite;
+  min-width: 0;
+  padding: 10mm 8mm 8mm;
+  background: color-mix(in srgb, var(--cv-accent) 13%, var(--cv-on-accent));
+}
+
+.cm-photo {
+  display: block;
+  width: 48mm;
+  height: 48mm;
+  margin: 0 auto 9mm;
+  object-fit: cover;
+}
+
+.cm-section {
+  margin-bottom: var(--cv-espace-section);
+}
+
+.cm-section h2 {
+  margin: 0 0 3mm;
+  font-size: 12pt;
+  text-transform: uppercase;
+}
+
+.cm-section ul {
+  padding-left: 5mm;
+}
+
+.cm-section .cm-simple {
+  padding-left: 0;
+  list-style: none;
+}
+
+.cm-simple li {
+  margin-bottom: 1mm;
+}
+
+.cm-entree {
+  margin-bottom: var(--cv-espace-entree);
+}
+
+.cv-menthe .cm-poste {
+  font-size: var(--cv-t-poste);
+  font-weight: bold;
+}
+
+.cv-menthe .cm-detail {
+  font-size: var(--cv-t-petit);
+  color: var(--cv-muted);
+}
+
+/* Compétences sur deux colonnes, soulignées d'un trait de couleur */
+.cm-groupes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cv-espace-entree) 6mm;
+}
+
+.cm-groupe {
+  padding-bottom: 1.5mm;
+  border-bottom: 1.5mm solid color-mix(in srgb, var(--cv-accent) 45%, var(--cv-on-accent));
+}

@@ -1,6 +1,11 @@
+import arche from './arche/manifeste.js'
 import classique from './classique/manifeste.js'
+import marge from './marge/manifeste.js'
+import menthe from './menthe/manifeste.js'
 import moderne from './moderne/manifeste.js'
 import pilules from './pilules/manifeste.js'
+import plume from './plume/manifeste.js'
+import sable from './sable/manifeste.js'
 
 /*
   Le manifeste de chaque modèle : ce qu'il est et ce qu'il sait faire.
@@ -21,6 +26,11 @@ export const MANIFESTES = {
   moderne,
   classique,
   pilules,
+  arche,
+  sable,
+  menthe,
+  marge,
+  plume,
 }
 
 export const MODELE_PAR_DEFAUT = 'moderne'

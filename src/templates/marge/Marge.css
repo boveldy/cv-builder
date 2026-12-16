@@ -1,0 +1,87 @@
+/*
+  Modèle « marge ».
+  Couleurs, tailles et espacements communs : voir `reperes.css`.
+*/
+
+.cv-marge {
+  color: var(--cv-text);
+  font-family: var(--cv-font);
+  box-sizing: border-box;
+  padding: 14mm 16mm;
+  overflow-wrap: anywhere;
+}
+
+.cv-marge a {
+  color: inherit;
+}
+
+.cv-marge p,
+.cv-marge ul {
+  margin: 0;
+}
+
+.cv-marge p,
+.cv-marge li {
+  font-size: var(--cv-t-corps);
+  line-height: var(--cv-interligne);
+}
+
+.cg-entete {
+  margin-bottom: var(--cv-espace-section);
+  padding-bottom: 4mm;
+  border-bottom: 0.8mm solid var(--cv-accent);
+}
+
+.cg-entete h1 {
+  margin: 0;
+  color: var(--cv-accent);
+  font-size: var(--cv-t-nom);
+  line-height: 1.15;
+}
+
+.cv-marge .cg-titre {
+  margin-top: 1mm;
+  font-size: 13pt;
+}
+
+.cv-marge .cg-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 6mm;
+  margin-top: 3mm;
+  padding: 0;
+  list-style: none;
+}
+
+/* Titre dans la marge, contenu à droite */
+.cg-section {
+  display: grid;
+  grid-template-columns: 36mm minmax(0, 1fr);
+  gap: 5mm;
+  margin-bottom: var(--cv-espace-section);
+}
+
+.cg-section h2 {
+  margin: 0;
+  color: var(--cv-accent);
+  font-size: 10pt;
+  text-transform: uppercase;
+}
+
+.cg-section ul {
+  padding-left: 5mm;
+}
+
+.cg-entree {
+  margin-bottom: var(--cv-espace-entree);
+}
+
+.cv-marge .cg-poste {
+  font-size: var(--cv-t-poste);
+  font-weight: bold;
+}
+
+.cv-marge .cg-detail {
+  font-size: var(--cv-t-petit);
+  color: var(--cv-muted);
+}

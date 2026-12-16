@@ -1,0 +1,167 @@
+/*
+  Modèle « arche ».
+  Couleurs, tailles et espacements communs : voir `reperes.css`.
+*/
+
+.cv-arche {
+  --ca-gris: color-mix(in srgb, var(--cv-text) 11%, var(--cv-on-accent));
+
+  color: var(--cv-text);
+  font-family: var(--cv-font);
+
+  display: grid;
+  grid-template-columns: 74mm minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    'cote entete'
+    'cote contenu';
+}
+
+.ca-entete,
+.ca-contenu,
+.ca-cote {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cv-arche a {
+  color: inherit;
+}
+
+.cv-arche p,
+.cv-arche ul {
+  margin: 0;
+}
+
+.cv-arche p,
+.cv-arche li {
+  font-size: var(--cv-t-corps);
+  line-height: var(--cv-interligne);
+}
+
+.ca-entete {
+  grid-area: entete;
+  background: var(--ca-gris);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 50mm;
+  box-sizing: border-box;
+  margin: 8mm 8mm 0 0;
+  padding: 6mm 8mm;
+  text-align: center;
+}
+
+.ca-entete h1 {
+  margin: 0;
+  font-size: var(--cv-t-nom);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.cv-arche .ca-titre {
+  margin-top: 3mm;
+  font-size: 13pt;
+}
+
+.ca-contenu {
+  grid-area: contenu;
+  padding: 8mm 10mm 10mm 8mm;
+}
+
+.ca-cote {
+  grid-area: cote;
+  display: flex;
+  flex-direction: column;
+  /* En haut, le gris s'arrête au bas de la photo (même hauteur que l'en-tête). */
+  background: linear-gradient(var(--ca-gris), var(--ca-gris)) no-repeat 8mm 8mm / calc(100% - 8mm) 50mm;
+  padding-top: 8mm;
+}
+
+/* Le gris reprend sous le bloc photo et contact, jusqu'en bas. */
+.ca-bas {
+  flex: 1;
+  /* Même largeur que l'arche : le gris ne touche pas les bords. */
+  margin: 0 8mm 8mm;
+  padding: 6mm 5mm;
+  background: var(--ca-gris);
+}
+
+/* Bloc photo et contact, arrondi en haut */
+.ca-arc {
+  margin: 0 8mm var(--cv-espace-section);
+  padding: 4mm 5mm 6mm;
+  border-radius: 29mm 29mm 0 0;
+  background: var(--cv-accent);
+  color: var(--cv-on-accent);
+}
+
+.ca-photo {
+  display: block;
+  width: 46mm;
+  height: 46mm;
+  margin: 0 auto 6mm;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Sans photo, le titre reste sous l'arrondi. */
+.ca-arc > section:first-child {
+  padding-top: 14mm;
+}
+
+.ca-titre-contact {
+  margin: 0 0 2mm;
+  font-size: 11pt;
+  text-align: center;
+}
+
+.ca-section {
+  margin-bottom: var(--cv-espace-section);
+}
+
+.ca-bandeau {
+  margin: 0 0 3mm;
+  padding: 1.6mm 3mm;
+  background: var(--ca-gris);
+  font-size: 10pt;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.ca-cote .ca-bandeau {
+  background: var(--cv-accent);
+  color: var(--cv-on-accent);
+}
+
+.cv-arche .ca-liste {
+  padding-left: 0;
+  list-style: none;
+}
+
+.ca-liste li {
+  margin-bottom: 1mm;
+}
+
+.ca-entree {
+  margin-bottom: var(--cv-espace-entree);
+}
+
+.cv-arche .ca-poste {
+  font-size: var(--cv-t-poste);
+  font-weight: bold;
+}
+
+.cv-arche .ca-detail {
+  font-size: var(--cv-t-petit);
+  color: var(--cv-muted);
+}
+
+.ca-entree ul {
+  margin: 1mm 0;
+  padding-left: 5mm;
+}
+
+.ca-groupe {
+  margin-bottom: 1.5mm;
+}

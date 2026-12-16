@@ -1,6 +1,11 @@
+import Arche from './arche/Arche.jsx'
 import Classique from './classique/Classique.jsx'
+import Marge from './marge/Marge.jsx'
+import Menthe from './menthe/Menthe.jsx'
 import Moderne from './moderne/Moderne.jsx'
 import Pilules from './pilules/Pilules.jsx'
+import Plume from './plume/Plume.jsx'
+import Sable from './sable/Sable.jsx'
 import { MANIFESTES, MODELE_PAR_DEFAUT } from './manifestes.js'
 
 /*
@@ -13,6 +18,11 @@ export const MODELES = {
   moderne: Moderne,
   classique: Classique,
   pilules: Pilules,
+  arche: Arche,
+  sable: Sable,
+  menthe: Menthe,
+  marge: Marge,
+  plume: Plume,
 }
 
 export { MANIFESTES, MODELE_PAR_DEFAUT }

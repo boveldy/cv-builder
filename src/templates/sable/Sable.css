@@ -1,0 +1,121 @@
+/*
+  Modèle « sable ».
+  Couleurs, tailles et espacements communs : voir `reperes.css`.
+*/
+
+.cv-sable {
+  color: var(--cv-text);
+  font-family: var(--cv-font);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 8mm;
+  overflow-wrap: anywhere;
+}
+
+.cv-sable a {
+  color: inherit;
+}
+
+.cv-sable p,
+.cv-sable ul {
+  margin: 0;
+}
+
+.cv-sable p,
+.cv-sable li {
+  font-size: var(--cv-t-corps);
+  line-height: var(--cv-interligne);
+}
+
+.cs-entete {
+  display: flex;
+  align-items: center;
+  gap: 8mm;
+}
+
+.cs-entete > div {
+  min-width: 0;
+}
+
+.cs-entete h2 {
+  margin: 0 0 1mm;
+  color: var(--cv-accent);
+  font-size: 11pt;
+}
+
+.cs-photo {
+  width: 42mm;
+  height: 42mm;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cs-entete h1 {
+  margin: 0;
+  font-size: var(--cv-t-nom);
+  line-height: 1.15;
+}
+
+.cv-sable .cs-titre {
+  margin-bottom: 2mm;
+  font-size: 14pt;
+  font-weight: bold;
+}
+
+/* Coordonnées en ligne */
+.cv-sable .cs-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5mm 6mm;
+  margin: 6mm 0;
+  padding: 0 2mm;
+  list-style: none;
+}
+
+.cs-corps {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 62mm;
+  gap: 6mm;
+}
+
+/* Bloc principal teinté, de la couleur choisie */
+.cs-gauche {
+  padding: 5mm;
+  background: color-mix(in srgb, var(--cv-accent) 12%, var(--cv-on-accent));
+}
+
+.cs-droite {
+  padding-top: 1mm;
+}
+
+.cs-section {
+  margin-bottom: var(--cv-espace-section);
+}
+
+.cs-section h2 {
+  margin: 0 0 3mm;
+  color: var(--cv-accent);
+  font-size: 13pt;
+  font-weight: normal;
+}
+
+.cs-section ul {
+  padding-left: 5mm;
+}
+
+.cs-entree {
+  margin-bottom: var(--cv-espace-entree);
+}
+
+.cv-sable .cs-poste {
+  font-size: var(--cv-t-poste);
+  font-weight: bold;
+}
+
+.cv-sable .cs-detail {
+  font-size: var(--cv-t-petit);
+  color: var(--cv-muted);
+}

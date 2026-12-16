@@ -60,9 +60,31 @@ export const fr = {
       nom: 'Pilules',
       description: 'Colonne latérale, en-tête coloré, titres en pilules',
     },
+    arche: {
+      nom: 'Arche',
+      description: 'Deux colonnes, photo et contact dans une arche',
+    },
+    sable: {
+      nom: 'Sable',
+      description: 'Photo en en-tête, bloc teinté et colonne à droite',
+    },
+    menthe: {
+      nom: 'Menthe',
+      description: 'Profil en bandeau, colonne droite teintée avec photo',
+    },
+    marge: {
+      nom: 'Marge',
+      description: 'Une colonne, titres dans la marge, pour les logiciels de tri',
+    },
+    plume: {
+      nom: 'Plume',
+      description: 'Nom manuscrit, photo et colonne séparée par un trait',
+    },
     accueilAide:
       "S'applique à un CV vide ou à l'exemple. Un CV repris ou importé garde son modèle, modifiable ensuite dans l'éditeur.",
   },
+
+  informationsPersonnelles: 'Informations personnelles',
 
   // Panneau d'export (ordinateur) : onglets PDF et Mes données (JSON).
   export: {
