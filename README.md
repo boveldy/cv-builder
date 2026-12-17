@@ -1,6 +1,6 @@
-# CV Builder
+# BovCV
 
-> Nom de travail. Projet en cours de développement (étape 6 terminée ; étape 7 terminée : 10 modèles). Version provisoire en ligne : https://boveldy.github.io/cv-builder/
+> Projet en cours de développement (étape 6 terminée ; étape 7 terminée : 10 modèles). Version provisoire en ligne : https://boveldy.github.io/cv-builder/
 
 Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser et télécharger un PDF propre**. Les données restent dans le navigateur de l'utilisateur.
 

@@ -93,10 +93,11 @@ Par lots de 5, chaque lot validé avec le test PDF avant de passer au suivant (a
 **Livrable** : une galerie de 10 à 20 modèles, tous vérifiés.
 
 ## Étape 8 : Lancement (S)
-- [ ] Choisir le nom définitif du projet (case de l'étape 0, à faire juste avant de rendre le dépôt public)
+- [x] Choisir le nom définitif du projet : **BovCV** (17/12)
+- [ ] Revoir le design de l'accueil et ajouter une page de description, avant les captures du README (essai « sobre » du 17/12 annulé)
 - [ ] README complet avec captures d'écran
-- [ ] Licence ajoutée au dépôt
-- [ ] Vérifier qu'**aucune donnée personnelle** n'est dans le dépôt ni dans son historique
+- [x] Licence ajoutée au dépôt (MIT, fichier `LICENSE`, 17/12)
+- [x] Vérifier qu'**aucune donnée personnelle** n'est dans le dépôt ni dans son historique (vérifié le 17/12, email des commits gardé à ma demande)
 - [ ] Test avec un lecteur d'écran (NVDA ou Narrateur) : accueil, formulaire, fenêtres de confirmation, panneau d'export, annonce de l'alerte d'une page et de l'état de la sauvegarde (reporté de l'étape 5)
 - [ ] Tests à la main sur Firefox et Safari : accueil, exemple, export PDF, rechargement de la page (reporté de l'étape 5)
 - [ ] Test avec 3 à 5 personnes qui n'ont jamais vu l'outil, puis corrections (reporté de l'étape 5)

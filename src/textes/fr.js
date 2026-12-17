@@ -30,7 +30,7 @@ export const fr = {
 
   // Barre du haut et messages de l'application.
   application: {
-    nom: 'CV Builder',
+    nom: 'BovCV',
     // Le PDF passe par la fenêtre d'impression du navigateur : on le dit sous le bouton.
     telechargerPdf: 'Enregistrer en PDF',
     aidePdf: 'Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF ».',
