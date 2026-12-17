@@ -1,5 +1,7 @@
 import arche from './arche/manifeste.js'
 import classique from './classique/manifeste.js'
+import dome from './dome/manifeste.js'
+import etoile from './etoile/manifeste.js'
 import marge from './marge/manifeste.js'
 import menthe from './menthe/manifeste.js'
 import moderne from './moderne/manifeste.js'
@@ -31,6 +33,8 @@ export const MANIFESTES = {
   menthe,
   marge,
   plume,
+  dome,
+  etoile,
 }
 
 export const MODELE_PAR_DEFAUT = 'moderne'

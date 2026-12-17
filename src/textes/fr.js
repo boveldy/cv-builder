@@ -80,6 +80,14 @@ export const fr = {
       nom: 'Plume',
       description: 'Nom manuscrit, photo et colonne séparée par un trait',
     },
+    dome: {
+      nom: 'Dôme',
+      description: 'Deux colonnes, blocs arrondis et photo cerclée',
+    },
+    etoile: {
+      nom: 'Étoile',
+      description: 'Grand nom, colonne teintée et repères en étoile',
+    },
     accueilAide:
       "S'applique à un CV vide ou à l'exemple. Un CV repris ou importé garde son modèle, modifiable ensuite dans l'éditeur.",
   },

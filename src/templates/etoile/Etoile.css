@@ -1,0 +1,155 @@
+/*
+  Modèle « étoile ».
+  Couleurs, tailles et espacements communs : voir `reperes.css`.
+*/
+
+.cv-etoile {
+  --ce-teinte: color-mix(in srgb, var(--cv-accent) 14%, var(--cv-on-accent));
+
+  color: var(--cv-text);
+  font-family: var(--cv-font);
+
+  display: grid;
+  grid-template-columns: 70mm minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    'cote entete'
+    'cote contenu';
+  column-gap: 8mm;
+}
+
+.ce-entete,
+.ce-contenu,
+.ce-cote {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cv-etoile a {
+  color: inherit;
+}
+
+.cv-etoile p,
+.cv-etoile ul {
+  margin: 0;
+}
+
+.cv-etoile p,
+.cv-etoile li {
+  font-size: var(--cv-t-corps);
+  line-height: var(--cv-interligne);
+}
+
+.ce-entete {
+  grid-area: entete;
+  padding: 12mm 10mm 7mm 0;
+}
+
+.ce-entete h1 {
+  margin: 0;
+  font-size: 34pt;
+  font-weight: normal;
+  line-height: 1.05;
+}
+
+.cv-etoile .ce-titre {
+  margin-top: 3mm;
+  font-size: 14pt;
+}
+
+/* Colonne teintée, arrondie en haut à droite */
+.ce-cote {
+  grid-area: cote;
+  margin-left: 7mm;
+  padding: 10mm 5mm;
+  border-radius: 0 35mm 0 0;
+  background: var(--ce-teinte);
+  text-align: center;
+}
+
+.ce-photo {
+  display: block;
+  width: 50mm;
+  height: 50mm;
+  margin: 0 auto 10mm;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Trait vertical qui relie les repères */
+.ce-contenu {
+  grid-area: contenu;
+  margin-bottom: 8mm;
+  padding: 0 10mm 0 7mm;
+  border-left: 0.4mm solid var(--cv-accent);
+}
+
+.ce-section {
+  margin-bottom: var(--cv-espace-section);
+}
+
+.ce-rubrique {
+  position: relative;
+  margin: 0 0 3mm;
+  font-size: 14pt;
+  font-weight: normal;
+}
+
+/* Repère en étoile à quatre branches, posé sur le trait */
+.ce-contenu .ce-rubrique::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -9.7mm;
+  width: 5mm;
+  height: 5mm;
+  transform: translateY(-50%);
+  background: var(--cv-accent);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.cv-etoile .ce-liste {
+  padding-left: 0;
+  list-style: none;
+}
+
+.ce-liste li {
+  margin-bottom: 1mm;
+}
+
+.cv-etoile .ce-etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+  padding-left: 0;
+  list-style: none;
+}
+
+.ce-etiquettes li {
+  padding: 1mm 4mm;
+  border-radius: 3mm;
+  background: var(--ce-teinte);
+}
+
+.ce-groupe {
+  margin-bottom: 2.5mm;
+}
+
+.ce-entree {
+  margin-bottom: var(--cv-espace-entree);
+}
+
+.cv-etoile .ce-poste {
+  font-size: var(--cv-t-poste);
+  font-weight: bold;
+}
+
+.cv-etoile .ce-detail {
+  font-size: var(--cv-t-petit);
+  color: var(--cv-muted);
+}
+
+.ce-entree ul {
+  margin: 1mm 0;
+  padding-left: 5mm;
+}

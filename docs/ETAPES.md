@@ -85,10 +85,10 @@ Par lots de 5, chaque lot validé avec le test PDF avant de passer au suivant (a
   - 6e modèle « menthe » (deux colonnes, photo) : codé le 16/12, tests, lint, build et test PDF réussis ; validé par moi et mis en ligne le 17/12
   - 7e modèle « marge » (une colonne, sobre, logiciels de tri ; design au choix de Claude) : codé le 16/12, test PDF réussi ; validé par moi et mis en ligne le 17/12
   - 8e modèle « plume » (créatif, deux colonnes, photo) : codé le 16/12, tests, lint, build et test PDF réussis ; validé par moi et mis en ligne le 17/12. Les 8 modèles du lot sont codés
-- [ ] Lot 2 : 8 → 13 modèles (variantes par métier : technique, santé, commerce, étudiant, créatif)
-- [ ] Lot 3 : 13 → 20 modèles
+- [x] Lot 2 (arrêté à 10 modèles le 17/12) : 8 à 10 modèles
+  - 9e modèle « dôme » (deux colonnes, photo) : codé le 17/12, tests, lint, build et test PDF réussis ; validé par moi le 17/12
+  - 10e modèle « Étoile » (créatif, deux colonnes, photo) : codé le 17/12, tests, lint, build et test PDF réussis ; validé par moi le 17/12
 - [ ] Pour chaque lot : miniatures, noms et descriptions dans `fr.modeles`, test PDF, test avec un CV long et un CV vide, mise à jour du README
-- [ ] Exemples de CV fictifs par métier pour la galerie (données inventées)
 
 **Livrable** : une galerie de 10 à 20 modèles, tous vérifiés.
 
@@ -132,6 +132,7 @@ Pour les développeurs : installer et lancer l'outil en local avec une commande 
 
 ## Étape 11 : Après le lancement
 Les cinq dernières cases sont des idées notées le 14/12, à trier et à découper avant de les commencer.
+- [ ] Lot 3 de modèles : 13 à 20 (déplacé de l'étape 7 le 17/12)
 - [ ] Mode d'édition directe sur l'aperçu (F19), au choix de l'utilisateur
 - [ ] Version anglaise (interface et modèles)
 - [ ] Adaptation à une offre : coller une offre, score de correspondance, mots-clés manquants
@@ -143,3 +144,5 @@ Les cinq dernières cases sont des idées notées le 14/12, à trier et à déco
 - [ ] Application installable et utilisable hors ligne (PWA) ; mode sombre de l'éditeur ; ambiances de couleur 2 et 3 (notées à l'étape 0)
 - [ ] Import depuis un PDF ou LinkedIn ; aperçu et export sur plusieurs pages
 - [ ] Mesure d'audience sans cookies, formulaire de retours, guide de contribution pour proposer des modèles, autres langues
+- [ ] Reste du lot 2 : 11e au 13e modèle (déplacé de l'étape 7 le 17/12)
+- [ ] Exemples de CV fictifs par métier pour la galerie (données inventées)

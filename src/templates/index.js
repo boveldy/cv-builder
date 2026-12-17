@@ -1,5 +1,7 @@
 import Arche from './arche/Arche.jsx'
 import Classique from './classique/Classique.jsx'
+import Dome from './dome/Dome.jsx'
+import Etoile from './etoile/Etoile.jsx'
 import Marge from './marge/Marge.jsx'
 import Menthe from './menthe/Menthe.jsx'
 import Moderne from './moderne/Moderne.jsx'
@@ -23,6 +25,8 @@ export const MODELES = {
   menthe: Menthe,
   marge: Marge,
   plume: Plume,
+  dome: Dome,
+  etoile: Etoile,
 }
 
 export { MANIFESTES, MODELE_PAR_DEFAUT }
