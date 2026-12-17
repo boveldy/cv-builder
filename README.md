@@ -1,6 +1,6 @@
 # CV Builder
 
-> Nom de travail. Projet en cours de développement (étape 6 terminée ; étape 7 en cours : modèles supplémentaires, les 8 modèles du lot 1 codés, à valider). Version provisoire en ligne : https://boveldy.github.io/cv-builder/
+> Nom de travail. Projet en cours de développement (étape 6 terminée ; étape 7 en cours : modèles supplémentaires, lot 1 terminé (8 modèles)). Version provisoire en ligne : https://boveldy.github.io/cv-builder/
 
 Un outil gratuit, sans compte, pour **choisir un modèle de CV, le personnaliser et télécharger un PDF propre**. Les données restent dans le navigateur de l'utilisateur.
 
@@ -53,7 +53,7 @@ Autres commandes : `npm test` (tests), `npm run lint` (vérification du code), `
 
 ## Statut
 
-Les étapes 1 à 6 (socle, éditeur, PDF et modèles, versions du CV et sections personnalisées, finitions, moteur de modèles) sont terminées. Le moteur de modèles comprend des briques communes, un manifeste par modèle, des filtres de galerie, des repères de style communs (`src/templates/reperes.css`, testés) et un test PDF automatique de tous les modèles (`outils/verif-pdf`, voir [Créer un modèle](docs/CREER_UN_MODELE.md)). Le test avec un lecteur d'écran, les tests sur Firefox et Safari et le test avec des utilisateurs sont prévus à l'étape 8, avant la publication. Une version provisoire est en ligne sur GitHub Pages (https://boveldy.github.io/cv-builder/, déploiement automatique à chaque push sur `main`, voir `.github/workflows/deploiement.yml`). Prochaine étape : modèles supplémentaires (étape 7, lot 1 : de 3 à 8 modèles).
+Les étapes 1 à 6 (socle, éditeur, PDF et modèles, versions du CV et sections personnalisées, finitions, moteur de modèles) sont terminées. Le moteur de modèles comprend des briques communes, un manifeste par modèle, des filtres de galerie, des repères de style communs (`src/templates/reperes.css`, testés) et un test PDF automatique de tous les modèles (`outils/verif-pdf`, voir [Créer un modèle](docs/CREER_UN_MODELE.md)). Le test avec un lecteur d'écran, les tests sur Firefox et Safari et le test avec des utilisateurs sont prévus à l'étape 8, avant la publication. Une version provisoire est en ligne sur GitHub Pages (https://boveldy.github.io/cv-builder/, déploiement automatique à chaque push sur `main`, voir `.github/workflows/deploiement.yml`). Prochaine étape : modèles supplémentaires (étape 7, lot 2 : de 8 à 13 modèles).
 
 ## Auteur
 

@@ -79,12 +79,12 @@ Mise en ligne anticipée sur demande, pour avoir une version à montrer pendant 
 
 ## Étape 7 : Modèles supplémentaires (L)
 Par lots de 5, chaque lot validé avec le test PDF avant de passer au suivant (ajoutée le 14/12). Modèles originaux : on reprend des dispositions courantes, jamais les données, textes, photos ni éléments graphiques d'un CV de référence.
-- [ ] Lot 1 : 3 → 8 modèles. Designs proposés un par un par moi, catégorisés à la réception ; le suivant après validation du précédent.
+- [x] Lot 1 : 3 → 8 modèles. Designs proposés un par un par moi, catégorisés à la réception ; le suivant après validation du précédent.
   - 4e modèle « arche » (deux colonnes, photo) : fait et validé par moi dans le navigateur le 16/12 ; tests et build OK ; test PDF réussi le 16/12
-  - 5e modèle « sable » (deux colonnes, photo) : codé le 16/12, tests, lint, build et test PDF réussis ; validation dans le navigateur à faire
-  - 6e modèle « menthe » (deux colonnes, photo) : codé le 16/12, tests, lint, build et test PDF réussis ; validation dans le navigateur à faire
-  - 7e modèle « marge » (une colonne, sobre, logiciels de tri ; design au choix de Claude) : codé le 16/12, test PDF réussi ; validation dans le navigateur à faire
-  - 8e modèle « plume » (créatif, deux colonnes, photo) : codé le 16/12, tests, lint, build et test PDF réussis ; validation dans le navigateur à faire. Les 8 modèles du lot sont codés
+  - 5e modèle « sable » (deux colonnes, photo) : codé le 16/12, tests, lint, build et test PDF réussis ; validé par moi et mis en ligne le 17/12
+  - 6e modèle « menthe » (deux colonnes, photo) : codé le 16/12, tests, lint, build et test PDF réussis ; validé par moi et mis en ligne le 17/12
+  - 7e modèle « marge » (une colonne, sobre, logiciels de tri ; design au choix de Claude) : codé le 16/12, test PDF réussi ; validé par moi et mis en ligne le 17/12
+  - 8e modèle « plume » (créatif, deux colonnes, photo) : codé le 16/12, tests, lint, build et test PDF réussis ; validé par moi et mis en ligne le 17/12. Les 8 modèles du lot sont codés
 - [ ] Lot 2 : 8 → 13 modèles (variantes par métier : technique, santé, commerce, étudiant, créatif)
 - [ ] Lot 3 : 13 → 20 modèles
 - [ ] Pour chaque lot : miniatures, noms et descriptions dans `fr.modeles`, test PDF, test avec un CV long et un CV vide, mise à jour du README
